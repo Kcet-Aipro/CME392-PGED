@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><title>Start here | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script></head><body>
+<div id="top"></div><main id="main">
+<h1>Start here</h1><p class="lede">Welcome. You do not need perfect English or a perfect background. You need curiosity and small, steady steps.</p>
+<section class="blk"><h2>1. What you will be able to do (course outcomes)</h2><div class="tw"><table><thead><tr><th>CO</th><th>By the end you can…</th><th>Unit</th></tr></thead><tbody>
+<tr><td>CO1</td><td>Discuss the types, layouts and working cycles of power generation equipment</td><td>I</td></tr>
+<tr><td>CO2</td><td>Explain fuels, combustion and burning methods</td><td>II</td></tr>
+<tr><td>CO3</td><td>Discuss boilers and the parts of a steam power plant</td><td>III</td></tr>
+<tr><td>CO4</td><td>Explain nuclear fuels and reactor classification</td><td>IV</td></tr>
+<tr><td>CO5</td><td>Discuss techno-economics, operating cost and safety of a power plant</td><td>V</td></tr></tbody></table></div></section>
+<section class="blk"><h2>2. How a unit works</h2><div class="grid">
+<div class="card"><h3>🎯 Why, How, What</h3><p>Each unit opens with the reason first.</p></div>
+<div class="card"><h3>🗺️ Concept map</h3><p>One picture of the whole unit, colour coded.</p></div>
+<div class="card"><h3>✏️ Worked example</h3><p>Full solution, then half, then blank: you do the last step.</p></div>
+<div class="card"><h3>🏘️ Case</h3><p>A real-life situation with a reflection question.</p></div>
+<div class="card"><h3>🎮 Practice and game</h3><p>Questions with instant explanations and a leaderboard.</p></div>
+<div class="card"><h3>💭 Reflection</h3><p>Two minutes at the end: what did I learn, what is still unclear?</p></div></div></section>
+<section class="blk"><h2>3. Tests and marks</h2><ul><li>One short <b>slip test</b> per unit (20 marks, 45 minutes). It checks the basics and only sets the ceiling of your assignment marks: absent gives a maximum of 14, below 10 out of 20 gives 15, otherwise 16.</li><li>One <b>assignment</b> per unit (16 marks).</li><li>Two <b>unit tests</b> (50 marks each) and two <b>IATs</b> (100 marks each). See the <a href="tests.html">Tests page</a> for dates.</li></ul></section>
+<section class="blk"><h2>4. Using AI sensibly</h2><ul><li>Allowed in practice: ask an AI tool to explain a word in simple English or Tamil, or to make more practice questions.</li><li>Always check the answer with your class notes or the textbook.</li><li>Never use AI in slip tests, unit tests or IATs.</li><li>Do not type your name, register number or phone number into public AI tools.</li></ul></section>
+<section class="blk"><h2>5. Check where you are (no marks)</h2><p>Rate yourself: how confident are you in the Rankine cycle and basic thermal ideas?</p>
+<label for="conf">Confidence: <output id="co">3</output> / 5</label><br><input id="conf" type="range" min="1" max="5" value="3" style="width:260px">
+<p>Name one power plant near your village or town: <input id="pl" type="text" placeholder="e.g. a thermal plant, wind farm, hydro station" size="34"></p>
+<button class="btn" id="sv">Save on this device</button> <span id="ok" class="note"></span>
+<p><a class="btn" href="quiz.html?set=diag">Take the starter quiz</a><a class="btn alt" href="unit1.html">Go to Unit I</a></p></section>
+</main><footer id="foot"></footer>
+<script>var c=document.getElementById('conf');var o=CME.rd('cme_orient',{});if(o.conf){c.value=o.conf;document.getElementById('co').textContent=o.conf}if(o.plant)document.getElementById('pl').value=o.plant;
+c.oninput=function(){document.getElementById('co').textContent=c.value};
+document.getElementById('sv').onclick=function(){CME.wr('cme_orient',{conf:+c.value,plant:document.getElementById('pl').value});document.getElementById('ok').textContent='Saved on this device.'}</script></body></html>

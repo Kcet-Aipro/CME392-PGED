@@ -1,0 +1,793 @@
+/* Generated from KCET_CME392_SemVI_Course_Work_Plan_2026-27_v3.xlsx. Edit dates here if the timetable or assessment calendar changes. */
+window.SCHEDULE=[
+{
+"n": 1,
+"d": "2026-12-21",
+"t": "Orientation",
+"u": "Orientation",
+"topic": "Course orientation: Golden Circle (Why, How, What) for CME392; course outcomes; assessment plan; baseline of prerequisites (Rankine cycle, thermal basics)",
+"act": "Anonymous baseline quiz and confidence meter (Google Forms); language-comfort survey; mixed-ability learning-buddy pairs; ground rules for AI use (allowed in practice, never in slip tests or IATs); each learner names one power plant near the village",
+"asg": "",
+"co": "All COs (K1)"
+},
+{
+"n": 2,
+"d": "2026-12-22",
+"t": "Lecture",
+"u": "I",
+"topic": "Golden Circle opener (Why power plants? How? What?); types of power plants and energy sources",
+"act": "Golden Circle on one screen (Why, How, What; Tamil and English); card sort of plant pictures by energy source; AI audio overview (Tamil/English) for revision",
+"asg": "",
+"co": "CO1 (K1)"
+},
+{
+"n": 3,
+"d": "2026-12-23",
+"t": "Lecture",
+"u": "I",
+"topic": "Steam power plant layout: coal and ash, air and flue gas, feed water and steam, cooling water circuits",
+"act": "Colour-code the four circuits (coal and ash, air and flue gas, water and steam, cooling water) on a blank layout; start a 15-term Tamil–English glossary drafted with AI and vetted by faculty",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 4,
+"d": "2026-12-24",
+"t": "Lecture",
+"u": "I",
+"topic": "Layouts of diesel-electric and gas turbine power plants; working cycles in brief",
+"act": "Pairs list the components of each layout and compare start-up time; 5-minute recall starter from the last period; label-the-component task",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 5,
+"d": "2026-12-28",
+"t": "Lecture",
+"u": "I",
+"topic": "Layouts of hydro-electric and nuclear power plants (nuclear detail in Unit IV)",
+"act": "One-page pre-read (AI-simplified, faculty-checked); groups label a hydro-electric layout; exit ticket in own words",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 6,
+"d": "2026-12-29",
+"t": "Lecture",
+"u": "I",
+"topic": "Cogeneration, MHD and other power plants (solar thermal and geothermal in brief)",
+"act": "Groups chart where cogeneration could help a local industry; AI lists pros and cons and students verify in PK Nag",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 7,
+"d": "2026-12-30",
+"t": "Lecture",
+"u": "I",
+"topic": "Site selection for power plants: fuel, water, load centre, land, transport and environment",
+"act": "Case 1: choose a site for a plant in a coastal town; rank the factors in a score table; reflect on who gains and who is affected",
+"asg": "",
+"co": "CO1 (K4)"
+},
+{
+"n": 8,
+"d": "2026-12-31",
+"t": "Lecture",
+"u": "I",
+"topic": "Reheat and regenerative steam cycles: need, layout and T-s diagram",
+"act": "Sketch T-s diagrams of simple, reheat and regenerative cycles from a labelled template; fill-in-the-blank cycle sheet",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 9,
+"d": "2027-01-18",
+"t": "Lecture",
+"u": "I",
+"topic": "Numerical on reheat and regenerative cycles: effect on efficiency (numeric extra)",
+"act": "5-minute recap after the vacation; Case 2 solved with a faded worked example (full, partial, blank): given, find, formula, units, check; AI makes 3 practice variants",
+"asg": "",
+"co": "CO1 (K3)"
+},
+{
+"n": 10,
+"d": "2027-01-19",
+"t": "Lecture",
+"u": "I",
+"topic": "Binary vapour cycle, combined cycle and topping cycle",
+"act": "Jigsaw: each group masters one cycle and teaches another group in 3 minutes (diagram first, words later)",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 11,
+"d": "2027-01-20",
+"t": "Lecture",
+"u": "I",
+"topic": "Power plant instrumentation and control: air flow, furnace pressure and steam temperature control systems",
+"act": "Trace one control loop on a colour-coded block diagram (sensor, controller, actuator); 'what if the damper sticks?' flow chart",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 12,
+"d": "2027-01-21",
+"t": "Lecture",
+"u": "I",
+"topic": "Governing system and steam turbine: types, working and governing methods; unit review",
+"act": "Concept-test questions with peer re-vote; groups draw the Unit I concept map; 60-second teach-back in Tamil or English",
+"asg": "Assignment 1 (16 marks): Draw and label the layouts of a steam and a gas turbine plant (A3 sheet or Canva) with 5-line notes and Tamil key terms; tabulate how reheat and regeneration change efficiency [CO1 | K3]",
+"co": "CO1 (K2)"
+},
+{
+"n": 13,
+"d": "2027-01-25",
+"t": "Slip test",
+"u": "I",
+"topic": "Slip Test 1: fundamentals of Unit I (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO1 (K2)"
+},
+{
+"n": 14,
+"d": "2027-01-27",
+"t": "Lecture",
+"u": "II",
+"topic": "Golden Circle opener (Why do fuels matter?); fuel classification: solid, liquid and gaseous",
+"act": "[First 10 minutes: slip-test feedback – peer correction, recall map, doubt bank] Golden Circle: why fuels matter; picture sort (coal, oil, gas, biomass); extend the glossary with 15 combustion terms",
+"asg": "",
+"co": "CO2 (K1)"
+},
+{
+"n": 15,
+"d": "2027-01-28",
+"t": "Lecture",
+"u": "II",
+"topic": "Fuel composition and heating values (higher and lower calorific values)",
+"act": "Case 3: choose between two fuels using heating value and cost per MJ; worked example with sentence-starter solution frames",
+"asg": "",
+"co": "CO2 (K3)"
+},
+{
+"n": 16,
+"d": "2027-01-29",
+"t": "Lecture",
+"u": "II",
+"topic": "Classification and properties of coal",
+"act": "Arrange coal ranks on a colour-coded ladder; read proximate and ultimate analysis tables",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 17,
+"d": "2027-02-01",
+"t": "Lecture",
+"u": "II",
+"topic": "Combustion process, atmosphere and control: air requirement, excess air and flue gas",
+"act": "Predict the effect of excess air on flame and heat loss, then check with a simple calculation; AI Q&A on why too much air wastes heat",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 18,
+"d": "2027-02-02",
+"t": "Lecture",
+"u": "II",
+"topic": "Furnace construction and stokers",
+"act": "Pre-class video; labelled-sketch race of stoker types",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 19,
+"d": "2027-02-03",
+"t": "Lecture",
+"u": "II",
+"topic": "Suspension firing and pulverised fuel firing",
+"act": "Concept questions with re-vote; compare stoker, suspension and pulverised fuel firing in a 3-column table",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 20,
+"d": "2027-02-04",
+"t": "Lecture",
+"u": "II",
+"topic": "Oil and gas burners and systems; fuel control",
+"act": "Jigsaw: oil burner, gas burner and fuel-oil system; teach-back to home groups; fuel control basics",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 21,
+"d": "2027-02-05",
+"t": "Lecture",
+"u": "II",
+"topic": "Burner management system and FSSS: purge, light-off and trip logic",
+"act": "Case 4: a burner trip; students act as interlocks (purge, ignite, trip) using cards and trace the cause; AI-generated 5-question check",
+"asg": "",
+"co": "CO2 (K4)"
+},
+{
+"n": 22,
+"d": "2027-02-08",
+"t": "Lecture",
+"u": "II",
+"topic": "Electrostatic precipitator (ESP) and dust control",
+"act": "'Follow the flue gas' path tracing on an ESP animation; discuss why villages near plants care about dust",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 23,
+"d": "2027-02-09",
+"t": "Lecture",
+"u": "II",
+"topic": "Ash handling system; unit review",
+"act": "Case 4 reflection on an ash complaint; groups draw the Unit II concept map; share one doubt for the doubt bank",
+"asg": "Assignment 2 (16 marks): Fuel and combustion fact-sheet comparing solid, liquid and gaseous fuels with heating values; sequence chart of burner start-up and FSSS interlocks [CO2 | K4]",
+"co": "CO2 (K3)"
+},
+{
+"n": 24,
+"d": "2027-02-10",
+"t": "Slip test",
+"u": "II",
+"topic": "Slip Test 2: fundamentals of Unit II (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO2 (K2)"
+},
+{
+"n": 25,
+"d": "2027-02-11",
+"t": "Lecture",
+"u": "III",
+"topic": "Golden Circle opener (Why boilers?); steam generators: classification; fire tube boilers",
+"act": "[First 10 minutes: slip-test feedback – peer correction, recall map, doubt bank; mock IAT 1 set (Units I–II, AI-drafted, faculty-vetted) issued as take-home practice after Slip Test 2 and discussed] Golden Circle: why boilers; label a boiler photo or model; start the boiler glossary in Tamil and English",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 26,
+"d": "2027-02-12",
+"t": "Lecture",
+"u": "III",
+"topic": "Water tube boilers; fire tube versus water tube",
+"act": "Fill a fire tube versus water tube comparison table in pairs; peer check",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 27,
+"d": "2027-02-13",
+"t": "Lecture",
+"u": "III",
+"topic": "Forced circulation and once-through boilers; Lamont boiler",
+"act": "Pre-read two-page summary (AI-simplified, faculty-checked); draw the water circuit of a Lamont boiler",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 28,
+"d": "2027-02-15",
+"t": "Lecture",
+"u": "III",
+"topic": "Loeffler, Schmidt-Hartmann and Velox boilers; super-charged and supercritical boilers",
+"act": "Jigsaw: each group masters one boiler and teaches with a one-slide sketch on a colour-coded boiler family tree",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 29,
+"d": "2027-02-16",
+"t": "Lecture",
+"u": "III",
+"topic": "Fluidised bed and circulating fluidised bed boilers",
+"act": "Predict-the-behaviour questions on bed velocity; compare bubbling and circulating beds with an animation",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 30,
+"d": "2027-02-17",
+"t": "Lecture",
+"u": "III",
+"topic": "Draughts: natural, artificial, balanced and steam jet",
+"act": "Classify the draught types on a flue-gas path diagram; compare chimney and fan draught",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 31,
+"d": "2027-02-18",
+"t": "Lecture",
+"u": "III",
+"topic": "Simple problems on draught: chimney height, draught pressure and water-column head",
+"act": "Case 5: a boiler draught complaint; step-by-step worked problem, then faded examples (given, find, formula, units, check); peer check",
+"asg": "",
+"co": "CO3 (K3)"
+},
+{
+"n": 32,
+"d": "2027-02-19",
+"t": "Lecture",
+"u": "III",
+"topic": "Superheaters, economisers and air-heaters: functions and placement",
+"act": "Trace flue gas and steam paths in two colours; match each component to its function",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 33,
+"d": "2027-02-22",
+"t": "Lecture",
+"u": "III",
+"topic": "Deaerators, feed heaters, air ejectors, feed pumps, injectors and feed water control",
+"act": "Role-play: each group is one auxiliary and explains its job; trace the feed-water path from condenser to boiler",
+"asg": "Assignment 3 (16 marks; issued 22-Feb-2027, collected 02-Mar-2027; 8 marks to web portal entry 1 and 8 to entry 2): Solve five simple draught and condenser problems with steps (given, find, formula, units, check); one-page labelled comparison chart of boiler types [CO3 | K3]",
+"co": "CO3 (K2)"
+},
+{
+"n": 34,
+"d": "2027-02-23",
+"t": "Lecture",
+"u": "III",
+"topic": "Condensers: jet and surface types; simple condenser problems",
+"act": "Case 6: condenser vacuum loss and cooling-water quantity; faded-example solution; peer check of units and steps",
+"asg": "",
+"co": "CO3 (K3)"
+},
+{
+"n": 35,
+"d": "2027-02-24",
+"t": "Lecture",
+"u": "III",
+"topic": "Cooling towers; unit review",
+"act": "Label cooling tower types; groups draw the Unit III concept map; 3-line exit ticket",
+"asg": "",
+"co": "CO3 (K3)"
+},
+{
+"n": 36,
+"d": "2027-02-25",
+"t": "Slip test",
+"u": "III",
+"topic": "Slip Test 3: fundamentals of Unit III (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first); includes one simple problem. Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO3 (K2)"
+},
+{
+"n": 37,
+"d": "2027-02-26",
+"t": "Lecture",
+"u": "IV",
+"topic": "Golden Circle opener (Why nuclear?); nuclear power plant layout; basics of nuclear fuels (fissile and fertile)",
+"act": "[First 10 minutes: slip-test feedback – peer correction, recall map, doubt bank; mock IAT 1 set (Units I–II, AI-drafted, faculty-vetted) issued as take-home practice after Slip Test 2 and discussed] Golden Circle: why nuclear; match U-235, U-238, Th-232 and Pu-239 to fissile or fertile; glossary of 12 nuclear terms",
+"asg": "",
+"co": "CO4 (K1)"
+},
+{
+"n": 38,
+"d": "2027-02-27",
+"t": "Lecture",
+"u": "IV",
+"topic": "Fission: energy release and fission products",
+"act": "Chain-reaction animation or domino demonstration: predict, then explain",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 39,
+"d": "2027-03-01",
+"t": "Lecture",
+"u": "IV",
+"topic": "Chain reaction: multiplication factor; critical, subcritical and supercritical states",
+"act": "Predict the reactor state from a given multiplication factor; analogy-based explanation without equations",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 40,
+"d": "2027-03-02",
+"t": "Lecture",
+"u": "IV",
+"topic": "Supporting basics (for examination, beyond the syllabus text): moderator, coolant, control rods and shielding",
+"act": "Match moderator, coolant, control rods and shielding to their jobs on a core diagram; labelled 'for examination, beyond the syllabus text'",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 41,
+"d": "2027-03-03",
+"t": "Lecture",
+"u": "IV",
+"topic": "Reactor classification overview; pressurised water reactor (PWR)",
+"act": "Colour-code the primary and secondary loops of a PWR; concept questions: why pressurise?",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 42,
+"d": "2027-03-04",
+"t": "Lecture",
+"u": "IV",
+"topic": "Boiling water reactor (BWR); PWR versus BWR (first half of Unit IV ends)",
+"act": "Draw the BWR flow loop; two-column PWR versus BWR comparison; concept questions with re-vote",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 43,
+"d": "2027-03-05",
+"t": "Unit test",
+"u": "Unit Test 1",
+"topic": "Unit Test 1 (50 marks) – period 1 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
+"asg": "",
+"co": "CO3, CO4 (K2–K3)"
+},
+{
+"n": 44,
+"d": "2027-03-08",
+"t": "Unit test",
+"u": "Unit Test 1",
+"topic": "Unit Test 1 (50 marks) – period 2 of 2 (two separate dates, one period each): Unit III and first half of Unit IV (lectures IV.1 to IV.6)",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 3 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period",
+"asg": "",
+"co": "CO3, CO4 (K2–K3)"
+},
+{
+"n": 45,
+"d": "2027-03-09",
+"t": "Lecture",
+"u": "IV",
+"topic": "Homogeneous reactors and gas-cooled reactors",
+"act": "[First 10 minutes: Unit Test 1 script discussion] Jigsaw: two expert groups teach each other with labelled sketches",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 46,
+"d": "2027-03-11",
+"t": "Lecture",
+"u": "IV",
+"topic": "Breeding (breeder) reactors and metal-cooled reactors",
+"act": "Case 7: choose a reactor type for a stated national need using a comparison table; breeding idea explained without equations",
+"asg": "",
+"co": "CO4 (K4)"
+},
+{
+"n": 47,
+"d": "2027-03-12",
+"t": "Lecture",
+"u": "IV",
+"topic": "Reactor comparison and unit review; community perception of nuclear power",
+"act": "Case 8 reflection: a community concern about a nearby plant; write a three-line response; reactor classification tree with an AI gap-check",
+"asg": "Assignment 4 (16 marks): Concept map of reactor types (PWR, BWR, homogeneous, gas cooled, breeder, metal cooled) with a fuel–moderator–coolant table [CO4 | K4]",
+"co": "CO4 (K3)"
+},
+{
+"n": 48,
+"d": "2027-03-13",
+"t": "Slip test",
+"u": "IV",
+"topic": "Slip Test 4: fundamentals of Unit IV (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first). Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO4 (K2)"
+},
+{
+"n": 49,
+"d": "2027-03-15",
+"t": "Lecture",
+"u": "V",
+"topic": "Golden Circle opener (Why does power cost what it does?); economics of power generation; actual load curves and load duration curve",
+"act": "[First 10 minutes: slip-test feedback – peer correction, recall map, doubt bank] Golden Circle: why power costs what it does; draw a daily load curve for a village from a table; mark base, intermediate and peak",
+"asg": "",
+"co": "CO5 (K2)"
+},
+{
+"n": 50,
+"d": "2027-03-16",
+"t": "Lecture",
+"u": "V",
+"topic": "Load curve terms and problems: demand, load factor, diversity, capacity and plant use factor",
+"act": "Case 9: read a load curve and compute the load factor step by step; faded examples; AI generates 3 more variants",
+"asg": "",
+"co": "CO5 (K3)"
+},
+{
+"n": 51,
+"d": "2027-03-17",
+"t": "Lecture",
+"u": "V",
+"topic": "Fixed and operating costs of a power plant",
+"act": "Sort cost items into fixed and operating; short quiz on the sorting",
+"asg": "",
+"co": "CO5 (K2)"
+},
+{
+"n": 52,
+"d": "2027-03-18",
+"t": "Lecture",
+"u": "V",
+"topic": "Numerical on fixed and operating costs: cost per unit generated (numeric extra)",
+"act": "Worked example in small steps (given, find, formula, units, check) for cost per unit generated; peer check",
+"asg": "",
+"co": "CO5 (K3)"
+},
+{
+"n": 53,
+"d": "2027-03-19",
+"t": "Lecture",
+"u": "V",
+"topic": "Tariff methods for electrical energy",
+"act": "Compare two tariff types on an anonymised sample bill; AI explains the terms and students verify",
+"asg": "",
+"co": "CO5 (K3)"
+},
+{
+"n": 54,
+"d": "2027-03-22",
+"t": "Lecture",
+"u": "V",
+"topic": "Peak load and variable load operations; base-load and peak-load plants",
+"act": "Shade base, intermediate and peak bands on a load curve; argue which plant suits base and which suits peak",
+"asg": "",
+"co": "CO5 (K3)"
+},
+{
+"n": 55,
+"d": "2027-03-23",
+"t": "Lecture",
+"u": "V",
+"topic": "Selection of generation type and general equipment",
+"act": "Decision matrix for choosing a plant type for a given site and demand; groups justify their choice",
+"asg": "",
+"co": "CO5 (K4)"
+},
+{
+"n": 56,
+"d": "2027-03-24",
+"t": "Lecture",
+"u": "V",
+"topic": "Introduction to safety aspects in power plants",
+"act": "Safety-officer walk-through; spot hazards in a plant picture and match each to a safeguard",
+"asg": "",
+"co": "CO5 (K2)"
+},
+{
+"n": 57,
+"d": "2027-03-25",
+"t": "Lecture",
+"u": "V",
+"topic": "Environmental impacts and impact assessment for a thermal power plant",
+"act": "Case 10: review a draft environmental assessment; cause–effect chain (emission, impact, control); mini-project briefing for groups of 3–4",
+"asg": "",
+"co": "CO5 (K4)"
+},
+{
+"n": 58,
+"d": "2027-03-29",
+"t": "Lecture",
+"u": "V",
+"topic": "Techno-economics of a solar thermal power plant (Reference 4); course wrap-up",
+"act": "Concept-map review of all five units; reflection: 'What can I now do?'; groups share their mini-project plan",
+"asg": "Assignment 5 (16 marks): Integrating mini-project (group of 3–4): load curve, fixed and operating cost, tariff and environmental checklist for a small thermal plant; 5-minute presentation [CO5 | K5]",
+"co": "CO5 (K5)"
+},
+{
+"n": 59,
+"d": "2027-03-30",
+"t": "Slip test",
+"u": "V",
+"topic": "Slip Test 5: fundamentals of Unit V (independent 45-minute period, 20 marks)",
+"act": "Independent 45-minute period, 20 marks, closed book: objective items, one labelled diagram and one short answer with sentence-starters (a labelled diagram is accepted first); includes one simple problem. Absentees: the questions are carried into the regular unit test. The score sets the assignment ceiling (see Assessment Plan).",
+"asg": "",
+"co": "CO5 (K2)"
+},
+{
+"n": 60,
+"d": "2027-03-31",
+"t": "Unit test",
+"u": "Unit Test 2",
+"topic": "Unit Test 2 (50 marks) – period 1 of 2 (two separate dates, one period each): second half of Unit IV (lectures IV.7 to IV.9) and Unit V",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 4 and 5 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty",
+"asg": "",
+"co": "CO4, CO5 (K2–K3)"
+},
+{
+"n": 61,
+"d": "2027-04-01",
+"t": "Unit test",
+"u": "Unit Test 2",
+"topic": "Unit Test 2 (50 marks) – period 2 of 2 (two separate dates, one period each): second half of Unit IV (lectures IV.7 to IV.9) and Unit V",
+"act": "Written test; scribe or extra-time provisions as per college policy; Slip Test 4 and 5 absentees' questions are included; split of the 50 marks across the two dates to be fixed by the faculty; scripts discussed in the next period (02-Apr)",
+"asg": "",
+"co": "CO4, CO5 (K2–K3)"
+},
+{
+"n": 62,
+"d": "2027-04-02",
+"t": "Support",
+"u": "Support",
+"topic": "Support 1: Unit Test 2 script discussion and Slip Test 5 feedback; consolidated doubt bank (Units IV–V)",
+"act": "Peer correction with a model-answer rubric; 10-minute slip-test feedback; AI-assisted doubt bank (no personal data pasted into public tools)",
+"asg": "",
+"co": "CO4, CO5 (K2)"
+},
+{
+"n": 63,
+"d": "2027-04-05",
+"t": "Support",
+"u": "Support",
+"topic": "Support 2: IAT 2 preparation 1 – Units I–II recall and flashcards",
+"act": "AI flashcard deck from the doubt bank; pair quizzing; 5-minute oral recall rounds",
+"asg": "",
+"co": "CO1, CO2 (K2)"
+},
+{
+"n": 64,
+"d": "2027-04-06",
+"t": "Support",
+"u": "Support",
+"topic": "Support 3: IAT 2 preparation 2 – Unit III draught and condenser problems",
+"act": "Faded-example problem drill; peer-checked solutions",
+"asg": "",
+"co": "CO3 (K3)"
+},
+{
+"n": 65,
+"d": "2027-04-08",
+"t": "Support",
+"u": "Support",
+"topic": "Support 4: IAT 2 preparation 3 – Units IV–V diagrams, load-curve and cost problems",
+"act": "Reactor diagrams from memory; load-curve and cost calculation drill",
+"asg": "",
+"co": "CO4, CO5 (K3)"
+},
+{
+"n": 66,
+"d": "2027-04-09",
+"t": "Support",
+"u": "Support",
+"topic": "Support 5: IAT 2 preparation 4 – answer-writing workshop (ladder: diagram, keywords, sentences, paragraph)",
+"act": "Rewrite one weak answer at each rung of the ladder; compare with a model answer",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 67,
+"d": "2027-04-12",
+"t": "Support",
+"u": "Support",
+"topic": "Support 6: IAT 2 preparation 5 – timed mock paper",
+"act": "AI-drafted, faculty-vetted mock set under exam conditions; AI is not used during the paper",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 68,
+"d": "2027-04-13",
+"t": "Support",
+"u": "Support",
+"topic": "Support 7: mock paper review",
+"act": "Peer marking with a rubric; common-error list prepared",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 69,
+"d": "2027-04-15",
+"t": "Support",
+"u": "Support",
+"topic": "Support 8: verified AI doubt-clearing session",
+"act": "Class doubt bank answered; AI answers cross-checked against PK Nag and Rajput",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 70,
+"d": "2027-04-16",
+"t": "Support",
+"u": "Support",
+"topic": "Support 9: IAT 2 preparation 6 – mixed problem clinic across Units III–V",
+"act": "Mixed problem set; peer explanation; AI-generated variants for self-paced practice",
+"asg": "",
+"co": "CO3, CO4, CO5 (K3)"
+},
+{
+"n": 71,
+"d": "2027-04-20",
+"t": "Support",
+"u": "Support",
+"topic": "Support 10: IAT 2 script review and remedial (CA-II window closes today)",
+"act": "Error analysis with a rubric; individual improvement notes",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 72,
+"d": "2027-04-21",
+"t": "Support",
+"u": "Support",
+"topic": "Support 11: study and practice 1 – Units I–II oral recall and 2-mark drill",
+"act": "Rapid-fire 2-mark questions; AI-generated variants",
+"asg": "",
+"co": "CO1, CO2 (K2)"
+},
+{
+"n": 73,
+"d": "2027-04-22",
+"t": "Support",
+"u": "Support",
+"topic": "Support 12: study and practice 2 – Unit III problems and diagrams",
+"act": "Mixed problem set; peer explanation",
+"asg": "",
+"co": "CO3 (K3)"
+},
+{
+"n": 74,
+"d": "2027-04-23",
+"t": "Support",
+"u": "Support",
+"topic": "Support 13: study and practice 3 – Units IV–V maps and calculations",
+"act": "Reactor concept-map re-draw; load-curve and cost problems",
+"asg": "",
+"co": "CO4, CO5 (K3)"
+},
+{
+"n": 75,
+"d": "2027-04-26",
+"t": "Support",
+"u": "Support",
+"topic": "Support 14: study and practice 4 – answer-writing workshop",
+"act": "Timed 13-mark answer writing using the ladder; peer feedback",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 76,
+"d": "2027-04-27",
+"t": "Support",
+"u": "Support",
+"topic": "Support 15: study and practice 5 – timed model paper",
+"act": "Full-length model paper under exam conditions",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 77,
+"d": "2027-04-28",
+"t": "Support",
+"u": "Support",
+"topic": "Support 16: study and practice 6 – model paper review",
+"act": "Peer marking with a rubric; common-error list",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 78,
+"d": "2027-04-29",
+"t": "Support",
+"u": "Support",
+"topic": "Support 17: study and practice 7 – verified AI doubt-clearing session",
+"act": "Class doubt bank answered; AI answers cross-checked against the textbook",
+"asg": "",
+"co": "All COs (K2)"
+},
+{
+"n": 79,
+"d": "2027-04-30",
+"t": "Support",
+"u": "Support",
+"topic": "Course closure: exit feedback and CO self-assessment (last working day)",
+"act": "Anonymous course feedback; CO self-rating; AI-assisted summary of feedback for the course file",
+"asg": "",
+"co": "All COs (K2)"
+}
+];

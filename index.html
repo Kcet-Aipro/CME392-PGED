@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><title>CME392 Power Generation Equipment Design | KCET Cuddalore</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<meta name="description" content="Guided and self-learning course site for CME392 Power Generation Equipment Design, B.E. Mechanical Engineering, KCET Cuddalore."></head><body>
+<div id="top"></div><main id="main">
+<h1>CME392 Power Generation Equipment Design</h1>
+<p class="lede">How electricity reaches your village, and how engineers design the plants that make it. Learn with your class, or at your own pace, and practise as you go.</p>
+<p class="note">B.E. Mechanical Engineering, Semester VI, 2026–2027 · Professional Elective · 3 credits</p>
+
+<section class="card" id="today" aria-live="polite"></section>
+
+<div class="strip" id="strip" role="navigation" aria-label="Units"></div>
+
+<section class="blk" aria-labelledby="gc"><h2 id="gc">Why this course? (Golden Circle)</h2>
+<div class="gc">
+<div class="why"><h3>Why</h3><p>Every pump, school, hospital and mobile tower runs on power. Someone must design that plant so it is safe, efficient and affordable.</p><p class="ta">ஒவ்வொரு பம்பு, பள்ளி, மருத்துவமனை, அலைபேசிக் கோபுரம் எல்லாமே மின்சாரத்தில் இயங்குகின்றன. அந்த மின் நிலையத்தைப் பாதுகாப்பாகவும் திறமையாகவும் வடிவமைப்பவர் ஒரு பொறியாளர்.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Learn a unit in small steps: see the big picture, work a simple example, study a real-life case, practise, then reflect.</p><p class="ta">பெரிய படத்தைப் பார்த்து, சிறிய எடுத்துக்காட்டைத் தீர்த்து, நிஜ நிகழ்வை ஆராய்ந்து, பயிற்சி செய்து, சிந்தித்துப் பார்ப்போம்.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Five units: power plant types and cycles, fuels and combustion, boilers and steam plant, nuclear plant, and the economics and safety of power plants.</p><p class="ta">ஐந்து அலகுகள்: மின் நிலைய வகைகள், எரிபொருள், கொதிகலன், அணு மின் நிலையம், பொருளாதாரமும் பாதுகாப்பும்.<span class="pend">Tamil under review</span></p></div>
+</div></section>
+
+<section class="blk"><h2>Choose how you learn</h2>
+<p><b>Guided:</b> follow the class. Each session card opens on its class date. <b>Self-learning:</b> everything is open, go at your own speed.</p>
+<div role="group" aria-label="Learning mode"><button class="btn" id="mg">Guided with my class</button><button class="btn alt" id="ms">Self-learning</button></div>
+<h3>Your progress</h3><div class="bar" aria-hidden="true"><i id="pb" style="width:0"></i></div><p class="note" id="pt"></p>
+<p><a class="btn" href="orientation.html">Start here: orientation</a><a class="btn alt" href="quiz.html?set=diag">Take the starter quiz</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){var S=SITE,T=CME.today(),sc=SCHEDULE,st=document.getElementById('strip');
+st.innerHTML=S.units.map(function(u){var on=u.ready;return '<a class="seg'+(on?'':' off')+'" style="background:'+u.c+'" href="'+(on?'unit'+u.n+'.html':'coming.html?u='+u.n)+'"><b>Unit '+u.r+'</b><span>'+u.name+(on?'':' · opens '+S.readyDates[u.n])+'</span></a>'}).join('');
+var box=document.getElementById('today'),first=sc[0].d,i=sc.findIndex(function(x){return x.d>=T}),h;
+if(T<first){var days=Math.round((new Date(first+'T00:00:00')-new Date(T+'T00:00:00'))/864e5);h='<h2>Classes begin on '+CME.fmt(first)+'</h2><p><b>'+days+' days to go.</b> Until then: read the orientation page and take the starter quiz.</p>'}
+else if(i<0){h='<h2>Course complete</h2><p>Thank you for learning with us. The practice, glossary and unit pages stay open.</p>'}
+else{var s=sc[i],isT=s.d===T;h='<h2>'+(isT?'Today':'Next session')+': '+CME.fmt(s.d)+'</h2><p><span class="pill">S'+s.n+'</span><span class="pill">'+CME.esc(s.t)+'</span> '+CME.esc(s.topic)+'</p>'+(s.u==='I'?'<p><a class="btn" href="unit1.html#s'+s.n+'">Open this session</a></p>':'')+'<p class="note">Activity: '+CME.esc(s.act)+'</p>'}
+box.innerHTML=h;
+function sm(){var m=CME.mode();document.getElementById('mg').className='btn'+(m==='guided'?'':' alt');document.getElementById('ms').className='btn'+(m==='self'?'':' alt');document.getElementById('mg').setAttribute('aria-pressed',m==='guided');document.getElementById('ms').setAttribute('aria-pressed',m==='self')}
+document.getElementById('mg').onclick=function(){CME.setMode('guided');sm()};document.getElementById('ms').onclick=function(){CME.setMode('self');sm()};sm();
+var d=CME.done(),n=Object.keys(d).length,tot=11;document.getElementById('pb').style.width=Math.round(n/tot*100)+'%';
+document.getElementById('pt').textContent=n+' of '+tot+' Unit I session cards ticked on this device.';
+})();
+</script></body></html>

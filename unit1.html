@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><title>Unit I Introduction | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script></head><body style="--c:#c43d52;--t:#fbe9ec"><div id="top"></div><main id="main">
+<h1>Unit I: Introduction <span class="note" style="font-weight:400">அறிமுகம்</span></h1>
+<p class="lede">Types, layouts and working cycles of power plants, site selection, steam cycles, control and governing. CO1.</p>
+<p><a class="btn" href="quiz.html?set=1">🎮 Practice and game</a><a class="btn alt" href="#cases">Case 1</a><a class="btn alt" href="#example">Worked example</a></p>
+
+<section class="blk"><h2>Why, How, What</h2><div class="gc">
+<div class="why"><h3>Why</h3><p>Before we can improve a power plant we must know what it is made of and how the energy moves through it. Unit I is the map of the whole course.</p><p class="ta">ஒரு மின் நிலையத்தை மேம்படுத்தும் முன், அதன் பாகங்களையும் ஆற்றல் எப்படி நகர்கிறது என்பதையும் அறிய வேண்டும்.<span class="pend">Tamil under review</span></p></div>
+<div class="how"><h3>How</h3><p>Compare plant types, trace the circuits of a steam plant, then see how reheat and regeneration raise efficiency and how control and governing keep the plant steady.</p><p class="ta">மின் நிலைய வகைகளை ஒப்பிட்டு, நீராவி நிலையத்தின் சுற்றுகளைப் பின்தொடர்ந்து, திறனை உயர்த்தும் வழிகளைக் காண்போம்.<span class="pend">Tamil under review</span></p></div>
+<div class="what"><h3>What</h3><p>Layouts of steam, diesel, gas turbine, hydro, nuclear, cogeneration and MHD plants; site selection; reheat, regenerative, binary, combined and topping cycles; control; governing; steam turbine.</p></div></div></section>
+
+<section class="blk" id="map"><h2>Concept map</h2><p class="note">Tap a box to read more. One colour per idea.</p><div class="cm" id="cm"></div></section>
+
+<section class="blk" id="sessions"><h2>Session cards</h2><p class="note" id="modenote"></p><div id="cards"></div></section>
+
+<section class="blk" id="example"><h2>Worked example: efficiency of a Rankine cycle</h2>
+<p>Efficiency = net work ÷ heat supplied. Values are given in the problem. In an examination you read them from steam tables. <i>The numbers here are illustrative, chosen to be easy to follow.</i></p>
+<div class="card"><h3>Example 1: full solution</h3>
+<p><b>Given:</b> turbine inlet h₁ = 3230, turbine exit h₂ = 2130, condenser exit h₃ = 192, pump work = 10 (all kJ/kg).<br><b>Find:</b> thermal efficiency.<br>
+1. Turbine work = h₁ − h₂ = 3230 − 2130 = <b>1100</b> kJ/kg.<br>2. Net work = 1100 − 10 = <b>1090</b> kJ/kg.<br>3. Boiler inlet h₄ = h₃ + pump work = 192 + 10 = <b>202</b>.<br>4. Heat supplied = h₁ − h₄ = 3230 − 202 = <b>3028</b> kJ/kg.<br>5. Efficiency = 1090 ÷ 3028 = <b>0.360 = 36.0%</b>.<br><b>Check:</b> units cancel, and the answer is below 100%.</p></div>
+<div class="card"><h3>Example 2: reheat cycle, you finish it</h3>
+<p><b>Given:</b> h₁ = 3230, HP turbine exit h₂ = 2860, after reheat h₃ = 3540, LP turbine exit h₄ = 2420, condenser exit h₅ = 192, pump work = 10.<br>
+1. Turbine work = (h₁ − h₂) + (h₃ − h₄) = 370 + 1120 = <b>1490</b> kJ/kg.<br>2. Net work = 1490 − 10 = <b>1480</b> kJ/kg.<br>3. Boiler inlet = 192 + 10 = 202.<br>4. Heat supplied = (h₁ − 202) + (h₃ − h₂) = ______ + ______ = ______<br>5. Efficiency = ______ ÷ ______ = ______</p>
+<details><summary>Show steps 4 and 5</summary><p>4. (3230 − 202) + (3540 − 2860) = 3028 + 680 = <b>3708</b>. 5. 1480 ÷ 3708 = 0.399 = <b>39.9%</b>. Compare with Example 1: reheat raised the efficiency.</p></details></div>
+<div class="card"><h3>Example 3: your turn</h3><p>h₁ = 3350, h₂ = 2200, h₃ = 195, pump work = 12 (simple cycle). Find the efficiency.</p>
+<details><summary>Check your answer</summary><p>Turbine work 1150; net work 1138; h₄ = 207; heat supplied = 3350 − 207 = 3143; efficiency = 1138 ÷ 3143 = 0.362 = <b>36.2%</b>.</p></details></div>
+<div class="card"><h3>Try your own numbers</h3>
+<p><label>h₁ <input id="a1" type="number" value="3230" style="width:88px"></label> <label>h₂ <input id="a2" type="number" value="2130" style="width:88px"></label> <label>h₃ <input id="a3" type="number" value="192" style="width:88px"></label> <label>Pump work <input id="a4" type="number" value="10" style="width:70px"></label></p>
+<p><label><input type="checkbox" id="rh"> Reheat cycle</label></p>
+<p id="rhf" hidden><label>HP exit h₂ <input id="b2" type="number" value="2860" style="width:88px"></label> <label>After reheat h₃ <input id="b3" type="number" value="3540" style="width:88px"></label> <label>LP exit h₄ <input id="b4" type="number" value="2420" style="width:88px"></label> <label>Condenser exit h₅ <input id="b5" type="number" value="192" style="width:88px"></label></p>
+<div class="res" id="cr" aria-live="polite"></div></div></section>
+
+<section class="blk" id="cases"><h2>Case 1: where should the power plant go?</h2>
+<div class="card"><p>A coastal town needs a new thermal plant. Three sites are possible: <b>A</b> near the harbour (imported coal, sea water, close to the town), <b>B</b> inland near a coal mine (coal by rail, a small river), <b>C</b> a river valley (plenty of water, farmland around). Give each factor a score from 1 (poor) to 5 (good) and see which site wins.</p>
+<div class="tw"><table id="cs"><thead><tr><th>Factor</th><th>Weight</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody></tbody><tfoot><tr><th>Weighted total</th><th></th><th id="ta">0</th><th id="tb">0</th><th id="tc">0</th></tr></tfoot></table></div>
+<p class="res" id="win"></p>
+<h3>Reflect</h3><p>Who gains from this plant, and who may be affected (farmers, fishermen, nearby families)? Write three lines.</p>
+<textarea id="r1" rows="4" style="width:100%;font:inherit" aria-label="Reflection on Case 1"></textarea><p class="note">Saved on this device as you type.</p></div></section>
+
+<section class="blk"><h2>Exit ticket</h2><p>Two minutes: (1) the clearest idea today, (2) one thing still unclear.</p><textarea id="et" rows="4" style="width:100%;font:inherit" aria-label="Exit ticket"></textarea><p class="note">Saved on this device. Show it to your faculty if you want help.</p>
+<p><a class="btn" href="quiz.html?set=1">Practise Unit I</a><a class="btn alt" href="glossary.html">Glossary</a><a class="btn alt" href="tests.html">Slip Test 1 date</a></p></section>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* concept map */
+var M=[["Types of plants","#c43d52","#fbe9ec",["Steam (thermal)","Diesel-electric","Gas turbine","Hydro-electric","Nuclear (Unit IV)","Cogeneration","MHD and others"]],
+["Steam plant circuits","#2f7d46","#e6f3ea",["Coal and ash","Air and flue gas","Feed water and steam","Cooling water"]],
+["Site selection","#6a4c93","#efe9f6",["Fuel supply","Water","Nearness to load","Land and foundation","Transport","Environment and rules"]],
+["Steam cycles","#14877c","#e0f3f1",["Rankine","Reheat","Regenerative","Binary vapour","Combined","Topping"]],
+["Control","#c98512","#fbf0da",["Air flow","Furnace pressure","Steam temperature"]],
+["Governing and turbine","#1f3864","#e6ebf5",["Throttle, nozzle, bypass governing","Impulse turbine","Reaction turbine","Compounding"]]];
+$('cm').innerHTML=M.map(function(m){return '<details class="b" style="--c:'+m[1]+';--t:'+m[2]+'" open><summary style="font-weight:700;cursor:pointer">'+m[0]+'</summary><ul>'+m[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></details>'}).join('');
+/* session cards */
+var KI=["Every power plant turns an energy source (fuel, falling water, atomic fission, wind, sun) into the rotation of a generator. A thermal plant does it in steps: fuel → heat → steam → turbine → generator.",
+"A steam plant has four circuits: coal and ash, air and flue gas, feed water and steam, cooling water. Fuel burns in the furnace, the boiler makes steam, the turbine spins the generator, the condenser turns steam back into water, and the pump sends it to the boiler again.",
+"Diesel-electric: a diesel engine drives the alternator; quick to start, good for standby and remote places. Gas turbine: air is compressed, fuel burns in the combustion chamber and hot gas spins the turbine; quick to start, but its hot exhaust wastes heat unless it is used again.",
+"Hydro: water stored at height flows down a penstock to a turbine. Power (kW) = ρ g Q H η ÷ 1000, so more head H or flow Q gives more power. Nuclear: heat from fission makes steam; the detail comes in Unit IV.",
+"Cogeneration makes electricity and useful heat from one fuel, so far more of the fuel energy is used. MHD passes a hot conducting gas through a magnetic field to make electricity without a rotating turbine. Solar thermal and geothermal plants are other examples.",
+"Site selection: fuel supply and transport, cooling water, nearness to the load centre (less transmission loss), land and foundation, ash disposal, environment and rules, and room to expand.",
+"Reheat: steam goes back to the boiler after the high-pressure turbine and expands again, so it leaves drier (protecting blades). Regeneration: a little steam is bled from the turbine to heat the feed water, so less fuel heat is needed.",
+"Efficiency = net work ÷ heat supplied. Net work = turbine work − pump work. Do the five steps: turbine work, net work, boiler inlet enthalpy, heat supplied, efficiency. Check the units and that the answer is below 100%.",
+"Binary vapour cycle: two working fluids at different temperature ranges. Combined cycle: gas turbine exhaust heat makes steam for a steam turbine, which raises the overall efficiency. Topping cycle: power is made at the high-temperature end first, and the rejected heat is used for a process or a lower cycle.",
+"Every control loop has a sensor, a controller and an actuator. Air flow control keeps the right fuel to air ratio. Furnace pressure control keeps a slight vacuum so flame and gas do not leak out. Steam temperature is controlled by spray attemperation, burner tilt or gas recirculation.",
+"The turbine speed is tied to the grid frequency (50 Hz in India). The governor changes the steam admitted when load changes, by throttle, nozzle or bypass governing. Turbines are impulse (pressure drop in the nozzles) or reaction (pressure drop in fixed and moving blades)."];
+var CK=["Name three energy sources and one plant type for each.","Which of the four circuits carries ash away?","Why is a gas turbine plant good for standby supply?","If the head doubles and flow stays the same, what happens to hydro power?","Give one industry in our region that could use cogeneration.","Pick the two most important site factors for a coastal thermal plant and say why.","Why does reheat protect the turbine blades?","What is wrong if an efficiency answer comes out as 125%?","What is the difference between a topping and a combined cycle?","What does the sensor, controller and actuator each do when furnace pressure rises?","What happens to the steam flow when the load on the generator falls?"];
+var L=SCHEDULE.filter(function(s){return s.u==='I'&&s.t==='Lecture'}),T=CME.today(),mode=CME.mode(),D=CME.done();
+$('modenote').textContent=mode==='guided'?'Guided mode: cards open on their class date. You can preview later cards.':'Self-learning mode: every card is open.';
+$('cards').innerHTML=L.map(function(s,i){var fut=mode==='guided'&&s.d>T;
+return '<details class="s" id="s'+s.n+'" style="--c:#c43d52;--t:#fbe9ec"'+(!fut&&s.d===T?' open':'')+'><summary><span class="chip">S'+s.n+' · Lecture '+(i+1)+'</span><span>'+CME.esc(s.topic)+'</span>'+(fut?'<span class="lock">Opens '+CME.fmt(s.d)+' (preview)</span>':'<span class="note">'+CME.fmt(s.d)+'</span>')+'</summary><div class="in"><p><b>Key idea.</b> '+KI[i]+'</p><p><b>Do this in class.</b> '+CME.esc(s.act)+'</p><p><b>Check yourself.</b> '+CK[i]+'</p>'+(s.asg?'<p><b>Assignment.</b> '+CME.esc(s.asg)+'</p>':'')+'<label><input type="checkbox" data-k="'+s.n+'"'+(D[s.n]?' checked':'')+'> I have done this card</label></div></details>'}).join('');
+document.querySelectorAll('[data-k]').forEach(function(c){c.onchange=function(){CME.mark(c.dataset.k,c.checked)}});
+/* calculator */
+function calc(){var g=function(i){return +$(i).value},rh=$('rh').checked;$('rhf').hidden=!rh;var wt,qin,h4,net;
+ if(rh){wt=(g('a1')-g('b2'))+(g('b3')-g('b4'));h4=g('b5')+g('a4');qin=(g('a1')-h4)+(g('b3')-g('b2'))}else{wt=g('a1')-g('a2');h4=g('a3')+g('a4');qin=g('a1')-h4}
+ net=wt-g('a4');var e=net/qin*100;$('cr').textContent=isFinite(e)&&qin>0?'Turbine work '+wt+' · Net work '+net+' · Heat supplied '+qin+' kJ/kg · Efficiency '+e.toFixed(1)+'%'+(e>=100?'  (check your numbers: above 100%)':''):'Enter valid numbers.'}
+document.querySelectorAll('#example input').forEach(function(i){i.oninput=calc;i.onchange=calc});calc();
+/* case 1 */
+var F=[["Fuel supply and transport",5,[4,5,3]],["Cooling water",5,[5,2,5]],["Nearness to the load centre",4,[5,2,3]],["Land and foundation",3,[3,4,3]],["Effect on people and environment",4,[3,4,2]]];
+var saved=CME.rd('cme_case1',null);
+$('cs').querySelector('tbody').innerHTML=F.map(function(f,r){return '<tr><td>'+f[0]+'</td><td><input type="number" min="1" max="5" value="'+f[1]+'" data-r="'+r+'" data-c="w" style="width:56px"></td>'+f[2].map(function(v,c){return '<td><input type="number" min="1" max="5" value="'+v+'" data-r="'+r+'" data-c="'+c+'" style="width:56px"></td>'}).join('')+'</tr>'}).join('');
+function sc(){var w=[],s=[[0,0,0]][0];var t=[0,0,0];document.querySelectorAll('#cs tbody tr').forEach(function(tr){var i=tr.querySelectorAll('input');var wt=Math.max(1,Math.min(5,+i[0].value||1));for(var c=0;c<3;c++)t[c]+=wt*Math.max(1,Math.min(5,+i[c+1].value||1))});
+ $('ta').textContent=t[0];$('tb').textContent=t[1];$('tc').textContent=t[2];var m=Math.max.apply(null,t),n=['A','B','C'].filter(function(x,i){return t[i]===m});$('win').textContent='Highest score: site '+n.join(' and ')+'. Change the weights or scores and see what happens. Is the best score always the best choice for the people who live there?'}
+document.querySelectorAll('#cs input').forEach(function(i){i.oninput=sc});sc();
+['r1','et'].forEach(function(id){var k='cme_'+id;$(id).value=CME.rd(k,'');$(id).oninput=function(){CME.wr(k,$(id).value)}});
+if(location.hash){var e=document.querySelector(location.hash);if(e&&e.tagName==='DETAILS')e.open=true}
+})();
+</script></body></html>
