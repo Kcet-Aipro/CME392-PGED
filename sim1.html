@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><title>Unit I Simulation: Rankine and Reheat | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="steam-data.js"></script>
+<style>
+.sim{display:grid;gap:14px;grid-template-columns:minmax(260px,330px) 1fr;align-items:start}
+@media(max-width:820px){.sim{grid-template-columns:1fr}}
+.ctl label{display:block;font-weight:700;margin-top:12px}.ctl output{float:right;color:var(--navy)}.ctl input[type=range]{width:100%}
+.ctl .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-block;background:#fff4d6;border:2px solid #c98512;color:#6b4300;border-radius:8px;padding:6px 10px;font-weight:700;font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.kpi div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 10px}
+.kpi b{display:block;font-size:24px;color:var(--navy)}.kpi small{color:var(--ink2)}
+.kpi .bad b{color:var(--bad)}.kpi .good b{color:var(--ok)}
+table.st{border-collapse:collapse;width:100%;font-size:15px;background:#fff}table.st th,table.st td{border:1px solid var(--rule);padding:5px 8px;text-align:right}table.st th{background:#eef3fb}table.st td:first-child,table.st th:first-child{text-align:left}
+.scroll{overflow-x:auto}
+svg.ts{width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:12px}
+.warn{background:#fdecea;border-left:5px solid var(--bad);border-radius:8px;padding:8px 12px;margin:8px 0}.tip{background:#eef3fb;border-left:5px solid var(--navy);border-radius:8px;padding:8px 12px;margin:8px 0}
+.ch label{margin-right:12px}.ch .rv{margin-top:8px;font-weight:700}
+</style></head><body style="--c:#14877c;--t:#e0f3f1"><div id="top"></div><main id="main">
+<h1>Simulation: Rankine and Reheat <span class="note" style="font-weight:400">உருவகப்படுத்தல்</span></h1>
+<p class="lede">Move the sliders and watch efficiency, steam dryness and the T-s diagram change together. This supports sessions 8 to 10 (Rankine, reheat, regenerative ideas) and the worked examples in Unit I.</p>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="map1.html">🗺️ Concept map</a><a class="btn alt" href="quiz.html?set=1">🎮 Practice and game</a></p>
+<div class="card"><span class="badge">📘 Steam table values: IAPWS-IF97, rounded</span>
+<p class="note" style="margin:6px 0 0">Every enthalpy and entropy here is read from a steam table stored in this site (file steam-data.js) and interpolated, just as you do in an examination. <b>Verify with the steam table prescribed for your course</b> before using any number in an answer. Small differences of the order of 0.1 to 0.5 percent are normal between tables.</p></div>
+
+<section class="blk"><div class="sim">
+<div class="card ctl"><h3 style="margin-top:0">Choose the plant</h3>
+<div class="row" id="presets"></div>
+<label>Boiler pressure <output id="oPb"></output></label><input type="range" id="Pb" min="0" max="9" value="5" aria-describedby="hPb">
+<label>Turbine inlet temperature <output id="oTb"></output></label><input type="range" id="Tb" min="400" max="600" step="5" value="500">
+<label>Condenser pressure <output id="oPc"></output></label><input type="range" id="Pc" min="0" max="7" value="1">
+<label>Turbine isentropic efficiency <output id="oEt"></output></label><input type="range" id="Et" min="70" max="100" step="1" value="100"><p class="note" id="hEt" style="margin:2px 0 0">100% is the ideal textbook cycle. Real turbines are about 85 to 92%.</p>
+<label><input type="checkbox" id="rh"> Add reheat (back to the same temperature)</label>
+<div id="rhw" hidden><label>Reheat pressure <output id="oPr"></output></label><input type="range" id="Pr" min="0" max="5" value="3"></div>
+</div>
+<div>
+<div class="kpi" id="kpi" aria-live="polite"></div><div id="msg"></div>
+<svg class="ts" id="ts" viewBox="0 0 640 430" role="img" aria-label="Temperature entropy diagram of the cycle"></svg>
+<p class="note" id="tsn"></p>
+</div></div></section>
+
+<section class="blk"><h2>Same plant, with and without reheat</h2><div class="scroll"><table class="st" id="cmp"></table></div></section>
+
+<section class="blk"><h2>State points and the steam table rows used</h2><p class="note">This is the table you would write in an examination answer. h = enthalpy (kJ/kg), s = entropy (kJ/kg·K), x = dryness fraction.</p>
+<div class="scroll"><table class="st" id="pts"></table></div><div class="tip" id="steps"></div></section>
+
+<section class="blk"><h2>Predict, then test</h2><p class="note">Choose what you think will happen, then press Check. The answer comes from the same steam table.</p><div id="chs"></div></section>
+
+<section class="blk"><h2>Reflect</h2><div class="card"><p>Raising boiler pressure improves efficiency but makes the exhaust steam wetter. How does reheat help with that? Answer in two lines in your own words.</p><textarea id="refl" rows="3" style="width:100%;font:16px var(--body)" placeholder="Your thinking (stays on this device)"></textarea></div></section>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},S=window.STEAM,TB=S.tab;
+var PB=[2,4,6,8,10,12,14,16,18,20],PC=[0.005,0.01,0.015,0.02,0.03,0.05,0.075,0.1],PR=[0.5,1,2,3,4,5];
+/* ---- steam table functions ---- */
+function row(P){return TB[String(P)]}
+function interp(a,b,x,xa,xb){return xb===xa?a:a+(b-a)*(x-xa)/(xb-xa)}
+function TP(P,T){var r=row(P),i=0;if(T<=r.T[0])return{h:r.hg,s:r.sg,T:r.T[0]};
+ while(i<r.T.length-2&&T>r.T[i+1])i++;return{h:interp(r.h[i],r.h[i+1],T,r.T[i],r.T[i+1]),s:interp(r.s[i],r.s[i+1],T,r.T[i],r.T[i+1]),T:T}}
+function isen(P,s){var r=row(P);if(s<=r.sg){var x=(s-r.sf)/(r.sg-r.sf);return{h:r.hf+x*(r.hg-r.hf),x:x,T:r.Ts}}
+ var i=0;while(i<r.s.length-2&&s>r.s[i+1])i++;var T=interp(r.T[i],r.T[i+1],s,r.s[i],r.s[i+1]);return{h:interp(r.h[i],r.h[i+1],s,r.s[i],r.s[i+1]),x:null,T:T}}
+function HP(P,h){var r=row(P);if(h<=r.hg){var x=(h-r.hf)/(r.hg-r.hf);return{s:r.sf+x*(r.sg-r.sf),x:x,T:r.Ts}}
+ var i=0;while(i<r.h.length-2&&h>r.h[i+1])i++;return{s:interp(r.s[i],r.s[i+1],h,r.h[i],r.h[i+1]),x:null,T:interp(r.T[i],r.T[i+1],h,r.h[i],r.h[i+1])}}
+/* ---- cycle ---- */
+function cyc(Pb,Tb,Pc,et,rh,Pr){
+ var o={pts:[],Pb:Pb,Pc:Pc,rh:rh,Pr:Pr,Tb:Tb};var c=row(Pc),n1=TP(Pb,Tb);var pts=o.pts;
+ pts.push({n:'1',d:'Turbine inlet',P:Pb,T:Tb,h:n1.h,s:n1.s,x:null,note:'h and s from the superheated table at '+Pb+' MPa, '+Tb+' °C'});
+ var wt=0,qr=0,hEnd,sEnd,xEnd;
+ if(rh){var a=isen(Pr,n1.s),h2=n1.h-et*(n1.h-a.h),b=HP(Pr,h2);
+  pts.push({n:'2s',d:'HP exit, ideal',P:Pr,T:a.T,h:a.h,s:n1.s,x:a.x,note:'s2s = s1, read at '+Pr+' MPa'});
+  pts.push({n:'2',d:'HP exit, actual',P:Pr,T:b.T,h:h2,s:b.s,x:b.x,note:'h2 = h1 − η(h1 − h2s)'});
+  var n3=TP(Pr,Tb);pts.push({n:'3',d:'After reheat',P:Pr,T:Tb,h:n3.h,s:n3.s,x:null,note:'superheated table at '+Pr+' MPa, '+Tb+' °C'});
+  var d=isen(Pc,n3.s),h4=n3.h-et*(n3.h-d.h),e=HP(Pc,h4);
+  pts.push({n:'4s',d:'LP exit, ideal',P:Pc,T:d.T,h:d.h,s:n3.s,x:d.x,note:'s4s = s3, read at '+Pc*1000+' kPa'});
+  pts.push({n:'4',d:'Turbine exit, actual',P:Pc,T:e.T,h:h4,s:e.s,x:e.x,note:'h4 = h3 − η(h3 − h4s)'});
+  wt=(n1.h-h2)+(n3.h-h4);qr=n3.h-h2;hEnd=h4;xEnd=e.x;o.hp=h2;o.h3=n3;o.x2=b;o.n3=n3;o.e=e;o.d=d;o.a=a;o.b=b;
+ }else{var a2=isen(Pc,n1.s),h2b=n1.h-et*(n1.h-a2.h),b2=HP(Pc,h2b);
+  pts.push({n:'2s',d:'Turbine exit, ideal',P:Pc,T:a2.T,h:a2.h,s:n1.s,x:a2.x,note:'s2s = s1, read at '+Pc*1000+' kPa'});
+  pts.push({n:'2',d:'Turbine exit, actual',P:Pc,T:b2.T,h:h2b,s:b2.s,x:b2.x,note:'h2 = h1 − η(h1 − h2s)'});
+  wt=n1.h-h2b;hEnd=h2b;xEnd=b2.x;o.a=a2;o.e=b2}
+ var wp=c.vf*(Pb-Pc)*1000,h3=c.hf,hb=h3+wp;
+ pts.push({n:rh?'5':'3',d:'Condenser exit',P:Pc,T:c.Ts,h:h3,s:c.sf,x:0,note:'saturated liquid at '+Pc*1000+' kPa'});
+ pts.push({n:rh?'6':'4',d:'Pump exit',P:Pb,T:c.Ts,h:hb,s:c.sf,x:null,note:'h = hf + vf(Pb − Pc)'});
+ var qin=(n1.h-hb)+qr;o.wt=wt;o.wp=wp;o.wn=wt-wp;o.qin=qin;o.eff=o.wn/qin;o.bwr=wp/wt;o.ssc=3600/o.wn;o.x=xEnd;o.hb=hb;o.n1=n1;o.c=c;o.hEnd=hEnd;o.xEndSup=xEnd===null;
+ return o}
+/* ---- controls ---- */
+var PRE=[['Textbook Rankine',{pb:4,t:500,pc:0.01,et:100,rh:0}],['Add reheat',{pb:4,t:500,pc:0.01,et:100,rh:1,pr:2}],['High pressure',{pb:9,t:500,pc:0.01,et:100,rh:0}],['High pressure + reheat',{pb:9,t:500,pc:0.01,et:100,rh:1,pr:3}],['210 MW class unit (approx.)',{pb:6,t:535,pc:0.01,et:90,rh:1,pr:3}]];
+function V(){return{pb:PB[+$('Pb').value],t:+$('Tb').value,pc:PC[+$('Pc').value],et:+$('Et').value/100,rh:$('rh').checked,pr:PR[+$('Pr').value]}}
+function setV(p){$('Pb').value=PB.indexOf(p.pb);$('Tb').value=p.t;$('Pc').value=PC.indexOf(p.pc);$('Et').value=p.et;$('rh').checked=!!p.rh;if(p.pr)$('Pr').value=PR.indexOf(p.pr);upd()}
+$('presets').innerHTML=PRE.map(function(p,i){return '<button class="btn alt" style="padding:6px 12px;font-size:14px" data-i="'+i+'">'+p[0]+'</button>'}).join('');
+document.querySelectorAll('#presets button').forEach(function(b){b.onclick=function(){setV(PRE[+b.dataset.i][1])}});
+['Pb','Tb','Pc','Et','rh','Pr'].forEach(function(i){$(i).oninput=upd});
+function f(x,n){return x.toFixed(n)}
+function fx(x){return x===null||x===undefined?'superheated':f(x,3)}
+function upd(){
+ var v=V();while(PR.indexOf(v.pr)>=0&&v.pr>=v.pb&&$('Pr').value>0){$('Pr').value=+$('Pr').value-1;v=V()}
+ $('oPb').textContent=v.pb+' MPa';$('oTb').textContent=v.t+' °C';$('oPc').textContent=(v.pc*1000)+' kPa';$('oEt').textContent=Math.round(v.et*100)+'%';$('oPr').textContent=v.pr+' MPa';$('rhw').hidden=!v.rh;
+ var A=cyc(v.pb,v.t,v.pc,v.et,false,0),B=cyc(v.pb,v.t,v.pc,v.et,true,v.pr),S=v.rh?B:A;
+ $('kpi').innerHTML='<div class="good"><b>'+f(S.eff*100,1)+'%</b><small>Thermal efficiency</small></div><div><b>'+f(S.wn,0)+'</b><small>Net work, kJ/kg</small></div><div><b>'+f(S.qin,0)+'</b><small>Heat supplied, kJ/kg</small></div><div class="'+(S.x!==null&&S.x<0.88?'bad':'')+'"><b>'+(S.x===null?'superheated':f(S.x,3))+'</b><small>Exhaust dryness x</small></div><div><b>'+f(S.ssc,2)+'</b><small>Steam consumption, kg/kWh</small></div><div><b>'+f(S.bwr*100,2)+'%</b><small>Back work ratio</small></div>';
+ var m='';if(S.x!==null&&S.x<0.88)m+='<div class="warn"><b>Wet exhaust.</b> Dryness is below about 0.88, so water droplets would erode the last blades. A common remedy is reheat or a lower boiler pressure. Try the reheat box.</div>';
+ if(v.rh&&B.eff>A.eff)m+='<div class="tip">Reheat changes efficiency by <b>'+f((B.eff-A.eff)*100,2)+' percentage points</b> here and raises the dryness from '+fx(A.x)+' to '+fx(B.x)+'.</div>';
+ else if(v.rh)m+='<div class="tip">With these settings reheat does not raise the efficiency (reheat pressure too low). Try a higher reheat pressure.</div>';
+ $('msg').innerHTML=m;
+ /* comparison */
+ var rows=[['Thermal efficiency, %',f(A.eff*100,2),f(B.eff*100,2)],['Net work, kJ/kg',f(A.wn,1),f(B.wn,1)],['Heat supplied, kJ/kg',f(A.qin,1),f(B.qin,1)],['Exhaust dryness x',fx(A.x),fx(B.x)],['Steam consumption, kg/kWh',f(A.ssc,2),f(B.ssc,2)]];
+ $('cmp').innerHTML='<tr><th></th><th>Simple Rankine</th><th>With reheat at '+v.pr+' MPa</th></tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+ /* points */
+ $('pts').innerHTML='<tr><th>State</th><th>Meaning</th><th>P, MPa</th><th>T, °C</th><th>h</th><th>s</th><th>x</th></tr>'+S.pts.map(function(p){return '<tr><td>'+p.n+'</td><td style="text-align:left">'+p.d+'</td><td>'+p.P+'</td><td>'+f(p.T,1)+'</td><td>'+f(p.h,1)+'</td><td>'+f(p.s,4)+'</td><td>'+(p.x===null||p.x===undefined?'-':f(p.x,3))+'</td></tr>'}).join('');
+ var wtx=v.rh?'Turbine work = (h1 − h2) + (h3 − h4) = '+f(S.wt,1):'Turbine work = h1 − h2 = '+f(S.wt,1);
+ $('steps').innerHTML='<b>Steps</b><br>1. '+wtx+' kJ/kg.<br>2. Pump work = vf (Pb − Pc) = '+f(S.c.vf,6)+' × ('+v.pb*1000+' − '+v.pc*1000+') = '+f(S.wp,2)+' kJ/kg.<br>3. Net work = '+f(S.wt,1)+' − '+f(S.wp,2)+' = '+f(S.wn,1)+' kJ/kg.<br>4. Heat supplied = '+f(S.qin,1)+' kJ/kg (boiler'+(v.rh?' plus reheater':'')+').<br>5. Efficiency = '+f(S.wn,1)+' ÷ '+f(S.qin,1)+' = <b>'+f(S.eff*100,2)+'%</b>.';
+ draw(S)}
+/* ---- T-s diagram ---- */
+var X0=64,X1=620,Y0=14,Y1=376,SM=9.2,TM=650;
+function px(s){return X0+(X1-X0)*s/SM}function py(T){return Y1-(Y1-Y0)*T/TM}
+function pl(a,cls,st){return '<polyline fill="none" '+(cls||'')+' points="'+a.map(function(p){return px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)}).join(' ')+'" '+(st||'')+'/>'}
+function iso(P,T0,T1){var r=row(P),a=[];var h0=TP(P,T0);a.push([h0.s,T0]);for(var i=0;i<r.T.length;i++){if(r.T[i]>T0+0.5&&r.T[i]<T1-0.5)a.push([r.s[i],r.T[i]])}var e=TP(P,T1);a.push([e.s,T1]);return a}
+function draw(S){
+ var g='',d=S.Pb;
+ for(var T=0;T<=600;T+=100)g+='<line x1="'+X0+'" x2="'+X1+'" y1="'+py(T)+'" y2="'+py(T)+'" stroke="#e3e8f2"/><text x="'+(X0-8)+'" y="'+(py(T)+5)+'" text-anchor="end" font-size="15" fill="#44506b">'+T+'</text>';
+ for(var s=0;s<=9;s+=1)g+='<line y1="'+Y0+'" y2="'+Y1+'" x1="'+px(s)+'" x2="'+px(s)+'" stroke="#eef1f7"/><text x="'+px(s)+'" y="'+(Y1+20)+'" text-anchor="middle" font-size="15" fill="#44506b">'+s+'</text>';
+ g+='<text x="'+((X0+X1)/2)+'" y="'+(Y1+42)+'" text-anchor="middle" font-size="16" font-weight="700">Entropy s, kJ/kg·K</text><text transform="translate(16,'+((Y0+Y1)/2)+') rotate(-90)" text-anchor="middle" font-size="16" font-weight="700">Temperature, °C</text>';
+ var dm=S_.dome,L=dm.map(function(r){return[r[1],r[0]]}),R=dm.slice().reverse().map(function(r){return[r[2],r[0]]});
+ g+=pl(L.concat(R),'','stroke="#14877c" stroke-width="3" fill="#e0f3f1" fill-opacity=".7"');
+ g+='<text x="'+px(5.2)+'" y="'+py(110)+'" font-size="15" fill="#14877c" font-weight="700" text-anchor="middle">wet steam</text>';
+ var c=S.c,P=S.pts,n1=S.n1;
+ /* heating 4 -> 1 along boiler isobar */
+ var hp=[[c.sf,c.Ts]],rb=row(S.Pb);hp.push([rb.sf,rb.Ts]);hp.push([rb.sg,rb.Ts]);hp=hp.concat(iso(S.Pb,rb.Ts,S.Tb).slice(1));
+ g+=pl(hp,'','stroke="#c43d52" stroke-width="4"');
+ var cp,ex;
+ if(S.rh){var p2=P[2],p2s=P[1],p3=P[3],p4s=P[4],p4=P[5];
+  g+=pl([[n1.s,S.Tb],[p2s.s,p2s.T]],'','stroke="#9aa5bd" stroke-width="3" stroke-dasharray="6 5"')+pl([[n1.s,S.Tb],[p2.s,p2.T]],'','stroke="#1f3864" stroke-width="4"');
+  g+=pl(iso(S.Pr,p2.T,S.Tb),'','stroke="#c98512" stroke-width="4"');
+  g+=pl([[p3.s,S.Tb],[p4s.s,p4s.T]],'','stroke="#9aa5bd" stroke-width="3" stroke-dasharray="6 5"')+pl([[p3.s,S.Tb],[p4.s,p4.T]],'','stroke="#1f3864" stroke-width="4"');
+  ex=p4}else{var q2=P[2],q2s=P[1];
+  g+=pl([[n1.s,S.Tb],[q2s.s,q2s.T]],'','stroke="#9aa5bd" stroke-width="3" stroke-dasharray="6 5"')+pl([[n1.s,S.Tb],[q2.s,q2.T]],'','stroke="#1f3864" stroke-width="4"');ex=q2}
+ /* condensing */
+ g+=pl([[ex.s,ex.T],[c.sf,c.Ts]],'','stroke="#14877c" stroke-width="4"');
+ /* pump (vertical, exaggerated by tiny line) */
+ g+=pl([[c.sf,c.Ts],[c.sf,c.Ts+Math.min(25,S.wp/4)]],'','stroke="#444" stroke-width="4"');
+ function dot(s,T,l,dx,dy){return '<circle cx="'+px(s)+'" cy="'+py(T)+'" r="6" fill="#1f3864"/><text x="'+(px(s)+dx)+'" y="'+(py(T)+dy)+'" font-size="17" font-weight="700" fill="#14213d">'+l+'</text>'}
+ g+=dot(n1.s,S.Tb,'1',8,-8);
+ if(S.rh){g+=dot(P[2].s,P[2].T,'2',8,-6)+dot(P[3].s,S.Tb,'3',8,-8)+dot(P[5].s,P[5].T,'4',8,-8)+dot(c.sf,c.Ts,'5',-20,-6)}
+ else{g+=dot(P[2].s,P[2].T,'2',8,-8)+dot(c.sf,c.Ts,'3',-20,-6)}
+ $('ts').innerHTML=g;
+ $('tsn').innerHTML='Red: heating in the boiler. Dark blue: actual expansion; grey dashed: ideal expansion. Gold: reheat. Teal: condensing. The green shape is the wet-steam region; the exhaust point inside it shows how wet the steam is. The pump line is drawn longer than true scale so you can see it.'}
+var S_=S;
+/* ---- predict and test ---- */
+var CH=[
+{q:'Boiler pressure rises from 4 MPa to 10 MPa (500 °C, 10 kPa, ideal turbine, no reheat). What happens to the exhaust dryness x?',a:function(){var a=cyc(4,500,0.01,1,false,0),b=cyc(10,500,0.01,1,false,0);return{up:b.x>a.x,txt:'x goes from '+fx(a.x)+' to '+fx(b.x)+' while efficiency goes from '+f(a.eff*100,1)+'% to '+f(b.eff*100,1)+'%.'}},opts:['x rises (steam gets drier)','x falls (steam gets wetter)'],ans:1,why:'Higher pressure with the same temperature means a lower entropy at the inlet, so the steam ends up wetter.'},
+{q:'The condenser pressure is lowered from 50 kPa to 10 kPa (4 MPa, 500 °C, ideal). What happens to the efficiency?',a:function(){var a=cyc(4,500,0.05,1,false,0),b=cyc(4,500,0.01,1,false,0);return{up:b.eff>a.eff,txt:'Efficiency goes from '+f(a.eff*100,1)+'% to '+f(b.eff*100,1)+'%, and x from '+fx(a.x)+' to '+fx(b.x)+'.'}},opts:['Efficiency rises','Efficiency falls'],ans:0,why:'Heat is rejected at a lower temperature, so more of the heat becomes work. The price is wetter exhaust.'},
+{q:'Reheat at 2 MPa is added to a 10 MPa, 500 °C, 10 kPa ideal cycle. What happens to the exhaust dryness x?',a:function(){var a=cyc(10,500,0.01,1,false,0),b=cyc(10,500,0.01,1,true,2);return{up:b.x>a.x,txt:'x goes from '+fx(a.x)+' to '+fx(b.x)+'; efficiency goes from '+f(a.eff*100,1)+'% to '+f(b.eff*100,1)+'%.'}},opts:['x rises (steam gets drier)','x falls (steam gets wetter)'],ans:0,why:'Reheat puts the steam back at a high temperature, so the final expansion starts at a higher entropy and ends drier.'},
+{q:'Turbine isentropic efficiency falls from 100% to 85% (10 MPa, 500 °C, 10 kPa). What happens to the exhaust dryness x?',a:function(){var a=cyc(10,500,0.01,1,false,0),b=cyc(10,500,0.01,0.85,false,0);return{up:b.x>a.x,txt:'x goes from '+fx(a.x)+' to '+fx(b.x)+'; efficiency goes from '+f(a.eff*100,1)+'% to '+f(b.eff*100,1)+'%.'}},opts:['x rises (steam gets drier)','x falls (steam gets wetter)'],ans:0,why:'Friction heats the steam, so less work comes out and the exhaust is drier but carries more energy. Efficiency drops.'}];
+$('chs').innerHTML=CH.map(function(c,i){return '<div class="card ch"><p><b>'+(i+1)+'.</b> '+c.q+'</p>'+c.opts.map(function(o,j){return '<label><input type="radio" name="c'+i+'" value="'+j+'"> '+o+'</label>'}).join('')+'<p><button class="btn" data-i="'+i+'" style="padding:6px 14px">Check</button></p><div class="rv" id="rv'+i+'" aria-live="polite"></div></div>'}).join('');
+document.querySelectorAll('#chs button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,c=CH[i],r=document.querySelector('input[name=c'+i+']:checked'),o=$('rv'+i);if(!r){o.textContent='Choose an answer first.';return}
+ var res=c.a(),right=(+r.value===c.ans);o.style.color=right?'#2f7d46':'#b3261e';o.innerHTML=(right?'✅ Yes. ':'Not quite. ')+res.txt+'<br><span style="font-weight:400;color:#14213d">'+c.why+'</span>'}});
+$('refl').value=CME.rd('cme_sim1_r','');$('refl').oninput=function(){CME.wr('cme_sim1_r',$('refl').value)};
+setV(PRE[0][1]);
+})();
+</script></body></html>
