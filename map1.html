@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><title>Unit I Concept Map | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tabs button.cc{border-color:var(--cc);color:var(--cc)}.tabs button.cc[aria-pressed=true]{background:var(--cc);color:#fff}
+.flow svg{width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:12px}
+.flow .blk2{cursor:pointer}.flow .blk2 rect{fill:#fff;stroke:#1f3864;stroke-width:2.5}.flow .blk2:hover rect,.flow .blk2:focus rect{fill:#eef3fb}
+.flow .blk2.got rect{stroke:#2f7d46;stroke-width:4}.flow .blk2.dim{opacity:.25}.flow .blk2 text{font:700 17px var(--body);fill:#14213d;pointer-events:none}
+.flow .blk2:focus{outline:none}.flow .blk2:focus rect{stroke:#1d6fe0;stroke-width:4}
+.flow .pth{fill:none;stroke-width:5;stroke-dasharray:12 9;animation:mv 1.1s linear infinite}.flow .pth.dim{opacity:.12}
+.flow .shaft{fill:none;stroke:#555;stroke-width:5;stroke-dasharray:3 5}
+@keyframes mv{to{stroke-dashoffset:-42}}
+.lab{font:700 15px var(--body)}
+.narr{background:#eef3fb;border-left:5px solid var(--navy);border-radius:8px;padding:10px 14px;margin:10px 0;min-height:3.4em}
+.vflow{display:none}
+.vflow .vc{border-left:6px solid var(--cc);padding:4px 0 4px 12px;margin:12px 0}.vflow .vc h4{margin:0 0 6px;color:var(--cc)}
+.vflow button{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:9px 12px;margin:0 0 2px;font:700 16px var(--body);cursor:pointer}
+.vflow .ar{text-align:center;color:var(--cc);line-height:1}.vflow button.got{border-color:var(--ok);background:#e6f3ea}
+.panel{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 18px;margin:12px 0}.panel h3{margin:0 0 6px}.panel .ta{color:var(--ink2)}.panel label{font-weight:700}
+.panel.empty{border-style:dashed;color:var(--ink2)}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:8px 0}.chain .it{background:#fff;border:2px solid var(--c);border-radius:10px;padding:8px 12px;font-weight:700;font-size:16px;cursor:pointer;font-family:var(--body);color:var(--ink)}
+.chain .it small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}.chain .it.got{background:#e6f3ea}.chain .ar{align-self:center;font-size:22px;color:var(--c)}
+.rad svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}.rad .nd{cursor:pointer}.rad .nd circle{fill:#fff;stroke-width:3}.rad .nd.got circle{fill:#e6f3ea}.rad .nd text{font:700 15px var(--body);fill:#14213d;pointer-events:none}.rad .nd:focus{outline:none}.rad .nd:focus circle{stroke:#1d6fe0;stroke-width:5}
+.rad .list{display:none}
+.mis select{font:16px var(--body);padding:6px;margin:4px 6px 4px 0;max-width:100%}.mis .fb{font-weight:700;margin:4px 0}
+.pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+@media(max-width:760px){.flow svg,.flow .sv{display:none}.vflow{display:block}.rad svg{display:none}.rad .list{display:block}}
+</style></head><body style="--c:#c43d52;--t:#fbe9ec"><div id="top"></div><main id="main">
+<h1>Unit I Concept Map <span class="note" style="font-weight:400">கருத்து வரைபடம்</span></h1>
+<p class="lede">See how a power plant works before you study the details. Tap any box, read the key idea, and tick "I got it". Your ticks stay on this device.</p>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="quiz.html?set=1">🎮 Practice and game</a></p>
+<div class="card"><b>Your map progress:</b> <span id="mp"></span><div class="pbar" aria-hidden="true"><i id="mpb"></i></div></div>
+
+<section class="blk" id="plant"><h2>1. How a steam plant works: follow the flow</h2>
+<p class="note">Four circuits, four colours. Sessions 2 and 3. Choose the fuel to see how the plant changes.</p>
+<div class="tabs" role="group" aria-label="Fuel"><button id="fcoal" aria-pressed="true">🪨 Coal plant (textbook)</button><button id="flig" aria-pressed="false">🟫 Lignite plant (Neyveli-style)</button></div>
+<div class="card" id="fnote"></div>
+<div class="tabs" role="group" aria-label="Circuits"><button class="cc" style="--cc:#7a4a21" data-c="coal" aria-pressed="false">Coal and ash</button><button class="cc" style="--cc:#d9730d" data-c="air" aria-pressed="false">Air and flue gas</button><button class="cc" style="--cc:#1f5fbf" data-c="water" aria-pressed="false">Feed water and steam</button><button class="cc" style="--cc:#14877c" data-c="cool" aria-pressed="false">Cooling water</button><button class="cc" style="--cc:#444" data-c="all" aria-pressed="true">Show all</button><button id="follow" style="border-color:#c98512;color:#7a4f00">▶ Follow the flow</button></div>
+<div class="narr" id="narr" aria-live="polite">Tap a circuit, or press Follow the flow.</div>
+<div class="flow">
+<svg class="sv" viewBox="0 0 1000 520" role="img" aria-label="Steam power plant flow diagram with four circuits: coal and ash, air and flue gas, feed water and steam, cooling water">
+<defs><marker id="m-coal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a4a21"/></marker><marker id="m-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d9730d"/></marker><marker id="m-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fbf"/></marker><marker id="m-cool" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14877c"/></marker></defs>
+<g id="paths">
+<path class="pth" data-c="coal" stroke="#7a4a21" marker-end="url(#m-coal)" d="M140 65H180"/>
+<path class="pth" data-c="coal" stroke="#7a4a21" marker-end="url(#m-coal)" d="M290 65H400V110"/>
+<path class="pth" data-c="coal" stroke="#7a4a21" marker-end="url(#m-coal)" d="M330 275H270"/>
+<path class="pth" data-c="air" stroke="#d9730d" marker-end="url(#m-air)" d="M75 330V200H330"/>
+<path class="pth" data-c="air" stroke="#d9730d" marker-end="url(#m-air)" d="M425 300V330"/>
+<path class="pth" data-c="air" stroke="#d9730d" marker-end="url(#m-air)" d="M425 380V420"/>
+<path class="pth" data-c="air" stroke="#d9730d" marker-end="url(#m-air)" d="M340 442H270"/>
+<path class="pth" data-c="water" stroke="#1f5fbf" marker-end="url(#m-water)" d="M520 160H640"/>
+<path class="pth" data-c="water" stroke="#1f5fbf" marker-end="url(#m-water)" d="M715 210V300"/>
+<path class="pth" data-c="water" stroke="#1f5fbf" marker-end="url(#m-water)" d="M715 360V430"/>
+<path class="pth" data-c="water" stroke="#1f5fbf" marker-end="url(#m-water)" d="M640 455H570V355H520"/>
+<path class="pth" data-c="water" stroke="#1f5fbf" marker-end="url(#m-water)" d="M470 330V300"/>
+<path class="pth" data-c="cool" stroke="#14877c" marker-end="url(#m-cool)" d="M790 330H840"/>
+<path class="pth" data-c="cool" stroke="#14877c" marker-end="url(#m-cool)" d="M910 370V400H760V360"/>
+<path class="shaft" d="M790 160H830"/>
+</g>
+<g id="blocks"></g>
+<text class="lab" x="796" y="150" fill="#555" font-size="13">shaft</text>
+<text class="lab" x="438" y="322" fill="#d9730d" font-size="13">flue gas</text>
+<text class="lab" x="585" y="150" fill="#1f5fbf" font-size="13">steam</text>
+<text class="lab" x="722" y="262" fill="#1f5fbf" font-size="13">exhaust</text>
+<text class="lab" x="724" y="402" fill="#1f5fbf" font-size="13">water</text>
+<text class="lab" x="130" y="190" fill="#d9730d" font-size="13">air</text>
+<text class="lab" x="800" y="318" fill="#14877c" font-size="13">hot</text>
+<text class="lab" x="800" y="392" fill="#14877c" font-size="13">cool</text>
+</svg>
+<div class="vflow" id="vflow"></div>
+</div>
+<div class="panel empty" id="p-plant" aria-live="polite">Tap a block to read what it does.</div>
+</section>
+
+<section class="blk" id="others"><h2>2. Other plants: how the energy flows</h2>
+<p class="note">Sessions 4 to 6. Same idea: energy source → machine → generator → electricity.</p>
+<div id="oth"></div></section>
+
+<section class="blk" id="cycles"><h2>3. Cycles: each step fixes a problem</h2>
+<p class="note">Sessions 8 to 10. Read left to right: the problem at each step is solved by the next step. Tap a box for the idea.</p>
+<div class="chain" id="chain" style="--c:#14877c"></div>
+<div class="panel empty" id="p-cycles" aria-live="polite">Tap a cycle to read the idea.</div>
+<div class="card mis" id="mis"><h3>Spot the missing link</h3><p class="note">Choose the step that solves the problem.</p><div id="mq"></div></div>
+</section>
+
+<section class="blk" id="site"><h2>4. Site selection</h2><p class="note">Session 7. Six factors decide where a plant is built.</p>
+<div class="rad" id="rad-site"></div><div class="panel empty" id="p-site" aria-live="polite">Tap a factor.</div></section>
+
+<section class="blk" id="ctl"><h2>5. Control and governing</h2><p class="note">Sessions 11 and 12. Every loop: sensor → controller → actuator. The governor keeps speed (and so frequency) steady.</p>
+<div class="rad" id="rad-ctl"></div><div class="panel empty" id="p-ctl" aria-live="polite">Tap a box.</div></section>
+
+<section class="blk"><h2>Reflect</h2><div class="card"><p>Look at the steam plant again. Which circuit would you protect first if the plant had to run in a very dry year, and why? Write two lines in your own words.</p><textarea id="refl" rows="3" style="width:100%;font:16px var(--body)" placeholder="Your thinking (stays on this device)"></textarea></div></section>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var G=CME.rd('cme_map1',{});var fuel='coal';
+/* ---- data ---- */
+var B={
+fuel:{x:20,y:40,w:120,h:50,i:'🪨',cs:['coal'],t:{coal:'Coal store',lig:'Lignite store'},
+ en:{coal:'Coal is stored in a yard and bunkers and fed to the plant at a steady rate.',lig:'Lignite is mined close to the plant (a pit-head or mine-mouth plant), so transport is short. It is wet and has a low heating value, so much more fuel is handled for each unit of electricity than with good coal.'},
+ ta:{coal:'நிலக்கரி சேமிப்பிடத்தில் இருந்து சீராக ஆலைக்கு வழங்கப்படுகிறது.',lig:'பழுப்பு நிலக்கரி ஆலைக்கு அருகிலேயே வெட்டி எடுக்கப்படுவதால் போக்குவரத்து குறைவு. ஈரம் அதிகம், வெப்பமதிப்பு குறைவு; அதனால் அதிக எரிபொருள் கையாள வேண்டும்.'}},
+mill:{x:180,y:40,w:110,h:50,i:'⚙️',cs:['coal'],t:{coal:'Mill',lig:'Mill'},
+ en:{coal:'The mill grinds coal to a fine powder so that it burns fast and completely.',lig:'The mill grinds lignite to powder, and hot gas passes through it to dry the wet fuel before it burns.'},
+ ta:{coal:'ஆலை நிலக்கரியை நுண்தூளாக்குகிறது; அது விரைவாக முழுமையாக எரியும்.',lig:'ஆலை பழுப்பு நிலக்கரியை தூளாக்குகிறது; சூடான வாயு ஈரத்தை உலர்த்துகிறது.'}},
+boiler:{x:330,y:110,w:190,h:190,i:'🔥',cs:['coal','air','water'],t:{coal:'Furnace + boiler',lig:'Furnace + boiler'},
+ en:{coal:'Fuel burns in the furnace. The heat turns feed water into high-pressure steam in the boiler tubes.',lig:'Fuel burns in the furnace and the heat makes steam. A lignite furnace is made larger than a coal one because the fuel is wetter and has less heat in each kilogram.'},
+ ta:{coal:'உலையில் எரிபொருள் எரிந்து, வெப்பம் நீரை உயர் அழுத்த நீராவியாக மாற்றுகிறது.',lig:'எரிபொருள் எரிந்து நீராவி உருவாகிறது. பழுப்பு நிலக்கரி ஈரமானதும் வெப்பம் குறைவானதும் என்பதால் உலை பெரியதாக அமைக்கப்படும்.'}},
+econ:{x:330,y:330,w:190,h:50,i:'♨️',cs:['air','water'],t:{coal:'Economiser + air heater',lig:'Economiser + air heater'},
+ en:{coal:'Waste heat in the flue gas warms the feed water (economiser) and the combustion air (air preheater), which saves fuel.',lig:'Waste heat in the flue gas warms the feed water and the combustion air. With wet fuel the hot air also helps drying and burning.'},
+ ta:{coal:'புகை வாயுவின் கழிவு வெப்பம் உணவு நீரையும் எரிப்புக் காற்றையும் சூடாக்கி எரிபொருளை சேமிக்கிறது.',lig:'கழிவு வெப்பம் நீரையும் காற்றையும் சூடாக்குகிறது; ஈர எரிபொருளுக்கு சூடான காற்று உலர்த்தவும் எரியவும் உதவும்.'}},
+esp:{x:340,y:420,w:170,h:45,i:'🧲',cs:['air'],t:{coal:'ESP (dust filter)',lig:'ESP (dust filter)'},
+ en:{coal:'The electrostatic precipitator removes fly ash from the flue gas before it reaches the chimney.',lig:'The electrostatic precipitator removes fly ash from the flue gas before it reaches the chimney.'},
+ ta:{coal:'புகைபோக்கிக்கு முன் பறக்கும் சாம்பலை நீக்குகிறது.',lig:'புகைபோக்கிக்கு முன் பறக்கும் சாம்பலை நீக்குகிறது.'}},
+chim:{x:150,y:420,w:120,h:45,i:'🏭',cs:['air'],t:{coal:'ID fan + chimney',lig:'ID fan + chimney'},
+ en:{coal:'The induced draught fan draws the flue gas through the plant and the tall chimney releases it high above the ground.',lig:'The induced draught fan draws the flue gas through the plant and the tall chimney releases it high above the ground.'},
+ ta:{coal:'இழுவை விசிறி புகையை இழுத்து, உயரமான புகைபோக்கி அதை மேலே வெளியேற்றுகிறது.',lig:'இழுவை விசிறி புகையை இழுத்து, உயரமான புகைபோக்கி அதை மேலே வெளியேற்றுகிறது.'}},
+ash:{x:150,y:250,w:120,h:50,i:'🪣',cs:['coal'],t:{coal:'Ash handling',lig:'Ash handling'},
+ en:{coal:'Bottom ash from the furnace and fly ash from the ESP are taken away, often mixed with water, then dumped or reused in cement and bricks.',lig:'Bottom ash and fly ash are removed in the same way. Ash quantity and quality depend on the lignite, so check plant data before quoting figures.'},
+ ta:{coal:'உலை அடிச்சாம்பலும் பறக்கும் சாம்பலும் அகற்றப்பட்டு கொட்டப்படுகிறது அல்லது சிமெண்ட், செங்கல்லில் பயன்படுகிறது.',lig:'சாம்பல் அதே வழியில் அகற்றப்படும். அளவும் தரமும் எரிபொருளைப் பொறுத்தது.'}},
+fan:{x:20,y:330,w:110,h:50,i:'🌬️',cs:['air'],t:{coal:'FD fan',lig:'FD fan'},
+ en:{coal:'The forced draught fan pushes combustion air through the air heater into the furnace.',lig:'The forced draught fan pushes combustion air through the air heater into the furnace.'},
+ ta:{coal:'கட்டாயக் காற்று விசிறி எரிப்புக்கான காற்றை உலைக்கு அனுப்புகிறது.',lig:'கட்டாயக் காற்று விசிறி எரிப்புக்கான காற்றை உலைக்கு அனுப்புகிறது.'}},
+turb:{x:640,y:110,w:150,h:100,i:'🌀',cs:['water'],t:{coal:'Steam turbine',lig:'Steam turbine'},
+ en:{coal:'High-pressure steam expands through the blades and spins the shaft. Work comes out as the steam pressure and temperature fall.',lig:'High-pressure steam expands through the blades and spins the shaft. Work comes out as the steam pressure and temperature fall.'},
+ ta:{coal:'உயர் அழுத்த நீராவி இறகுகளில் விரிவடைந்து தண்டைச் சுழற்றுகிறது.',lig:'உயர் அழுத்த நீராவி இறகுகளில் விரிவடைந்து தண்டைச் சுழற்றுகிறது.'}},
+gen:{x:830,y:125,w:120,h:70,i:'⚡',cs:['water'],t:{coal:'Generator',lig:'Generator'},
+ en:{coal:'The turbine shaft turns the generator, which makes electricity. In India the frequency is 50 Hz.',lig:'The turbine shaft turns the generator, which makes electricity. In India the frequency is 50 Hz.'},
+ ta:{coal:'தண்டு ஜெனரேட்டரைச் சுழற்றி மின்சாரம் தருகிறது; இந்தியாவில் அதிர்வெண் 50 Hz.',lig:'தண்டு ஜெனரேட்டரைச் சுழற்றி மின்சாரம் தருகிறது; இந்தியாவில் அதிர்வெண் 50 Hz.'}},
+cond:{x:640,y:300,w:150,h:60,i:'💧',cs:['water','cool'],t:{coal:'Condenser',lig:'Condenser'},
+ en:{coal:'Exhaust steam is cooled back into water at low pressure. The low pressure lets the turbine take out more work.',lig:'Exhaust steam is cooled back into water at low pressure. The low pressure lets the turbine take out more work.'},
+ ta:{coal:'வெளியேறும் நீராவி குளிர்ந்து நீராகிறது; குறைந்த அழுத்தம் விசையாழியின் வேலையை அதிகரிக்கிறது.',lig:'வெளியேறும் நீராவி குளிர்ந்து நீராகிறது; குறைந்த அழுத்தம் விசையாழியின் வேலையை அதிகரிக்கிறது.'}},
+feed:{x:640,y:430,w:170,h:50,i:'🔁',cs:['water'],t:{coal:'Feed pump + heaters',lig:'Feed pump + heaters'},
+ en:{coal:'The pump raises the water to boiler pressure. Heaters warm it with steam bled from the turbine (regeneration).',lig:'The pump raises the water to boiler pressure. Heaters warm it with steam bled from the turbine (regeneration).'},
+ ta:{coal:'பம்ப் நீரை கொதிகலன் அழுத்தத்திற்கு உயர்த்துகிறது; விசையாழியில் இருந்து எடுத்த நீராவியால் சூடாக்கப்படுகிறது.',lig:'பம்ப் நீரை கொதிகலன் அழுத்தத்திற்கு உயர்த்துகிறது; விசையாழியில் இருந்து எடுத்த நீராவியால் சூடாக்கப்படுகிறது.'}},
+tower:{x:840,y:300,w:140,h:70,i:'🌫️',cs:['cool'],t:{coal:'Cooling tower',lig:'Cooling tower'},
+ en:{coal:'The cooling tower gives the condenser heat to the air. Plants beside a river or the sea may pass the water through once instead.',lig:'The cooling tower gives the condenser heat to the air. Make-up water is needed because some water evaporates.'},
+ ta:{coal:'குளிரூட்டும் கோபுரம் கண்டென்சரின் வெப்பத்தை காற்றுக்கு வெளியிடுகிறது.',lig:'குளிரூட்டும் கோபுரம் வெப்பத்தை காற்றுக்கு வெளியிடுகிறது; ஆவியாகும் நீருக்கு மாற்று நீர் தேவை.'}}
+};
+var C=[
+{id:'coal',n:'Coal and ash',col:'#7a4a21',steps:['fuel','mill','boiler','ash'],say:'Fuel goes from the store to the mill, is ground, burns in the furnace, and what cannot burn leaves as ash.'},
+{id:'air',n:'Air and flue gas',col:'#d9730d',steps:['fan','boiler','econ','esp','chim'],say:'The fan pushes air in. The hot flue gas leaves the furnace, gives heat to the economiser and air heater, loses its dust in the ESP, and goes up the chimney.'},
+{id:'water',n:'Feed water and steam',col:'#1f5fbf',steps:['feed','econ','boiler','turb','cond'],say:'The pump sends water through the economiser to the boiler. Steam spins the turbine (and the generator), is condensed, and returns to the pump. The same water goes round and round.'},
+{id:'cool',n:'Cooling water',col:'#14877c',steps:['cond','tower'],say:'Cooling water takes the heat out of the condenser and gives it away in the cooling tower, then returns. It never mixes with the steam.'}
+];
+var OTH=[
+['Diesel-electric','⛽','Fuel + air → Diesel engine → Alternator → Electricity','Starts fast. Good for standby and remote places.'],
+['Gas turbine','🛩️','Air → Compressor → Combustion chamber → Gas turbine → Generator','Light and quick to start. Hot exhaust can feed a steam plant (combined cycle).'],
+['Hydro-electric','🌊','Reservoir → Penstock → Water turbine → Generator → Tail race','Power = ρ g Q H η. More head or flow gives more power. No fuel.'],
+['Nuclear','☢️','Reactor (fission heat) → Steam generator → Steam turbine → Generator','Steam plant with a different heat source. Detail in Unit IV.'],
+['Cogeneration','♻️','Fuel → Boiler → Back-pressure turbine → Electricity + process steam','One fuel gives power and heat, so more of the fuel energy is used.']
+];
+var CY=[
+['rank','Rankine','Basic steam cycle','Boiler, turbine, condenser, pump. Problem: steam leaves the turbine too wet, and efficiency is modest.','அடிப்படை நீராவி சுழற்சி. சிக்கல்: வெளியேறும் நீராவி ஈரமாகிறது; திறன் குறைவு.'],
+['reh','Reheat','Dries the steam','Steam goes back to the boiler after the high-pressure turbine and expands again, so it leaves drier and the blades last longer.','உயர் அழுத்த நிலைக்குப் பின் நீராவி மீண்டும் சூடாக்கப்படுகிறது; வெளியேறும் நீராவி உலர்ந்து இறகுகள் காக்கப்படுகின்றன.'],
+['reg','Regenerative','Heats the feed water','A little steam is bled from the turbine to warm the feed water, so less heat is added in the boiler and efficiency rises.','சிறிது நீராவியை எடுத்து உணவு நீரை சூடாக்குவதால் கொதிகலனில் தேவையான வெப்பம் குறைந்து திறன் உயர்கிறது.'],
+['bin','Binary vapour','Two fluids','Two working fluids cover different temperature ranges, so heat is used over a wider range.','இரண்டு செயல் திரவங்கள் வெவ்வேறு வெப்பநிலை வரம்புகளை பயன்படுத்துகின்றன.'],
+['comb','Combined','Gas turbine + steam','Exhaust heat of a gas turbine makes steam for a steam turbine, so the overall efficiency is higher than either alone.','எரிவாயு விசையாழியின் வெளியேற்ற வெப்பம் நீராவி விசையாழிக்கு பயன்படுவதால் மொத்தத் திறன் உயர்கிறது.'],
+['top','Topping','High-temperature first','A cycle working at the highest temperature rejects its heat to a lower-temperature cycle or process that uses it.','அதிக வெப்பநிலையில் இயங்கும் சுழற்சி தன் வெப்பத்தை குறைந்த வெப்பநிலை சுழற்சிக்கு அளிக்கிறது.']
+];
+var MQ=[
+['Rankine exhaust steam is too wet. Which step fixes this?','Reheat',['Reheat','Regenerative','Binary vapour']],
+['We want to use less boiler heat by warming feed water with bled steam. Which step?','Regenerative',['Reheat','Regenerative','Combined']],
+['A gas turbine exhaust is still very hot. Which step uses it?','Combined',['Combined','Reheat','Topping']]
+];
+var SITE=[['fuel','🛢️','Fuel supply','Fuel must be available for the whole life of the plant, ideally close by, with a reliable source.','எரிபொருள் ஆலையின் ஆயுள் முழுவதும் நம்பகமாக கிடைக்க வேண்டும்.'],
+['wat','💧','Water','A steam plant needs large amounts of cooling and make-up water from a river, sea or reservoir.','குளிரூட்டவும் மாற்று நீருக்கும் ஆறு, கடல் அல்லது நீர்த்தேக்கம் தேவை.'],
+['load','⚡','Nearness to load','A plant near the load centre loses less power in transmission lines.','சுமை மையத்துக்கு அருகில் இருந்தால் பரிமாற்ற இழப்பு குறைவு.'],
+['land','🏗️','Land and foundation','Enough firm land for the plant, ash disposal and future expansion.','உறுதியான நிலம், சாம்பல் கொட்ட இடம், எதிர்கால விரிவாக்கம் தேவை.'],
+['trans','🚛','Transport','Rail, road or port access to bring fuel and heavy equipment.','எரிபொருளையும் கனரக கருவிகளையும் கொண்டுவர ரயில், சாலை அல்லது துறைமுகம்.'],
+['env','🌿','Environment and rules','Distance from towns, air and water pollution limits, clearances and the people living nearby.','நகரங்களில் இருந்து தூரம், மாசு வரம்புகள், அனுமதிகள், அருகில் வாழும் மக்கள்.']];
+var CTL=[['air','🌬️','Air flow control','Keeps the right fuel to air ratio so the fuel burns completely without wasting heat.','எரிபொருள்–காற்று விகிதத்தை சரியாக வைத்து முழுமையாக எரிய உதவுகிறது.'],
+['fp','🫧','Furnace pressure control','Keeps a slight vacuum in the furnace so flame and hot gas do not leak out.','உலையில் சிறிய வெற்றிடம் வைத்து தீயும் வாயுவும் கசியாமல் தடுக்கிறது.'],
+['st','🌡️','Steam temperature control','Keeps steam temperature near its set value, for example by spray water, to protect the turbine.','நீராவி வெப்பநிலையை நிர்ணயித்த அளவில் வைத்து விசையாழியை காக்கிறது.'],
+['thr','🎚️','Throttle governing','A valve reduces the steam pressure before the turbine as load falls.','சுமை குறையும்போது வால்வு நீராவி அழுத்தத்தைக் குறைக்கிறது.'],
+['noz','🚪','Nozzle governing','Groups of nozzles are opened or closed so the steam flow follows the load.','முனைக் குழுக்களைத் திறந்து மூடி நீராவி ஓட்டத்தை சுமைக்கு ஏற்ப மாற்றுகிறது.'],
+['byp','↩️','Bypass governing','Extra steam is sent to a later stage of the turbine when the load is high.','சுமை அதிகமாகும்போது கூடுதல் நீராவி பின் நிலைக்கு அனுப்பப்படுகிறது.']];
+/* ---- helpers ---- */
+var TOTAL=Object.keys(B).length+CY.length+SITE.length+CTL.length;
+function save(){CME.wr('cme_map1',G);prog()}
+function prog(){var n=Object.keys(G).length;$('mp').textContent=n+' of '+TOTAL+' ideas';$('mpb').style.width=Math.round(100*n/TOTAL)+'%';CME.mark('u1map',n>=TOTAL)}
+function panel(pid,key,title,en,ta,col){
+ var p=$(pid);p.className='panel';p.style.borderColor=col||'';
+ p.innerHTML='<h3>'+CME.esc(title)+'</h3><p>'+CME.esc(en)+'</p><p class="ta">'+CME.esc(ta)+' <span class="note">(Tamil under review)</span></p><p><label><input type="checkbox" id="gk"'+(G[key]?' checked':'')+'> I got it</label> &nbsp; <a href="unit1.html#sessions">Open the session cards</a></p>';
+ $('gk').onchange=function(){if(this.checked)G[key]=1;else delete G[key];save();refresh()}}
+function refresh(){document.querySelectorAll('[data-k]').forEach(function(e){e.classList.toggle('got',!!G[e.dataset.k])})}
+/* ---- steam plant ---- */
+function bt(k){return B[k].t[fuel]}
+function drawBlocks(){
+ var h='';Object.keys(B).forEach(function(k){var b=B[k];
+  h+='<g class="blk2" tabindex="0" role="button" data-k="'+k+'" data-cs="'+b.cs.join(' ')+'" aria-label="'+CME.esc(bt(k))+'"><rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="10"/>'+
+  '<text x="'+(b.x+b.w/2)+'" y="'+(b.y+(b.h>60?b.h/2-6:17))+'" text-anchor="middle" dominant-baseline="middle" font-size="22">'+b.i+'</text>'+
+  '<text x="'+(b.x+b.w/2)+'" y="'+(b.y+(b.h>60?b.h/2+20:b.h-9))+'" text-anchor="middle" style="font-size:13.5px">'+CME.esc(bt(k))+'</text></g>'});
+ $('blocks').innerHTML=h;
+ document.querySelectorAll('.blk2').forEach(function(g){var go=function(){open(g.dataset.k)};g.onclick=go;g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ var v='';C.forEach(function(c){v+='<div class="vc" style="--cc:'+c.col+'"><h4>'+c.n+'</h4>'+c.steps.map(function(s,i){return (i?'<div class="ar">↓</div>':'')+'<button data-k="'+s+'" data-v="1">'+B[s].i+' '+CME.esc(bt(s))+'</button>'}).join('')+'<p class="note">'+c.say+'</p></div>'});
+ $('vflow').innerHTML=v;
+ document.querySelectorAll('#vflow button').forEach(function(b){b.onclick=function(){open(b.dataset.k)}});
+ refresh()}
+function open(k){var b=B[k];panel('p-plant',k,bt(k),b.en[fuel],b.ta[fuel])}
+function note(){$('fnote').innerHTML=fuel==='coal'?'<b>Coal plant.</b> The standard textbook plant: coal is brought by rail or road from distant mines.':'<b>Lignite plant (Neyveli-style).</b> Lignite is burnt close to where it is mined, so there is almost no fuel transport. It is wet and has a low heating value, which changes the mill, the furnace size and the heat balance. These are general features: check figures with published plant data or a visit before quoting them in an answer.'}
+function setFuel(f){fuel=f;$('fcoal').setAttribute('aria-pressed',f==='coal');$('flig').setAttribute('aria-pressed',f==='lig');note();drawBlocks();var o=$('p-plant');if(!o.classList.contains('empty')){var k=(document.getElementById('gk')||{}).id;}}
+$('fcoal').onclick=function(){setFuel('coal')};$('flig').onclick=function(){setFuel('lig')};
+/* circuits */
+var timer=null;
+function sel(id){document.querySelectorAll('.tabs [data-c]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===id)});
+ document.querySelectorAll('.pth').forEach(function(p){p.classList.toggle('dim',id!=='all'&&p.dataset.c!==id)});
+ document.querySelectorAll('.blk2').forEach(function(g){g.classList.toggle('dim',id!=='all'&&g.dataset.cs.split(' ').indexOf(id)<0)});
+ var c=C.filter(function(x){return x.id===id})[0];$('narr').textContent=c?c.n+': '+c.say:'All four circuits together. A plant runs only when all four work.'}
+document.querySelectorAll('.tabs [data-c]').forEach(function(b){b.onclick=function(){stop();sel(b.dataset.c)}});
+function stop(){if(timer){clearInterval(timer);timer=null;$('follow').textContent='▶ Follow the flow'}}
+$('follow').onclick=function(){if(timer){stop();return}var i=0;$('follow').textContent='■ Stop';sel(C[0].id);timer=setInterval(function(){i++;if(i>=C.length){stop();sel('all');return}sel(C[i].id)},6000)};
+/* other plants */
+$('oth').innerHTML=OTH.map(function(o){return '<div class="card"><h3>'+o[1]+' '+o[0]+'</h3><p style="font-weight:700">'+o[2]+'</p><p class="note">'+o[3]+'</p></div>'}).join('');
+/* cycles */
+$('chain').innerHTML=CY.map(function(c,i){return (i?'<span class="ar">→</span>':'')+'<button class="it" data-k="'+c[0]+'">'+c[1]+'<small>'+c[2]+'</small></button>'}).join('');
+document.querySelectorAll('#chain .it').forEach(function(b){b.onclick=function(){var c=CY.filter(function(x){return x[0]===b.dataset.k})[0];panel('p-cycles',c[0],c[1],c[3],c[4],'#14877c')}});
+$('mq').innerHTML=MQ.map(function(q,i){return '<p>'+(i+1)+'. '+q[0]+'<br><select data-i="'+i+'"><option value="">Choose…</option>'+q[2].map(function(o){return '<option>'+o+'</option>'}).join('')+'</select><span class="fb" id="fb'+i+'"></span></p>'}).join('');
+document.querySelectorAll('#mq select').forEach(function(s){s.onchange=function(){var q=MQ[+s.dataset.i],f=$('fb'+s.dataset.i);if(!s.value)f.textContent='';else if(s.value===q[1]){f.textContent='✅ Yes.';f.style.color='#2f7d46'}else{f.textContent='Not yet. Read the cycle boxes above and try again.';f.style.color='#b3261e'}}});
+/* radial maps */
+function shortL(t){var w=t.split(' '),two=w.slice(0,2).join(' ');return two.length<=12?two:w[0]}
+function radial(id,pid,title,col,items,tint){
+ var W=640,H=460,cx=W/2,cy=H/2,R=165,s='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+title+'">',l='<div class="list">';
+ items.forEach(function(it,i){var a=-Math.PI/2+i*2*Math.PI/items.length,x=cx+R*1.35*Math.cos(a),y=cy+R*Math.sin(a);
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="'+col+'" stroke-width="4"/>'});
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="62" fill="'+col+'"/><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="#fff" style="font:700 16px var(--body)">'+title.split('|')[0]+'</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" fill="#fff" style="font:700 16px var(--body)">'+(title.split('|')[1]||'')+'</text>';
+ items.forEach(function(it,i){var a=-Math.PI/2+i*2*Math.PI/items.length,x=cx+R*1.35*Math.cos(a),y=cy+R*Math.sin(a);
+  s+='<g class="nd" data-k="'+id+it[0]+'" tabindex="0" role="button" data-i="'+i+'"><circle cx="'+x+'" cy="'+y+'" r="46" stroke="'+col+'"/><text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" style="font-size:22px">'+it[1]+'</text><text x="'+x+'" y="'+(y+16)+'" text-anchor="middle">'+CME.esc(shortL(it[2]))+'</text></g>';
+  l+='<button style="display:block;width:100%;text-align:left;border:2px solid '+col+';background:'+tint+';border-radius:8px;padding:9px 12px;margin:4px 0;font:700 16px var(--body);cursor:pointer" data-k="'+id+it[0]+'" data-i="'+i+'">'+it[1]+' '+CME.esc(it[2])+'</button>'});
+ $('rad-'+id).innerHTML=s+'</svg>'+l+'</div>';
+ $('rad-'+id).querySelectorAll('[data-i]').forEach(function(n){var go=function(){var it=items[+n.dataset.i];panel(pid,id+it[0],it[2],it[3],it[4],col)};n.onclick=go;n.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+radial('site','p-site','Site|selection','#6a4c93',SITE,'#efe9f6');
+radial('ctl','p-ctl','Control|and governing','#c98512',CTL,'#fbf0da');
+/* keys: cycles use plain id; site/ctl prefixed */
+TOTAL=Object.keys(B).length+CY.length+SITE.length+CTL.length;
+$('refl').value=CME.rd('cme_map1_r','');$('refl').oninput=function(){CME.wr('cme_map1_r',$('refl').value)};
+note();drawBlocks();sel('all');prog();
+window.addEventListener('pagehide',stop);
+document.addEventListener('click',function(){refresh()});
+})();
+</script></body></html>
