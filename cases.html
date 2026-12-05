@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><title>Unit I Cases 2 to 5 | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:700 15px var(--body);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.tabs button.dn::after{content:" ✓"}
+.lab{font-weight:700;display:block;margin-top:12px}.lab output{float:right;color:var(--navy)}input[type=range]{width:100%}
+.tw table{border-collapse:collapse;width:100%;background:#fff;font-size:16px}.tw th,.tw td{border:1px solid var(--rule);padding:6px 8px;text-align:center}.tw th{background:#eef3fb}.tw td:first-child,.tw th:first-child{text-align:left}
+.res2{background:#eef7f0;border-left:5px solid var(--ok);border-radius:8px;padding:8px 12px;margin:10px 0}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--rule);margin:6px 0}.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.opt2{display:block;width:100%;text-align:left;border:2px solid var(--rule);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:16px var(--body);cursor:pointer}.opt2.sel{border-color:var(--navy);background:#eef3fb}
+.fbk{background:#fff8e6;border-left:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0}
+.assume{background:#fff4d6;border:1px solid #c98512;border-radius:8px;padding:6px 10px;font-size:15px;margin:8px 0}
+</style></head><body style="--c:#14877c;--t:#e0f3f1"><div id="top"></div><main id="main">
+<h1>Unit I Cases 2 to 5 <span class="note" style="font-weight:400">நிகழ்வு ஆய்வுகள்</span></h1>
+<p class="lede">Real decisions, real trade-offs. Each case starts with a Why, gives you numbers to play with, asks you to decide, and ends with a reflection. There is no single right answer in the first two. In the last two the numbers show the answer.</p>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="unit1.html#cases">Case 1: site scoring</a></p>
+<div class="assume"><b>Learning cases.</b> The situations are inspired by real plants but the figures are invented or simplified for teaching. Use real plant data when you visit a plant or read a published report.</div>
+<div class="tabs" id="tabs" role="group" aria-label="Case"></div>
+<div id="case"></div>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=CME.esc,DONE=CME.rd('cme_cases',{}),R=CME.rd('cme_cases_r',{});
+var CASES=[
+{id:2,t:'Mine-mouth lignite or coastal coal?',
+ gc:{why:'A 500 MW plant will serve a region for 30 years or more. A wrong site costs money, water and trust for decades.',how:'Compare the two sites factor by factor, give each factor a weight that matches what matters most, and test how the answer changes.',what:'Choose a site for a new 500 MW steam plant: Site L beside a lignite mine, or Site C on the coast using coal brought in by ship and rail.'},
+ ta:'இரண்டு இடங்களை காரணிகள் வாரியாக ஒப்பிட்டு எது முக்கியம் என்பதை எடை போட்டு தேர்வு செய்யுங்கள். எடையை மாற்றினால் முடிவு மாறலாம்; அதுவே இந்த ஆய்வின் பாடம்.',
+ story:'Site L: the lignite mine is next door, so there is almost no fuel transport. Lignite is wet and has a low heating value, so the boiler is large and the plant makes a lot of ash and flue gas for each unit of power. Water comes from a river and borewells and is limited in dry months. Site C: seawater is available for cooling and the port brings coal in, but the fuel travels a long way and the coast has fishing villages and sensitive ecology.',
+ fix:'Scores below are from 1 (poor) to 5 (good). They are teaching values for this case.'},
+{id:3,t:'Standby power for a rural hospital',
+ gc:{why:'When the grid fails, a hospital cannot wait. Lives depend on lights, theatre equipment and the cold store for vaccines.',how:'Size each option from the load and the outage time, then see which option holds up in a short outage and in a long one.',what:'A 30-bed rural hospital has a critical load of 60 kW. Grid outages usually last about 6 hours, but a cyclone can cut power for 24 hours. Choose a standby system.'},
+ ta:'மருத்துவமனைக்கு மின்தடை நேரத்தில் உடனடி மின்சாரம் தேவை. குறுகிய தடைக்கும் நீண்ட தடைக்கும் எது சரியாக இருக்கும் என்று கணக்கிட்டு தேர்வு செய்யுங்கள்.',
+ story:'A diesel generator starts in minutes and can run for as long as fuel lasts. A solar plus battery system runs silently with no fuel, but the battery size and the solar array grow quickly with the outage time. A gas turbine needs a gas supply and is not sensible at this small size in a village.'},
+{id:4,t:'Why a combined cycle plant uses less fuel',
+ gc:{why:'Gas is costly and carbon dioxide is a concern. A plant that gets more electricity from every unit of gas saves both.',how:'Let the gas turbine make power first. Then use its hot exhaust to make steam for a second turbine. Move the sliders to see where the energy goes.',what:'A gas turbine has efficiency η1. Its exhaust feeds a heat recovery steam generator (HRSG) that captures a fraction of the exhaust heat. A steam cycle of efficiency η2 uses that heat.'},
+ ta:'எரிவாயு டர்பைனின் சூடான வெளியேற்றத்தை நீராவி டர்பைனுக்கு பயன்படுத்தினால் ஒரே எரிபொருளில் அதிக மின்சாரம் கிடைக்கும். இணைந்த திறன் = η1 + (1 − η1) × பிடிப்பு × η2.',
+ story:'Combined efficiency = η1 + (1 − η1) × ε × η2, where ε is the share of the exhaust heat captured by the HRSG. When ε = 1 this becomes η1 + η2 − η1η2, the formula from the key answers.'},
+{id:5,t:'Cogeneration in a sugar mill',
+ gc:{why:'A sugar mill needs steam all day for heating and evaporating juice, and it has its own fuel: the bagasse left after crushing cane.',how:'Instead of making only heat, pass the steam through a back-pressure turbine first, so it makes electricity on the way to the process.',what:'A mill burns bagasse worth 100 MW of fuel energy. Boiler efficiency is 85%. Decide how much electricity E and process heat Q to take, and compare with making them separately.'},
+ ta:'ஒரே எரிபொருளில் இருந்து மின்சாரமும் வெப்பமும் எடுத்தால் எரிபொருள் தேவை குறைகிறது. பயன்படுத்திய ஆற்றல் காரணி = (மின் + வெப்பம்) ÷ எரிபொருள் ஆற்றல்.',
+ story:'Separate production: the grid supplies the electricity (power station efficiency assumed 30%) and a separate boiler supplies the heat (efficiency 85%). Cogeneration: one boiler and a back-pressure turbine supply both, so less fuel is needed in total.'}
+];
+function gc(c){return '<div class="gc"><div class="why"><h3>Why</h3><p>'+E(c.gc.why)+'</p></div><div class="how"><h3>How</h3><p>'+E(c.gc.how)+'</p></div><div class="what"><h3>What</h3><p>'+E(c.gc.what)+'</p></div></div><p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px">'+E(c.ta)+' <span class="note">(Tamil under review)</span></p>'}
+function refl(c,q){return '<div class="card"><h3>Reflect</h3><p>'+E(q)+'</p><textarea id="rf" rows="4" style="width:100%;font:16px var(--body)" aria-label="Reflection"></textarea><p class="note">Saved on this device as you type.</p><label><input type="checkbox" id="dn"> I finished this case</label></div>'}
+function wire(c){var r=$('rf');r.value=R[c.id]||'';r.oninput=function(){R[c.id]=r.value;CME.wr('cme_cases_r',R)};var d=$('dn');d.checked=!!DONE[c.id];d.onchange=function(){if(d.checked)DONE[c.id]=1;else delete DONE[c.id];CME.wr('cme_cases',DONE);tabs();CME.mark('u1cases',Object.keys(DONE).length>=CASES.length)}}
+function tabs(){$('tabs').innerHTML=CASES.map(function(c){return '<button data-id="'+c.id+'"'+(DONE[c.id]?' class="dn"':'')+' aria-pressed="'+(c.id===cur)+'">Case '+c.id+'</button>'}).join('');document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){show(+b.dataset.id)}})}
+var cur=+(location.hash.replace('#c',''))||2;
+function show(id){cur=id;history.replaceState(null,'','#c'+id);tabs();var c=CASES.filter(function(x){return x.id===id})[0];
+ $('case').innerHTML='<h2>Case '+c.id+': '+E(c.t)+'</h2>'+gc(c)+'<p>'+E(c.story)+'</p>'+(c.fix?'<p class="note">'+E(c.fix)+'</p>':'')+'<div id="tool"></div>';
+ ({2:c2,3:c3,4:c4,5:c5})[id](c);$('case').insertAdjacentHTML('beforeend',refl(c,RQ[id]));wire(c)}
+var RQ={2:'Which weight did you change to make the other site win? What does that tell you about how decisions on plants are really made, and who should be asked about the weights?',3:'Why is a hybrid (battery for short outages, diesel for long ones) often the safest choice for a hospital? What would you check before ordering the equipment?',4:'What happens to the combined efficiency if the HRSG captures only half the exhaust heat? Which part of the plant would you improve first, and why?',5:'List two reasons a mill owner might still choose to make electricity only, and one reason cogeneration is better for the village around the mill.'};
+/* ---------- Case 2 ---------- */
+function c2(c){
+ var F=[['Fuel cost and transport',5,2,5],['Cooling water',3,5,4],['Nearness to load',3,4,2],['Ash and environment',2,3,3],['Fuel quality (boiler efficiency)',2,4,3]];
+ var h='<div class="card"><h3>Set your weights (1 = minor, 5 = vital)</h3>';
+ F.forEach(function(f,i){h+='<label class="lab" for="w'+i+'">'+f[0]+' <output id="o'+i+'">'+f[3]+'</output></label><input type="range" id="w'+i+'" min="1" max="5" value="'+f[3]+'">'});
+ h+='</div><div class="tw card"><table><thead><tr><th>Factor</th><th>Weight</th><th>Site L score</th><th>Site C score</th></tr></thead><tbody id="tb"></tbody></table></div><div class="res2" id="r2" aria-live="polite"></div>';
+ h+='<div class="card"><h3>Your decision</h3><button class="opt2" data-v="L">Site L: next to the lignite mine</button><button class="opt2" data-v="C">Site C: on the coast</button><div id="fb2"></div></div>';
+ $('tool').innerHTML=h;
+ function up(){var tl=0,tc=0,b='';F.forEach(function(f,i){var w=+$('w'+i).value;$('o'+i).textContent=w;tl+=w*f[1];tc+=w*f[2];b+='<tr><td>'+f[0]+'</td><td>'+w+'</td><td>'+f[1]+'</td><td>'+f[2]+'</td></tr>'});
+  b+='<tr><th>Total</th><th></th><th>'+tl+'</th><th>'+tc+'</th></tr>';$('tb').innerHTML=b;
+  $('r2').innerHTML='<b>'+(tl>tc?'Site L leads':tc>tl?'Site C leads':'Tie')+'</b> ('+tl+' against '+tc+'). Move the weights and watch the answer change.'}
+ for(var i=0;i<F.length;i++)$('w'+i).oninput=up;up();
+ document.querySelectorAll('.opt2').forEach(function(b){b.onclick=function(){document.querySelectorAll('.opt2').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+  $('fb2').innerHTML='<div class="fbk">'+(b.dataset.v==='L'?'<b>You chose Site L.</b> Good when fuel cost and a short supply chain matter most. Be ready to answer: how large is the ash pond, where does the water come from in a dry year, and how will you deal with the wet fuel?':'<b>You chose Site C.</b> Good when water, fuel quality and a flexible fuel supply matter most. Be ready to answer: how will you protect the coastal ecology and fishing families, and what happens if coal prices rise?')+'<br>Either choice is acceptable if you can defend it with the weights you set.</div>'}})}
+/* ---------- Case 3 ---------- */
+function c3(c){
+ var h='<div class="card"><h3>Hospital data</h3><label class="lab" for="L">Critical load <output id="oL"></output></label><input type="range" id="L" min="20" max="150" step="5" value="60"><label class="lab" for="H">Outage time <output id="oH"></output></label><input type="range" id="H" min="1" max="24" value="6">'+
+ '<label class="lab" for="D">Usable battery depth of discharge <output id="oD"></output></label><input type="range" id="D" min="50" max="90" step="5" value="80"><label class="lab" for="S">Sunshine hours per day (full sun equivalent) <output id="oS"></output></label><input type="range" id="S" min="3" max="7" step="0.5" value="5">'+
+ '<p class="assume">Assumptions you can change: diesel use 0.28 litre per kWh at a good load, solar performance ratio 0.75. These are typical teaching values, not a quotation.</p></div>';
+ h+='<div class="tw card"><table><thead><tr><th>Option</th><th>What you need for this outage</th></tr></thead><tbody id="t3"></tbody></table></div><div class="res2" id="r3" aria-live="polite"></div>';
+ h+='<div class="card"><h3>Your decision</h3><button class="opt2" data-v="d">Diesel generator only</button><button class="opt2" data-v="s">Solar and battery only</button><button class="opt2" data-v="h">Hybrid: solar and battery for short outages, diesel generator for long ones</button><div id="fb3"></div></div>';
+ $('tool').innerHTML=h;
+ function up(){var L=+$('L').value,H=+$('H').value,D=+$('D').value/100,S=+$('S').value,e=L*H;$('oL').textContent=L+' kW';$('oH').textContent=H+' h';$('oD').textContent=Math.round(D*100)+'%';$('oS').textContent=S+' h';
+  var bat=e/D,sol=e/(S*0.75),dl=e*0.28;
+  $('t3').innerHTML='<tr><td>Energy needed in the outage</td><td>'+e.toFixed(0)+' kWh</td></tr><tr><td>Diesel generator</td><td>about '+dl.toFixed(0)+' litres of diesel</td></tr><tr><td>Battery bank</td><td>about '+bat.toFixed(0)+' kWh of battery</td></tr><tr><td>Solar array to recharge in one day</td><td>about '+sol.toFixed(0)+' kW peak</td></tr>';
+  $('r3').innerHTML=H>=12?'<b>Long outage.</b> A battery of '+bat.toFixed(0)+' kWh is very large. Diesel needs only '+dl.toFixed(0)+' litres. Try the 6-hour case again and compare.':'<b>Short outage.</b> A battery of '+bat.toFixed(0)+' kWh can cover this silently. Now move the outage time to 24 hours and see what happens to the battery size.'}
+ ['L','H','D','S'].forEach(function(i){$(i).oninput=up});up();
+ document.querySelectorAll('.opt2').forEach(function(b){b.onclick=function(){document.querySelectorAll('.opt2').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+  var m={d:'<b>Diesel only.</b> Reliable for long outages and quick to start, but it needs fuel stock, regular testing and gives noise and smoke. A cyclone could also block fuel delivery.',s:'<b>Solar and battery only.</b> Silent and fuel free, but you saw how fast the battery and array grow with outage time. A 24-hour cyclone outage with little sun would not be covered.',h:'<b>Hybrid.</b> The battery and solar cover the common short outages cheaply and silently. The diesel generator covers the rare long ones. This is usually the most robust choice. Before ordering: confirm the critical load list, the battery life and the fuel storage rules.'};
+  $('fb3').innerHTML='<div class="fbk">'+m[b.dataset.v]+'</div>'}})}
+/* ---------- Case 4 ---------- */
+function c4(c){
+ var h='<div class="card"><label class="lab" for="a">Gas turbine efficiency η1 <output id="oa"></output></label><input type="range" id="a" min="28" max="42" value="35"><label class="lab" for="b">Share of exhaust heat captured by the HRSG, ε <output id="ob"></output></label><input type="range" id="b" min="40" max="100" step="5" value="90"><label class="lab" for="d">Steam cycle efficiency η2 <output id="od"></output></label><input type="range" id="d" min="20" max="38" value="30"></div>'+
+ '<div class="card"><h3>Where does 100 units of gas energy go?</h3><div class="bar" id="bar" role="img"></div><div class="res2" id="r4" aria-live="polite"></div></div>'+
+ '<div class="card"><h3>Predict, then test</h3><p>With η1 = 35%, ε = 100% and η2 = 30%, what is the combined efficiency? <input id="g" type="number" step="0.1" style="width:90px;font:16px var(--body)" aria-label="Your answer in percent"> % <button class="btn" id="ck" style="padding:6px 14px">Check</button></p><div id="fb4"></div></div>';
+ $('tool').innerHTML=h;
+ function up(){var a=+$('a').value/100,b=+$('b').value/100,d=+$('d').value/100;$('oa').textContent=(a*100)+'%';$('ob').textContent=(b*100)+'%';$('od').textContent=(d*100)+'%';
+  var g=a*100,s=(1-a)*b*d*100,l=100-g-s,t=g+s;
+  $('bar').innerHTML='<span style="background:#1f3864;width:'+g+'%">Gas turbine '+g.toFixed(1)+'</span><span style="background:#14877c;width:'+s+'%">Steam '+s.toFixed(1)+'</span><span style="background:#9aa5bd;width:'+l+'%">Lost '+l.toFixed(1)+'</span>';
+  $('r4').innerHTML='<b>Combined efficiency = '+t.toFixed(1)+'%.</b> Steam turbine adds '+s.toFixed(1)+' points. Gas turbine alone gives '+g.toFixed(1)+'%. Compare with a steam plant alone at about 35% (typical).'}
+ ['a','b','d'].forEach(function(i){$(i).oninput=up});up();
+ $('ck').onclick=function(){var v=parseFloat($('g').value);var ans=35+65*0.30;var ok=Math.abs(v-ans)<0.6;$('fb4').innerHTML='<div class="fbk">'+(isNaN(v)?'Type a number first.':ok?'<b>Correct.</b> 35 + (1 − 0.35) × 1 × 0.30 = 54.5%.':'<b>Not yet.</b> The answer is 54.5%: 35 + 65 × 0.30. The steam cycle only gets the heat the gas turbine rejected, which is 65% of the fuel, not 100%.')+'</div>'}}
+/* ---------- Case 5 ---------- */
+function c5(c){
+ var h='<div class="card"><label class="lab" for="e">Electricity taken, E <output id="oe"></output></label><input type="range" id="e" min="0" max="35" value="15"><label class="lab" for="q">Process heat taken, Q <output id="oq"></output></label><input type="range" id="q" min="0" max="85" value="60"><label class="lab" for="g">Efficiency of the power station that would supply the grid <output id="og"></output></label><input type="range" id="g" min="25" max="40" value="30"><p class="assume">Fuel energy 100 MW. Boiler efficiency 85%, so E + Q cannot exceed 85 MW. The separate heat boiler is assumed to be 85% efficient.</p></div>'+
+ '<div class="tw card"><table><thead><tr><th></th><th>Separate production</th><th>Cogeneration</th></tr></thead><tbody id="t5"></tbody></table></div><div class="res2" id="r5" aria-live="polite"></div>'+
+ '<div class="card"><h3>Your decision: which turbine suits the mill?</h3><button class="opt2" data-v="c">Condensing turbine: all steam goes to a condenser</button><button class="opt2" data-v="b">Back-pressure turbine: exhaust steam goes to the process</button><button class="opt2" data-v="x">Extraction-condensing turbine: some steam is taken to the process, the rest condenses</button><div id="fb5"></div></div>';
+ $('tool').innerHTML=h;
+ function up(){var e=+$('e').value,q=+$('q').value,g=+$('g').value/100;if(e+q>85){if(this&&this.id==='e')q=85-e;else e=85-q;$('e').value=e;$('q').value=q}
+  $('oe').textContent=e+' MW';$('oq').textContent=q+' MW';$('og').textContent=Math.round(g*100)+'%';
+  var Fs=e/g+q/0.85,Fc=100,eufS=(e+q)/Fs*100,eufC=(e+q)/Fc*100,pes=(Fs-Fc)/Fs*100;
+  $('t5').innerHTML='<tr><td>Fuel used (MW)</td><td>'+Fs.toFixed(1)+'</td><td>'+Fc.toFixed(1)+'</td></tr><tr><td>Electricity + heat delivered (MW)</td><td>'+(e+q)+'</td><td>'+(e+q)+'</td></tr><tr><td>Energy utilisation factor</td><td>'+eufS.toFixed(0)+'%</td><td>'+eufC.toFixed(0)+'%</td></tr>';
+  $('r5').innerHTML='<b>Primary energy saving = '+pes.toFixed(1)+'%.</b> '+(pes>0?'Cogeneration needs less fuel for the same electricity and heat.':'Cogeneration gives no saving with these numbers. Try more heat or less electricity.')}
+ ['e','q','g'].forEach(function(i){$(i).oninput=up});up();
+ document.querySelectorAll('.opt2').forEach(function(b){b.onclick=function(){document.querySelectorAll('.opt2').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+  var m={c:'<b>Condensing.</b> Gives the most electricity per unit of steam but throws the condenser heat away. The mill still needs its process heat from somewhere else, so you lose the cogeneration saving.',b:'<b>Back-pressure.</b> The exhaust steam goes to juice heating and evaporation, so almost no steam heat is wasted. This is the classic mill choice. The electricity output follows the process steam demand.',x:'<b>Extraction-condensing.</b> More flexible: the mill can make more electricity in the off-season when process steam is not needed, using the condensing section. It costs more and is more complex. A good choice when the mill sells power all year.'};
+  $('fb5').innerHTML='<div class="fbk">'+m[b.dataset.v]+'</div>'}})}
+tabs();show(cur);
+})();
+</script></body></html>
