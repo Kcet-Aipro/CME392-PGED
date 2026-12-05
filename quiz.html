@@ -14,7 +14,11 @@
 <div class="gamebar"><span class="pill" id="pq"></span><span class="pill" id="ps"></span><span class="pill" id="pt"></span></div>
 <h2 id="qt" style="font-size:22px"></h2><div id="opts"></div><div id="fb" class="res" hidden></div><p><button class="btn" id="nx" hidden>Next</button></p></section>
 <section id="end" class="card" hidden><h2>Finished</h2><p id="sum"></p>
-<div id="lbbox"><p><label><input type="checkbox" id="opt"> Show my nickname on the class leaderboard</label> <input type="text" id="nick" maxlength="16" placeholder="nickname, not your name" size="18"></p></div>
+<div id="lbbox"><p id="nickrow"><label>Nickname <input type="text" id="nick" maxlength="16" placeholder="not your real name" size="18"></label></p>
+<div id="sendrow" hidden><p class="note">To join the class leaderboard, send your result to your faculty. Your register number is seen only by your faculty. Classmates see only your nickname.</p>
+<p><label>Register number <input type="text" id="reg" inputmode="numeric" maxlength="14" size="16" autocomplete="off"></label> <label>Class code <input type="text" id="code" maxlength="12" size="10" autocomplete="off"></label></p>
+<p><button class="btn" id="send">📤 Send my result</button> <span id="sendmsg" class="ok" aria-live="polite"></span></p>
+<div id="clbbox" hidden><h3 id="clbt">Class leaderboard</h3><div class="tw"><table><thead><tr><th>#</th><th>Nickname</th><th>Best points</th><th>Games</th></tr></thead><tbody id="clb"></tbody></table></div></div></div></div>
 <button class="btn" id="again">Play again</button><a class="btn alt" href="unit1.html">Back to Unit I</a>
 <h3>Leaderboard (this device)</h3><div class="tw"><table><thead><tr><th>#</th><th>Nickname</th><th>Set</th><th>Points</th></tr></thead><tbody id="lb"></tbody></table></div>
 <p class="note" id="lbn"></p></section></main><footer id="foot"></footer>
@@ -22,7 +26,7 @@
 (function(){
 var qs=new URLSearchParams(location.search),sel=document.getElementById('set');
 var p=qs.get('set');if(p==='u1'||p==='1')sel.value='1';else if(p==='diag')sel.value='diag';
-var pool,cur=0,score=0,streak=0,ans=0,timer=null,left=20,game=false,Q=[];
+var pool,cur=0,score=0,streak=0,ans=0,timer=null,left=20,game=false,Q=[],items=[],t0=0;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function $(i){return document.getElementById(i)}
 var bests=CME.rd('cme_best',{});function showBest(){var b=bests[sel.value];$('best').textContent=b?'Your best on this set: '+b+' points.':''}sel.onchange=showBest;showBest();
@@ -41,7 +45,7 @@ function start(){var u=sel.value==='diag'?0:+sel.value;pool=QDATA.filter(functio
   else Q=shuffle(pool).slice(0,10);
   if(!Q.length){alert('No questions match this choice. Try Mixed level or All sessions.');return}}
  else Q=shuffle(pool).slice(0,10);
- game=document.querySelector('input[name=mode]:checked').value==='game';cur=0;score=0;streak=0;ans=0;$('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;show()}
+ game=document.querySelector('input[name=mode]:checked').value==='game';cur=0;score=0;streak=0;ans=0;items=[];t0=Date.now();$('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;show()}
 function show(){var q=Q[cur];$('pq').textContent='Question '+(cur+1)+' of '+Q.length;$('ps').textContent='Points: '+score+(game&&streak>1?'  🔥 streak '+streak:'');
  $('qt').textContent=q.q;$('fb').hidden=true;$('nx').hidden=true;var idx=shuffle([0,1,2,3]);Q[cur].ord=idx;
  $('opts').innerHTML='';idx.forEach(function(i){var b=document.createElement('button');b.className='opt';b.textContent=q.o[i];b.onclick=function(){pick(b,i)};$('opts').appendChild(b)});
@@ -49,7 +53,7 @@ function show(){var q=Q[cur];$('pq').textContent='Question '+(cur+1)+' of '+Q.le
 function pick(b,i){clearInterval(timer);var q=Q[cur],ok=i===q.a,bs=$('opts').children;
  for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===q.o[q.a])bs[k].classList.add('right')}
  if(b&&!ok)b.classList.add('wrong');
- if(ok){ans++;if(game){streak++;score+=10+Math.max(0,left)+(streak>2?5:0)}else score+=10}else streak=0;
+ items.push([q.id,ok?1:0]);if(ok){ans++;if(game){streak++;score+=10+Math.max(0,left)+(streak>2?5:0)}else score+=10}else streak=0;
  $('ps').textContent='Points: '+score+(game&&streak>1?'  🔥 streak '+streak:'');
  $('fb').hidden=false;var h=(i===-1?'Time is up. ':ok?'Correct. ':'Not quite. ')+CME.esc(q.e);
  if(q.oe){h+='<ul style="margin:8px 0 0;padding-left:18px;font-weight:400">'+q.ord.map(function(k){return '<li>'+(k===q.a?'✔ ':'✖ ')+'<b>'+CME.esc(q.o[k])+'</b>: '+CME.esc(q.oe[k])+'</li>'}).join('')+'</ul>'}
@@ -59,10 +63,26 @@ $('nx').onclick=function(){cur++;if(cur<Q.length)show();else finish()};
 function finish(){$('play').hidden=true;$('end').hidden=false;var s=sel.value;
  $('sum').textContent='You answered '+ans+' of '+Q.length+' correctly and scored '+score+' points'+(game?' in game mode.':'.');
  if(!bests[s]||score>bests[s]){bests[s]=score;CME.wr('cme_best',bests)}
- var L=CME.rd('cme_lb',[]);var nick=CME.rd('cme_nick','');$('nick').value=nick;$('lbbox').hidden=!SITE.leaderboard.optIn||!game;
- if(game){$('opt').onchange=sv;$('nick').onchange=sv;function sv(){var n=$('nick').value.trim().slice(0,16);CME.wr('cme_nick',n)}
-  L.push({n:nick||'Me',s:s==='diag'?'Starter':'Unit '+s,p:score,t:Date.now()});L.sort(function(a,b){return b.p-a.p});L=L.slice(0,SITE.leaderboard.top);CME.wr('cme_lb',L)}
- $('lb').innerHTML=L.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+'</td><td>'+r.s+'</td><td>'+r.p+'</td></tr>'}).join('')||'<tr><td colspan=4>Play a game-mode round to appear here.</td></tr>';
+ var L=CME.rd('cme_lb',[]),P=CME.prof(),live=!!SITE.analytics.endpoint,entry=null;
+ $('nick').value=P.nick||'';$('reg').value=P.reg||'';$('code').value=P.code||'';$('sendmsg').textContent='';$('send').disabled=false;$('clbbox').hidden=true;
+ $('lbbox').hidden=!SITE.leaderboard.optIn;$('sendrow').hidden=!live;
+ if(game){entry={n:P.nick||'Me',s:s==='diag'?'Starter':'Unit '+s,p:score,t:Date.now()};L.push(entry);L.sort(function(a,b){return b.p-a.p});L=L.slice(0,SITE.leaderboard.top);CME.wr('cme_lb',L)}
+ function draw(){$('lb').innerHTML=L.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+'</td><td>'+r.s+'</td><td>'+r.p+'</td></tr>'}).join('')||'<tr><td colspan=4>Play a game-mode round to appear here.</td></tr>'}
+ function saveP(){var p={reg:$('reg').value.trim(),nick:$('nick').value.trim().slice(0,16),code:$('code').value.trim()};CME.setProf(p);return p}
+ function msg(t){$('sendmsg').textContent=t}
+ $('nick').onchange=function(){var p=saveP();if(entry){entry.n=p.nick||'Me';CME.wr('cme_lb',L);draw()}};
+ $('send').onclick=function(){var p=saveP();
+  if(!/^[0-9]{8,14}$/.test(p.reg)){msg('Type your register number (digits only).');return}
+  if(!p.nick){msg('Choose a nickname. Do not use your real name.');return}
+  if(!p.code){msg('Type the class code your faculty gave you.');return}
+  if(entry){entry.n=p.nick;CME.wr('cme_lb',L);draw()}
+  $('send').disabled=true;msg('Sending…');
+  CME.api('quiz',{nick:p.nick,quizId:String(s),mode:game?'Game':'Practice',score:score,max:Q.length*(game?35:10),seconds:Math.round((Date.now()-t0)/1000),items:items}).then(function(r){
+   if(!r.ok){$('send').disabled=false;msg(CME.apiMsg(r.error));return}
+   msg('✅ Sent. Well played, '+p.nick+'!');
+   if(game)CME.lb(String(s)).then(function(c){if(!c.ok)return;$('clbt').textContent='Class leaderboard ('+(s==='diag'?'Starter':'Unit '+s)+')';
+    $('clb').innerHTML=c.rows.map(function(r,i){return '<tr'+(r.n===p.nick?' style="font-weight:700"':'')+'><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+'</td><td>'+r.p+'</td><td>'+r.a+'</td></tr>'}).join('')||'<tr><td colspan=4>No scores yet.</td></tr>';$('clbbox').hidden=false})})};
+ draw();
  $('lbn').textContent=SITE.analytics.endpoint?'Class leaderboard is on.':'The class-wide leaderboard switches on when the course register is connected. For now scores stay on this device.'}
 })();
 </script></body></html>

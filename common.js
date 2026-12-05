@@ -10,6 +10,13 @@ window.CME={
  today:function(){var q=new URLSearchParams(location.search).get('today');return q||CME.ymd(new Date())},
  fmt:function(iso){var d=new Date(iso+'T00:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})},
  esc:function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')},
+ prof:function(){return CME.rd('cme_prof',{reg:'',nick:'',code:''})},
+ setProf:function(p){CME.wr('cme_prof',p)},
+ api:function(action,data){var u=S.analytics&&S.analytics.endpoint;if(!u)return Promise.resolve({ok:false,error:'off'});var p=CME.prof();
+  var body=Object.assign({action:action,reg:p.reg,code:p.code},data);
+  return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()}).catch(function(){return{ok:false,error:'network'}})},
+ lb:function(set){var u=S.analytics&&S.analytics.endpoint;if(!u)return Promise.resolve({ok:false});return fetch(u+(u.indexOf('?')<0?'?':'&')+'action=lb&set='+encodeURIComponent(set||'')).then(function(r){return r.json()}).catch(function(){return{ok:false}})},
+ apiMsg:function(e){return({code:'The class code is not right. Ask your faculty for it.',reg:'This register number is not on the class list. Check the digits.',limit:'Too many sends in one hour. Try again later.',network:'No connection right now. Your score is safe on this device. Try again later.',off:'Not connected yet.'})[e]||'Could not send. Try again later.'},
  done:function(){return CME.rd('cme_done',{})},
  mark:function(k,v){var d=CME.done();if(v)d[k]=1;else delete d[k];CME.wr('cme_done',d)}
 };
