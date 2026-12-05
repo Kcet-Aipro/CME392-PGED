@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><title>AI Coach | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0}.rules>div{background:#fff;border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:10px;padding:10px 14px}.rules h3{margin:0 0 4px;font-size:18px}
+.bld label{display:block;font-weight:700;margin-top:12px}.bld select,.bld textarea{width:100%;font:16px var(--body);padding:8px;border:1px solid var(--rule);border-radius:8px;background:#fff}
+pre#out{white-space:pre-wrap;word-break:break-word;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:12px 14px;font:15px/1.5 var(--body);margin:10px 0}
+.cmp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.cmp div{border-radius:10px;padding:10px 14px;border:1px solid var(--rule);background:#fff}.cmp .bad{border-left:6px solid var(--bad)}.cmp .good{border-left:6px solid var(--ok)}
+.ok{color:var(--ok);font-weight:700}
+</style></head><body style="--c:#c43d52;--t:#fbe9ec"><div id="top"></div><main id="main">
+<h1>AI Coach <span class="note" style="font-weight:400">செயற்கை நுண்ணறிவு பயிற்சியாளர்</span></h1>
+<p class="lede">An AI app can be a patient coach at 10 pm when no teacher is around. It can also give wrong answers or do your thinking for you. This page helps you use it the right way. No AI runs on this site: you build a good prompt here and paste it into the AI app you already use.</p>
+<div class="gc"><div class="why"><h3>Why</h3><p>Your learning must stay yours. The AI should make you think harder, not less.</p></div><div class="how"><h3>How</h3><p>Try first. Ask for a hint, not the answer. Check every number with your notes and your steam table.</p></div><div class="what"><h3>What</h3><p>Pick a session and a type of help. Copy the prompt. Paste it into your AI app.</p></div></div>
+<p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px;margin-top:12px">முதலில் நீங்களே முயலுங்கள். விடையை அல்ல, குறிப்பை (hint) கேளுங்கள். AI தவறாகவும் சொல்லலாம்; உங்கள் குறிப்புகளுடன் சரிபாருங்கள். <span class="note">(Tamil under review)</span></p>
+
+<section class="blk"><h2>Five rules for using AI</h2>
+<div class="rules"><div><h3>1. Try first</h3><p>Write your own answer or attempt before you ask. Even a wrong try helps the AI help you.</p></div>
+<div><h3>2. Hints before answers</h3><p>Ask for a hint, then another, and the full answer last.</p></div>
+<div><h3>3. Keep it private</h3><p>Never type your name, register number, phone number, photos or any exam or test question paper.</p></div>
+<div><h3>4. Check everything</h3><p>AI can be confident and wrong, most of all with numbers. Check against the notes, the key answers page and your steam table.</p></div>
+<div><h3>5. Say it in your own words</h3><p>After the chat, write two lines of what you learned. If you cannot, ask again.</p></div></div>
+<div class="card" style="border-left:6px solid var(--bad)"><b>Assignments and tests.</b> Follow your teacher's rule for each assignment. Copying an AI answer into an assignment is not your learning and may lose you marks. Use the AI to understand, then write in your own words.</div></section>
+
+<section class="blk"><h2>Build your prompt</h2><div class="card bld">
+<label for="ses">1. Which session?</label><select id="ses"></select>
+<label for="typ">2. What kind of help?</label><select id="typ"></select>
+<label for="lng">3. Which language?</label><select id="lng"><option value="en">Simple English</option><option value="ta">Tamil with English technical words</option><option value="both">Both: Tamil and English</option></select>
+<label for="lvl">4. How well do you know this topic?</label><select id="lvl"><option value="new">Brand new to me</option><option value="some">I know a little</option><option value="rev">I am revising</option></select>
+<label for="att">5. Your own attempt (optional, but it makes the help much better)</label><textarea id="att" rows="4" placeholder="Write what you know, or your answer so far. Do not type your name or register number."></textarea>
+</div>
+<h3>Your prompt <span class="note">(copy it and paste it into your AI app)</span></h3>
+<pre id="out" tabindex="0"></pre>
+<p><button class="btn" id="cp">📋 Copy prompt</button> <span id="cpm" class="ok" aria-live="polite"></span></p>
+<p class="note">If the copy button does not work on your phone, press and hold on the prompt, choose Select all, then Copy.</p></section>
+
+<section class="blk"><h2>A weak prompt and a strong prompt</h2><div class="cmp"><div class="bad"><b>Weak</b><p>"Explain reheat cycle."</p><p class="note">Too vague. The answer may be too long, too hard, or not for your syllabus.</p></div><div class="good"><b>Strong</b><p>"I am a B.E. Mechanical student studying reheat cycles. Use simple words. Ask me one question first. Give a hint before the answer. Here is my try: …"</p><p class="note">Says who you are, what you need, how to help, and shows your attempt.</p></div></div></section>
+
+<section class="blk"><h2>After the chat</h2><div class="card"><p>Write what you learned in two lines, in your own words. What is one thing the AI said that you want to check with your teacher or your notes?</p><textarea id="refl" rows="3" style="width:100%;font:16px var(--body)" aria-label="What I learned"></textarea><p class="note">Saved on this device as you type.</p></div></section>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="keyanswers.html">✍️ Key answers</a><a class="btn alt" href="quiz.html?set=1">🎮 Practice</a></p>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S=SCHEDULE.filter(function(x){return x.u==='I'&&x.t==='Lecture'});
+$('ses').innerHTML=S.map(function(x){return '<option value="'+x.n+'">Session '+x.n+': '+CME.esc(x.topic.length>70?x.topic.slice(0,68)+'…':x.topic)+'</option>'}).join('')+'<option value="0">Whole Unit I</option>';
+var T={
+explain:['Explain it simply','Explain this topic in short steps. Use an example from daily life or from a power plant I may have seen. After each step, ask me a small question before you continue.'],
+quiz:['Quiz me, one question at a time','Ask me 5 multiple-choice questions, one at a time, in the style of Anna University Part A. Wait for my answer. Tell me if I am right, and explain why each wrong option is wrong. Start easy and get harder.'],
+hint:['Hint ladder for a numerical problem','I will give you a numerical problem. Do not solve it at once. Give me Hint 1 only. If I am still stuck, give Hint 2, then Hint 3, and show the full solution last. Remind me to check any steam table value against my own steam table.'],
+two:['Check my 2-mark answer','Check my 2-mark answer below. Tell me what is correct, what is missing and how to improve it in two lines. Do not rewrite the whole answer for me. Then ask me to try again.'],
+thirteen:['Check my 13-mark answer outline','Check my 13-mark answer outline below. Look at: introduction, diagram, explanation, merits and demerits, and the closing line. Tell me what is missing and which key points an Anna University examiner would look for. Do not write the full answer for me.'],
+story:['Give me a memory story or picture','Help me remember this topic. Give me one simple story, comparison or picture in words that I can remember in the exam, and then ask me to repeat it in my own words.'],
+plan:['Plan 30 minutes of study','Make a 30-minute study plan for this topic: 5 minutes to read, 10 minutes to try questions, 10 minutes to write a short answer, and 5 minutes to check. Tell me what to do in each part.'],
+confuse:['Clear a confusion','I am confused about this topic. First ask me two short questions to find exactly where I am confused. Then explain only that part, and check that I understood.']
+};
+$('typ').innerHTML=Object.keys(T).map(function(k){return '<option value="'+k+'">'+T[k][0]+'</option>'}).join('');
+var LV={new:'I am new to this topic, so start from the basics.',some:'I know a little about this topic, so do not repeat the very basics.',rev:'I am revising for an exam, so be brief and focus on what the examiner asks.'};
+var LG={en:'Reply in simple English with short sentences. Explain every technical word the first time you use it.',ta:'Reply in simple Tamil. Keep technical words in English with the Tamil meaning in brackets.',both:'Reply in two parts: first in simple Tamil, then in simple English. Keep technical words in English.'};
+function build(){var s=+$('ses').value,sess=S.filter(function(x){return x.n===s})[0],topic=s?('"'+sess.topic.split(';')[0]+'"'+' (Session '+s+')'):'the whole of Unit I (Introduction to power plants)';
+ var p='I am a B.E. Mechanical Engineering student in Anna University Regulation 2021, studying CME392 Power Generation Equipment Design, Unit I (Introduction). Today\'s topic is '+topic+'.\n\n'+LV[$('lvl').value]+' '+LG[$('lng').value]+'\n\nHow I want you to help: '+T[$('typ').value][1]+'\n\nRules for you: Stay within my syllabus. Do not invent numbers or facts; if you are not sure, say so. Do not give the full answer before I have tried. Keep each reply short.';
+ var a=$('att').value.trim();if(a)p+='\n\nMy own attempt or question:\n'+a;else if(['two','thirteen','hint'].indexOf($('typ').value)>=0)p+='\n\nMy own attempt or question: [paste your question and your try here before sending]';
+ $('out').textContent=p}
+['ses','typ','lng','lvl','att'].forEach(function(i){$(i).oninput=build;$(i).onchange=build});build();
+$('cp').onclick=function(){var t=$('out').textContent;function ok(){$('cpm').textContent='Copied. Now paste it into your AI app.';setTimeout(function(){$('cpm').textContent=''},4000)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+ function fb(){var r=document.createRange();r.selectNodeContents($('out'));var sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{if(document.execCommand('copy'))ok();else $('cpm').textContent='Press Copy on your phone menu now.'}catch(e){$('cpm').textContent='Press Copy on your phone menu now.'}}};
+$('refl').value=CME.rd('cme_tutor_r','');$('refl').oninput=function(){CME.wr('cme_tutor_r',$('refl').value)};
+})();
+</script></body></html>
