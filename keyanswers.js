@@ -1,0 +1,722 @@
+/* Key answers, Unit I. Tamil lines are drafted and must be reviewed by the faculty. Worked numbers in session 9 use IAPWS-IF97 steam table values; verify against the prescribed table. */
+window.KA=[
+{
+"n": 2,
+"topic": "Types of power plants and energy sources",
+"two": [
+{
+"q": "Classify power plants according to the source of energy.",
+"a": "Thermal (coal, oil, gas), hydro-electric, nuclear and non-conventional (solar, wind, geothermal, biomass). They differ in the energy that drives the turbine.",
+"ta": "அனல், நீர், அணு, மரபுசாரா (சூரியன், காற்று) என எரிசக்தி மூலத்தைப் பொறுத்து பிரிக்கலாம்."
+},
+{
+"q": "What is a base-load plant?",
+"a": "A plant that runs continuously at steady high load to meet the minimum demand of the grid. Large coal, nuclear and run-of-river hydro plants are examples because their running cost is low.",
+"ta": "தொடர்ந்து நிலையான அதிக சுமையில் இயங்கி மின் தொகுப்பின் குறைந்தபட்ச தேவையை நிறைவு செய்யும் நிலையம்."
+}
+],
+"b": {
+"q": "Explain the different types of power plants and the energy sources used for generating electricity.",
+"diagram": "Draw a block chart: Energy source → Machine that gives mechanical work → Generator → Electricity, with the plant types as branches.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"Electricity is made by changing another form of energy.",
+"Chain: chemical, hydraulic, nuclear or solar energy → heat or motion → mechanical work → generator → electricity."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Block chart with arrows and labels as described above."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Steam (thermal) plant: fuel burns, steam turns the turbine. Fuels: coal, lignite, oil.",
+"Diesel plant: an engine drives the generator. Small size, quick start, standby use.",
+"Gas turbine plant: hot gas spins the turbine. Light, quick start, little water.",
+"Hydro plant: falling water. Output depends on head and flow.",
+"Nuclear plant: fission heat makes steam.",
+"Non-conventional: solar, wind, geothermal, biomass. Renewable but depend on place and weather."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Base load: large coal, nuclear and large hydro. Peak load: gas turbine, hydro, diesel.",
+"A grid uses a mix, because no single source suits all duties."
+]
+}
+],
+"close": "Close with the base, intermediate and peak duty of the plants.",
+"key": [
+"Energy conversion chain stated",
+"Conventional and non-conventional sources named",
+"Principle of thermal, hydro and nuclear plants explained",
+"Base and peak duty mentioned",
+"One merit and one limitation of each type",
+"Diagram drawn and labelled"
+],
+"ta": "மின்சாரம் வேறொரு ஆற்றலை மாற்றி உருவாக்கப்படுகிறது. அனல், டீசல், எரிவாயு, நீர், அணு ஆகியவை முக்கிய வகைகள்; சூரியன், காற்று போன்றவை மரபுசாரா மூலங்கள். அடிப்படை மற்றும் உச்ச தேவைக்கு வெவ்வேறு நிலையங்கள் பயன்படுகின்றன."
+}
+},
+{
+"n": 3,
+"topic": "Steam power plant layout",
+"two": [
+{
+"q": "Name the four circuits of a steam power plant.",
+"a": "Coal and ash circuit; air and flue gas circuit; feed water and steam circuit; cooling water circuit.",
+"ta": "நிலக்கரி-சாம்பல், காற்று-புகைவாயு, ஊட்டு நீர்-நீராவி, குளிரூட்டும் நீர் ஆகிய நான்கு சுற்றுகள்."
+},
+{
+"q": "State the functions of the economiser and the air preheater.",
+"a": "The economiser heats the feed water and the air preheater heats the combustion air, both using the waste heat of the flue gas. This saves fuel and raises boiler efficiency.",
+"ta": "புகைவாயுவின் கழிவு வெப்பத்தால் ஊட்டு நீரையும் எரிப்புக் காற்றையும் சூடாக்கி எரிபொருளைச் சேமிக்கின்றன."
+}
+],
+"b": {
+"q": "With a neat layout sketch, explain the working of a steam power plant.",
+"diagram": "Draw the layout with the four circuits in four colours: coal store, mill, furnace and boiler, superheater, turbine, generator, condenser, cooling tower, feed pump, economiser, air preheater, ESP, ID fan, chimney. Mark the flow direction with arrows.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"A steam power plant changes the chemical energy of fuel into electricity. Steam is the working fluid and the cycle is the Rankine cycle."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Layout with four circuits, labelled parts and arrows."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Coal and ash: coal is unloaded, crushed, stored, ground in the mill and fed to the furnace. Bottom ash and fly ash are collected and removed.",
+"Air and flue gas: the FD fan sends air through the air preheater to the furnace. The flue gas passes the superheater, economiser, air preheater and ESP. The ID fan sends it up the chimney.",
+"Feed water and steam: the feed pump sends water through the economiser to the boiler. Steam is superheated and expands in the turbine, which drives the generator. Exhaust steam condenses and the condensate returns to the pump.",
+"Cooling water: the circulating pump sends cold water through the condenser tubes. The warm water gives up its heat in the cooling tower and returns."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Merits: large power, low running cost, fuel is available.",
+"Demerits: air pollution, large water need, long starting time. Overall efficiency is about 30 to 40 percent."
+]
+}
+],
+"close": "State the efficiency range and one way to improve it, such as heat recovery in the economiser.",
+"key": [
+"Four circuits named and explained",
+"Direction of flow shown in the diagram",
+"Path of flue gas in correct order",
+"Condenser and cooling water role explained",
+"Merits and demerits given",
+"Diagram drawn and labelled"
+],
+"ta": "நான்கு சுற்றுகள்: நிலக்கரி-சாம்பல், காற்று-புகைவாயு, ஊட்டு நீர்-நீராவி, குளிரூட்டும் நீர். எரிபொருள் எரிந்து நீராவி உருவாகி டர்பைனை சுழற்றி மின்சாரம் தருகிறது. நீராவி ஒடுக்கியில் நீராகி மீண்டும் கொதிகலனுக்கு செல்கிறது."
+}
+},
+{
+"n": 4,
+"topic": "Diesel and gas turbine plants",
+"two": [
+{
+"q": "List the main components of a gas turbine plant.",
+"a": "Air filter, compressor, combustion chamber, gas turbine and generator. In a closed cycle a heat exchanger takes the place of the combustion chamber.",
+"ta": "காற்று வடிகட்டி, அமுக்கி, எரிப்பு அறை, வாயு டர்பைன், மின்னாக்கி."
+},
+{
+"q": "Why are diesel plants used for standby supply?",
+"a": "They start within minutes, are compact and need little water. So they can supply power quickly when the grid fails.",
+"ta": "சில நிமிடங்களில் தொடங்கும், சிறியது, குறைந்த நீர் போதும்; மின்தடையில் உடனே மின்சாரம் தரும்."
+}
+],
+"b": {
+"q": "Explain with layouts the diesel-electric and gas turbine power plants.",
+"diagram": "Draw two layouts. (a) Diesel engine coupled to an alternator with fuel tank, air filter, exhaust silencer, cooling and lubrication systems. (b) Air filter, compressor, combustion chamber, turbine and generator, with exhaust to the atmosphere.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"Both plants burn fuel inside the machine (internal combustion). The diesel plant uses a reciprocating engine. The gas turbine uses the Brayton cycle."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Two labelled layouts as described."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Diesel plant: fuel is stored, filtered and injected into hot compressed air. The engine drives the alternator. Parts: air intake, exhaust silencer, cooling system, lubrication system and starting system.",
+"Gas turbine plant: the compressor raises the air pressure. Fuel burns in the combustion chamber at constant pressure. The hot gas expands in the turbine, which drives the compressor and the generator.",
+"Brayton cycle: 1-2 compression, 2-3 heat addition at constant pressure, 3-4 expansion, 4-1 heat rejection to the atmosphere.",
+"Improvements: regenerator (exhaust heat preheats the air), intercooling and reheating."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Diesel: quick start, compact, low water need. Limits: costly fuel, noise, small sizes only.",
+"Gas turbine: light, quick start, little water. Limits: lower efficiency in simple cycle, needs clean fuel."
+]
+}
+],
+"close": "Say where each plant is used: diesel for standby and remote supply, gas turbine for peak load and as the top cycle in a combined plant.",
+"key": [
+"Diesel plant parts named",
+"Gas turbine components in correct order",
+"Brayton cycle processes stated",
+"Regenerator, intercooler or reheat mentioned",
+"Merits and limits of both plants",
+"Two layouts drawn and labelled"
+],
+"ta": "டீசல் நிலையத்தில் இயந்திரம் மின்னாக்கியை இயக்குகிறது. எரிவாயு டர்பைனில் காற்று அமுக்கப்பட்டு எரிபொருள் எரிந்து சூடான வாயு டர்பைனை சுழற்றுகிறது. இரண்டும் விரைவாக தொடங்கும்; குறைந்த நீர் போதும்."
+}
+},
+{
+"n": 5,
+"topic": "Hydro-electric and nuclear plants",
+"two": [
+{
+"q": "Write the expression for the power of a hydro-electric plant.",
+"a": "P = ρ g Q H η. Here ρ is the density of water, Q the flow rate (m³/s), H the net head (m) and η the overall efficiency. With ρ = 1000 and g = 9.81, P in kW = 9.81 Q H η.",
+"ta": "P = ρ g Q H η; ஓட்டமும் உயரமும் (head) கூடினால் ஆற்றல் கூடும்."
+},
+{
+"q": "State the functions of the moderator and the control rods.",
+"a": "The moderator slows fast neutrons so that fission continues. The control rods absorb neutrons to start, regulate or stop the chain reaction.",
+"ta": "மாடரேட்டர் வேகமான நியூட்ரான்களை மெதுவாக்கும்; கட்டுப்பாட்டு கம்பிகள் நியூட்ரான்களை உறிஞ்சி வினையை கட்டுப்படுத்தும்."
+}
+],
+"b": {
+"q": "Explain the layout of a hydro-electric power plant. Add a note on the layout of a nuclear power plant.",
+"diagram": "Draw the reservoir, dam, intake with trash rack, penstock, surge tank, turbine and generator in the powerhouse, draft tube and tail race with water levels marked. Then draw a block layout of reactor, steam generator, turbine, condenser and generator.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"A hydro plant changes the potential energy of stored water into electricity. Power P = ρ g Q H η."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Hydro layout with water levels and head marked, and a nuclear block layout."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Dam and reservoir store water and give the head.",
+"Intake with trash rack keeps out floating material. The penstock carries water to the turbine. The surge tank reduces water hammer.",
+"Turbine by head: Pelton for high head, Francis for medium head, Kaplan for low head. The draft tube recovers energy and discharges to the tail race.",
+"Types: run-of-river, storage and pumped storage.",
+"Nuclear plant: heat from fission in the reactor core (fuel, moderator, control rods, coolant) makes steam in a steam generator. The steam drives the turbine and the generator. The reactor replaces the furnace and boiler. The details come in Unit IV."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Hydro merits: no fuel, quick start, long life. Limits: high capital cost, depends on rainfall, site may be far from the load.",
+"Nuclear: much energy from little fuel. Limits: high capital cost, safety and waste disposal."
+]
+}
+],
+"close": "State that hydro suits peak and base duty, and that nuclear suits base load.",
+"key": [
+"Components of the hydro plant in order",
+"P = ρ g Q H η written",
+"Turbine chosen by head",
+"Surge tank and draft tube functions",
+"Nuclear layout in block form",
+"Diagram drawn and labelled"
+],
+"ta": "அணையில் தேக்கிய நீர் குழாய் (penstock) வழியாக டர்பைனை சுழற்றி மின்சாரம் தருகிறது; ஆற்றல் P = ρ g Q H η. அணு நிலையத்தில் அணுக்கரு பிளவு வெப்பம் நீராவியை உருவாக்கி டர்பைனை இயக்குகிறது."
+}
+},
+{
+"n": 6,
+"topic": "Cogeneration, MHD and other plants",
+"two": [
+{
+"q": "Define cogeneration.",
+"a": "Cogeneration is the combined production of electricity and useful heat (usually process steam) from a single fuel source. It raises the use made of the fuel energy.",
+"ta": "ஒரே எரிபொருளில் இருந்து மின்சாரத்தையும் பயனுள்ள வெப்பத்தையும் சேர்த்து உற்பத்தி செய்தல்."
+},
+{
+"q": "State the working principle of an MHD generator.",
+"a": "When a hot ionised gas moves through a magnetic field, an emf is induced in the conducting gas (Faraday's law). Electrodes collect the direct current.",
+"ta": "காந்தப் புலத்தில் சூடான அயனியாக்கப்பட்ட வாயு நகரும்போது மின்னழுத்தம் உருவாகும்."
+}
+],
+"b": {
+"q": "Explain cogeneration and the MHD power generation system.",
+"diagram": "Draw (a) a back-pressure turbine cogeneration layout with process steam, and (b) an open-cycle MHD layout: combustor, seeding, nozzle, channel with magnet and electrodes, followed by a steam plant.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"Both systems make better use of fuel energy. Cogeneration uses the heat that would be wasted. MHD uses a very hot gas at the top of the cycle."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Two labelled layouts as described."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Cogeneration: a back-pressure or extraction turbine supplies process steam. Used in sugar, paper, textile and chemical industries.",
+"Energy utilisation factor = (power + useful heat) ÷ fuel energy.",
+"MHD: fuel burns at very high temperature. A seed such as potassium salt makes the gas conduct. The gas flows through a channel in a strong magnetic field and a direct current flows to the electrodes. An inverter changes it to alternating current.",
+"The exhaust of the MHD channel is still hot and runs a steam plant (topping).",
+"Solar thermal and geothermal in brief: concentrators heat a fluid to make steam; geothermal uses natural steam or hot water."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Cogeneration: high energy utilisation, lower fuel cost.",
+"MHD: no moving parts in the generator and higher overall efficiency. Limits: materials for very high temperature, seed recovery and cost."
+]
+}
+],
+"close": "Close with the idea that using the exhaust heat is what raises the overall efficiency.",
+"key": [
+"Cogeneration defined with an example industry",
+"Back-pressure turbine role",
+"Energy utilisation factor formula",
+"MHD principle (Faraday's law)",
+"Seeding and topping with a steam plant",
+"Diagram drawn and labelled"
+],
+"ta": "கோஜெனரேஷனில் மின்சாரமும் வெப்பமும் ஒரே எரிபொருளில் கிடைக்கின்றன. MHD-யில் சூடான மின்கடத்தும் வாயு காந்தப் புலத்தில் பாயும்போது நேர்மின்னோட்டம் உருவாகிறது; வெளியேறும் வெப்பத்தை நீராவி நிலையம் பயன்படுத்துகிறது."
+}
+},
+{
+"n": 7,
+"topic": "Site selection",
+"two": [
+{
+"q": "List four factors considered in site selection of a thermal plant.",
+"a": "Availability of fuel, availability of water, nearness to the load centre and transport facilities. Land, ash disposal and environmental clearance are also considered.",
+"ta": "எரிபொருள், நீர், சுமை மையத்துக்கு அருகாமை, போக்குவரத்து வசதி."
+},
+{
+"q": "Why is a pit-head site chosen for a low-grade fuel?",
+"a": "Low-grade fuel such as lignite is wet and has a low heating value, so carrying it far is costly. The plant is built near the mine.",
+"ta": "பழுப்பு நிலக்கரி ஈரமானது, வெப்பமதிப்பு குறைவு; தூரம் கொண்டு செல்வது செலவு; எனவே சுரங்கத்தின் அருகில் ஆலை அமைக்கப்படும்."
+}
+],
+"b": {
+"q": "Discuss the factors to be considered in selecting a site for a thermal power plant.",
+"diagram": "Draw a weighted scoring table with factors, weights, scores for Site A and Site B, and the totals.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"A good site lowers the cost of power and the risk to people. The site is chosen by weighing many factors together."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Weighted scoring table with an example (see below)."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Fuel: reliable supply for the whole life of the plant, ideally close by.",
+"Water: large amounts for cooling and make-up from a river, sea or reservoir.",
+"Load centre: nearness lowers transmission losses and line cost.",
+"Transport: rail, road or port for fuel and heavy equipment.",
+"Land: enough firm land for the plant, ash pond and future units.",
+"Environment: distance from towns, pollution limits, clearances and the people nearby.",
+"Example: weights fuel 5, water 3, load 2. Site A scores 4, 3, 5 and gives 39. Site B scores 3, 5, 4 and gives 38. Site A wins narrowly."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Water is usually the factor that cannot be compromised.",
+"The final choice also depends on cost, labour and local acceptance."
+]
+}
+],
+"close": "Name your chosen site factors in order of importance and give the reason.",
+"key": [
+"Fuel, water and load centre explained",
+"Transport and land mentioned",
+"Ash disposal and environment mentioned",
+"A weighted scoring example",
+"Reason for the final choice",
+"Table drawn neatly"
+],
+"ta": "எரிபொருள், நீர், சுமை மையம், போக்குவரத்து, நிலம், சுற்றுச்சூழல் ஆகியவற்றை எடை போட்டு இடம் தேர்வு செய்யப்படுகிறது. நீர் இல்லாமல் நீராவி நிலையம் இயங்காது."
+}
+},
+{
+"n": 8,
+"topic": "Reheat and regenerative cycles",
+"two": [
+{
+"q": "What is the need for reheating in a steam cycle?",
+"a": "Reheating returns steam to the boiler after partial expansion, so it expands again from a high temperature. The exhaust steam is drier, which protects the last stage blades.",
+"ta": "பகுதி விரிவுக்குப் பின் நீராவியை மீண்டும் சூடாக்குவதால் வெளியேறும் நீராவி உலர்ந்து இறகுகள் காக்கப்படுகின்றன."
+},
+{
+"q": "What is regenerative feed heating?",
+"a": "A small quantity of steam is bled from the turbine to heat the feed water. Heat is added at a higher average temperature, so efficiency rises.",
+"ta": "டர்பைனில் இருந்து சிறிது நீராவி எடுத்து ஊட்டு நீரை சூடாக்குவதால் திறன் உயரும்."
+}
+],
+"b": {
+"q": "Explain the reheat and regenerative steam cycles with layout and T-s diagram. Write the expression for the efficiency of each.",
+"diagram": "Draw (a) reheat layout with HP turbine, reheater, LP turbine, condenser and pump, and its T-s diagram with 1-2 expansion, 2-3 reheat at constant pressure and 3-4 expansion. (b) Regenerative layout with one open feed water heater and its T-s diagram marking the bled mass y.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"The Rankine cycle has two weak points: wet exhaust steam and heat added at low temperature. Reheat cures the first. Regeneration cures the second."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Layouts and T-s diagrams as described."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Reheat states: 1 HP inlet, 2 HP exit, 3 after reheat, 4 LP exit, 5 condenser exit, 6 pump exit.",
+"Net work = (h1 − h2) + (h3 − h4) − (h6 − h5). Heat supplied = (h1 − h6) + (h3 − h2). Efficiency = net work ÷ heat supplied.",
+"Regeneration with one open heater: bled fraction y = (h_out − h_in) ÷ (h_bleed − h_in), where h_out is the saturated liquid leaving the heater and h_in the incoming condensate.",
+"Turbine work = (h1 − h_bleed) + (1 − y)(h_bleed − h_exit).",
+"Effect: reheat gives a drier exhaust and a small gain in efficiency. Regeneration gives a larger efficiency gain. Large plants use both."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Open heater: mixes steam and water and needs a pump after it. Closed heater: keeps them apart.",
+"Keep exhaust dryness near 0.88 to 0.90 or higher."
+]
+}
+],
+"close": "Say that a modern plant uses one reheat and several feed heaters.",
+"key": [
+"Need for each cycle stated",
+"States 1 to 6 labelled on the diagram",
+"Net work and heat supplied formulas",
+"Bleed fraction y expression",
+"Open and closed heaters explained",
+"Two T-s diagrams drawn"
+],
+"ta": "ரீஹீட்டில் நீராவி மீண்டும் சூடாக்கப்பட்டு உலர்ந்த நீராவி வெளியேறுகிறது. ரீஜெனரேஷனில் பிரித்தெடுத்த நீராவியால் ஊட்டு நீர் சூடாகி திறன் உயர்கிறது."
+}
+},
+{
+"n": 9,
+"topic": "Numerical on reheat and regenerative cycles",
+"two": [
+{
+"q": "Define back work ratio.",
+"a": "Back work ratio = pump work ÷ turbine work. In a steam plant it is very small because pumping a liquid takes little work.",
+"ta": "பம்ப் வேலை ÷ டர்பைன் வேலை; நீராவி நிலையத்தில் மிகச் சிறியது."
+},
+{
+"q": "Define specific steam consumption.",
+"a": "The mass of steam needed for each kWh of net work. SSC = 3600 ÷ net work (kJ/kg), in kg/kWh.",
+"ta": "ஒரு kWh ஆற்றலுக்கு தேவையான நீராவியின் நிறை = 3600 ÷ நிகர வேலை."
+}
+],
+"b": {
+"q": "Steam at 10 MPa and 500 °C enters the HP turbine of an ideal reheat cycle. It expands to 2 MPa, is reheated to 500 °C and expands to a condenser at 10 kPa. Find (i) the turbine work, (ii) the pump work, (iii) the thermal efficiency, (iv) the exhaust dryness and (v) the steam consumption. Compare with the cycle without reheat.",
+"diagram": "Draw the T-s diagram with states 1 (10 MPa, 500 °C), 2 (2 MPa), 3 (2 MPa, 500 °C), 4 (10 kPa), 5 (saturated liquid at 10 kPa) and 6 (after the pump).",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"Ideal cycle: isentropic turbines and pump. Steam table values are used. (Values below are from IAPWS-IF97 steam tables. Check them against your prescribed steam table.)"
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"T-s diagram as described, with 2-3 drawn at constant pressure."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"State 1: h1 = 3375.1 kJ/kg, s1 = 6.5993 kJ/kg·K.",
+"State 2 (2 MPa, s = s1): h2 = 2930.7 kJ/kg (superheated).",
+"State 3 (2 MPa, 500 °C): h3 = 3468.1 kJ/kg, s3 = 7.4335 kJ/kg·K.",
+"State 4 (10 kPa, s = s3): x4 = (7.4335 − 0.6492) ÷ 7.5010 = 0.905, h4 = 191.8 + 0.905 × 2392.1 ≈ 2356 kJ/kg.",
+"State 5: h5 = 191.8 kJ/kg, vf = 0.001010 m³/kg. Pump work = vf (P1 − Pc) = 0.001010 × (10000 − 10) = 10.1 kJ/kg, so h6 = 201.9 kJ/kg.",
+"(i) Turbine work = (3375.1 − 2930.7) + (3468.1 − 2356) = 444.4 + 1112 ≈ 1557 kJ/kg.",
+"(iii) Net work = 1557 − 10.1 = 1547 kJ/kg. Heat supplied = (3375.1 − 201.9) + (3468.1 − 2930.7) = 3710.6 kJ/kg. Efficiency = 1547 ÷ 3710.6 = 41.7%.",
+"(v) Steam consumption = 3600 ÷ 1547 = 2.33 kg/kWh."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Without reheat: efficiency 40.2% and exhaust dryness 0.793. With reheat: 41.7% and 0.905.",
+"Reheat gives about 1.5 percentage points more efficiency and much drier steam."
+]
+}
+],
+"close": "Write the answer with units and comment on the dryness. You can check each state in the simulation page.",
+"key": [
+"States listed with h and s",
+"Isentropic expansion used (s2 = s1, s4 = s3)",
+"Pump work from vf(P1 − Pc)",
+"Heat supplied includes reheat heat",
+"Efficiency and steam consumption with units",
+"Comparison with the cycle without reheat"
+],
+"ta": "இலட்சிய ரீஹீட் சுழற்சியில் டர்பைன் வேலை ≈ 1557 kJ/kg, திறன் ≈ 41.7%, நீராவி வறட்சி 0.905. ரீஹீட் இல்லாதபோது 40.2% மற்றும் 0.793.",
+"sim": true
+}
+},
+{
+"n": 10,
+"topic": "Binary, combined and topping cycles",
+"two": [
+{
+"q": "What is a topping cycle?",
+"a": "A topping cycle works at the highest temperature and gives its rejected heat to a lower-temperature cycle or process that uses it. A gas turbine above a steam cycle is an example.",
+"ta": "அதிக வெப்பநிலையில் இயங்கி, தன் கழிவு வெப்பத்தை கீழ்நிலை சுழற்சிக்கு அளிக்கும் சுழற்சி."
+},
+{
+"q": "State the principle of a combined cycle plant.",
+"a": "The hot exhaust of a gas turbine makes steam in a heat recovery steam generator, and the steam drives a steam turbine. Heat that one cycle rejects becomes the input of the next.",
+"ta": "எரிவாயு டர்பைன் வெளியேற்ற வெப்பத்தால் நீராவி உருவாக்கி நீராவி டர்பைனை இயக்குதல்."
+}
+],
+"b": {
+"q": "Explain the binary vapour cycle, the combined cycle and the topping cycle.",
+"diagram": "Draw the combined cycle layout (compressor, combustor, gas turbine, heat recovery steam generator, steam turbine, condenser) and the binary cycle layout (mercury boiler, mercury turbine, mercury condenser acting as steam boiler), each with a sketch of the T-s diagram.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"A single fluid cannot use the whole temperature range from the flame to the cooling water well. Two cycles in series can."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Layouts and T-s sketches as described."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Binary vapour cycle: two fluids. Mercury works at high temperature and low pressure. Its condenser acts as the boiler of the water cycle. Mercury is toxic and costly, so the cycle is not used widely today.",
+"Combined cycle: a gas turbine (topping) and a steam turbine (bottoming) are joined by a heat recovery steam generator.",
+"Combined efficiency = η1 + η2 − η1η2. Example: 35% and 30% give 0.35 + 0.30 × 0.65 = 54.5%.",
+"Topping cycle: a high-temperature cycle whose rejected heat is used by a lower-temperature cycle or by a process, as in back-pressure cogeneration or a gas turbine above a steam plant."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Merits: higher efficiency, less cooling water per unit of power for the steam part, quick installation.",
+"Modern combined cycle plants are quoted at about 55 to 60 percent. Check the current figure from a reliable source."
+]
+}
+],
+"close": "Close with the combined efficiency formula and the reason it works.",
+"key": [
+"Binary fluids and their roles",
+"Combined cycle with HRSG",
+"Formula η1 + η2 − η1η2 with an example",
+"Topping cycle defined",
+"Limits of mercury",
+"Layouts drawn and labelled"
+],
+"ta": "இரண்டு சுழற்சிகளை தொடராக இணைத்து வெப்பத்தை முழுமையாக பயன்படுத்துவதே இதன் கருத்து. இணைந்த சுழற்சியின் திறன் = η1 + η2 − η1η2."
+}
+},
+{
+"n": 11,
+"topic": "Instrumentation and control",
+"two": [
+{
+"q": "Name three control systems of a boiler.",
+"a": "Air flow (combustion) control, furnace pressure control and steam temperature control. Others are drum level and steam pressure control.",
+"ta": "காற்று ஓட்டம், உலை அழுத்தம், நீராவி வெப்பநிலை கட்டுப்பாடுகள்."
+},
+{
+"q": "What is an attemperator?",
+"a": "A device that cools superheated steam by spraying feed water into it, to hold the steam temperature at the set value.",
+"ta": "சூடேற்றப்பட்ட நீராவியில் நீர் தெளித்து வெப்பநிலையை கட்டுப்படுத்தும் கருவி."
+}
+],
+"b": {
+"q": "Explain the air flow, furnace pressure and steam temperature control systems of a power plant boiler.",
+"diagram": "Draw a block diagram of a feedback loop: set point, controller, final control element, process and sensor with feedback. Then draw one small loop for each of the three systems.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"A control loop measures a quantity, compares it with the set value and moves a final control element to remove the error."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Feedback block diagram and the three small loops."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Air flow control: keeps the right fuel to air ratio. Measured by air flow and oxygen in the flue gas. The final element is the FD fan inlet vane or damper. When load rises, air is increased first and then fuel. When load falls, fuel is cut first and then air.",
+"Furnace pressure control: keeps a slight negative pressure so flame and gas do not leak out. Measured by a pressure transmitter. The final element is the ID fan vane or speed.",
+"Steam temperature control: keeps superheated steam at the set temperature to protect the turbine. Measured at the superheater outlet. The final element is the spray water valve of the attemperator."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Automatic control gives safe, steady operation and saves fuel.",
+"Interlocks trip the boiler if pressure or flame is unsafe."
+]
+}
+],
+"close": "Close by naming the sensor, controller and final element for each loop.",
+"key": [
+"Feedback loop explained",
+"Air flow loop with sensor and final element",
+"Air leads on load increase",
+"Furnace pressure loop and ID fan",
+"Attemperator spray for steam temperature",
+"Block diagram drawn"
+],
+"ta": "ஒவ்வொரு கட்டுப்பாட்டிலும் அளவிடுதல் (sensor), முடிவெடுத்தல் (controller), செயல்படுத்தல் (final element) என மூன்று பகுதிகள் உள்ளன. சுமை கூடினால் காற்று முதலில், எரிபொருள் பிறகு."
+}
+},
+{
+"n": 12,
+"topic": "Governing system and steam turbine",
+"two": [
+{
+"q": "Differentiate impulse and reaction turbines.",
+"a": "In an impulse turbine the pressure drops only in the nozzles. In a reaction turbine it drops in both the fixed and the moving blades. Examples: De Laval and Curtis (impulse), Parsons (reaction).",
+"ta": "நோசிலில் மட்டும் அழுத்தம் குறைவது இம்பல்ஸ்; நிலையான மற்றும் நகரும் இறகுகளில் குறைவது ரியாக்ஷன்."
+},
+{
+"q": "Why is governing needed in a steam turbine?",
+"a": "Electrical load changes all the time. The governor changes the steam supply so the turbine keeps a constant speed, which keeps the grid frequency (50 Hz) steady.",
+"ta": "சுமை மாறினாலும் வேகத்தை நிலையாக வைத்து அதிர்வெண்ணை (50 Hz) காக்க."
+}
+],
+"b": {
+"q": "Describe the types of steam turbines and the governing methods used for them.",
+"diagram": "Draw (a) the variation of pressure and velocity through an impulse stage and a reaction stage, and (b) simple sketches of throttle, nozzle and bypass governing.",
+"parts": [
+{
+"h": "Introduction",
+"m": 2,
+"pts": [
+"A steam turbine changes the energy of steam into rotation. The speed must stay steady because the generator must give 50 Hz."
+]
+},
+{
+"h": "Diagram",
+"m": 3,
+"pts": [
+"Pressure and velocity curves and the three governing sketches."
+]
+},
+{
+"h": "Explanation",
+"m": 6,
+"pts": [
+"Impulse: pressure drops in the nozzles, the jet strikes the moving blades. Reaction: pressure drops in both fixed and moving blades.",
+"Compounding (pressure, velocity or both) splits the drop into stages to keep the rotor speed practical.",
+"Throttle governing: a valve lowers the steam pressure as the load falls. Simple, but there is a throttling loss at part load. Used on small turbines.",
+"Nozzle governing: groups of nozzles are opened or closed. No throttling loss on the steam admitted, so it is better at part load.",
+"Bypass governing: extra steam is admitted to a later stage at high load.",
+"Large turbines may combine these methods."
+]
+},
+{
+"h": "Merits and closing",
+"m": 2,
+"pts": [
+"Governing keeps speed and frequency steady and protects the machine from over-speed.",
+"Unit review: layout → cycles → controls → governing, all for one goal: steady, efficient power."
+]
+}
+],
+"close": "End the unit with the one-line link between plant layout, cycles, control and governing.",
+"key": [
+"Impulse and reaction principles",
+"Compounding purpose",
+"Throttle governing with its loss",
+"Nozzle governing and why it is better",
+"Bypass governing",
+"Diagrams drawn and labelled"
+],
+"ta": "இம்பல்ஸ், ரியாக்ஷன் என இரு வகை டர்பைன்கள். சுமைக்கு ஏற்ப நீராவியை மாற்றி வேகத்தை நிலையாக வைப்பதே கவர்னிங்: த்ராட்டில், நோசில், பைபாஸ் முறைகள்."
+}
+}
+];
