@@ -138,7 +138,7 @@ window.KA=[
 {
 "q": "List the main components of a gas turbine plant.",
 "a": "Air filter, compressor, combustion chamber, gas turbine and generator. In a closed cycle a heat exchanger takes the place of the combustion chamber.",
-"ta": "Air filter, compressor, combustion chamber, gas turbine, generator."
+"ta": "Air filter, compressor, combustion chamber, gas turbine, generator ஆகியவை."
 },
 {
 "q": "Why are diesel plants used for standby supply?",
@@ -597,7 +597,7 @@ window.KA=[
 {
 "q": "Name three control systems of a boiler.",
 "a": "Air flow (combustion) control, furnace pressure control and steam temperature control. Others are drum level and steam pressure control.",
-"ta": "Air flow (combustion) control, furnace pressure control, steam temperature control."
+"ta": "Air flow (combustion) control, furnace pressure control, steam temperature control ஆகிய மூன்று."
 },
 {
 "q": "What is an attemperator?",
