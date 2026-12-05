@@ -16,7 +16,7 @@ B.E. Mechanical Engineering, Semester VI, Anna University Regulation 2021, KCET 
 | `site-config.js` | Cohort settings, unit colours, unit opening dates, analytics endpoint (blank until the register is connected) |
 
 ## Rules
-- Tamil lines marked "Tamil under review" must be checked by the faculty before use.
+- Tamil lines are written in Thanglish (Tamil script with English technical terms), reviewed by the faculty in Dec 2026. Learners can switch Tamil on or off with the button in the top bar.
 - Question ids are never reused or renumbered.
 - No downloadable question papers or slides in this public repository; keep them in Google Drive as view-only.
 - Dates are tentative until the college assessment calendar is published: edit `schedule.js` and `tests.html`.

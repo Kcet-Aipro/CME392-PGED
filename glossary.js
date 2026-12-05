@@ -1,4 +1,4 @@
-/* Glossary: Tamil lines are drafted and must be reviewed by the faculty before the semester starts. Add new terms at the end. */
+/* Glossary: Tamil lines (Thanglish) reviewed by the faculty, Dec 2026. Add new terms at the end. */
 window.GLOSSARY=[
 {u:1,en:"Power plant",ta:"Energy source-ஐ மின்சாரமாக மாற்றும் இடம் (மின் நிலையம்).",m:"A place that changes an energy source into electricity."},
 {u:1,en:"Boiler",ta:"Fuel-ன் heat தண்ணீரை steam ஆக்கும் மூடிய கலன் (கொதிகலன்).",m:"A closed vessel where fuel heat turns water into steam."},

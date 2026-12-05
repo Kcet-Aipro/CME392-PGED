@@ -181,7 +181,7 @@ function save(){CME.wr('cme_map1',G);prog()}
 function prog(){var n=Object.keys(G).length;$('mp').textContent=n+' of '+TOTAL+' ideas';$('mpb').style.width=Math.round(100*n/TOTAL)+'%';CME.mark('u1map',n>=TOTAL)}
 function panel(pid,key,title,en,ta,col){
  var p=$(pid);p.className='panel';p.style.borderColor=col||'';
- p.innerHTML='<h3>'+CME.esc(title)+'</h3><p>'+CME.esc(en)+'</p><p class="ta">'+CME.esc(ta)+' <span class="note">(Tamil under review)</span></p><p><label><input type="checkbox" id="gk"'+(G[key]?' checked':'')+'> I got it</label> &nbsp; <a href="unit1.html#sessions">Open the session cards</a></p>';
+ p.innerHTML='<h3>'+CME.esc(title)+'</h3><p>'+CME.esc(en)+'</p><p class="ta">'+CME.esc(ta)+'</p><p><label><input type="checkbox" id="gk"'+(G[key]?' checked':'')+'> I got it</label> &nbsp; <a href="unit1.html#sessions">Open the session cards</a></p>';
  $('gk').onchange=function(){if(this.checked)G[key]=1;else delete G[key];save();refresh()}}
 function refresh(){document.querySelectorAll('[data-k]').forEach(function(e){e.classList.toggle('got',!!G[e.dataset.k])})}
 /* ---- steam plant ---- */

@@ -1,4 +1,4 @@
-/* Key answers, Unit I. Tamil lines are drafted and must be reviewed by the faculty. Worked numbers in session 9 use IAPWS-IF97 steam table values; verify against the prescribed table. */
+/* Key answers, Unit I. Tamil lines (Thanglish) reviewed by the faculty, Dec 2026. Worked numbers in session 9 use IAPWS-IF97 steam table values; verify against the prescribed table. */
 window.KA=[
 {
 "n": 2,
