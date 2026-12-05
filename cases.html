@@ -9,7 +9,7 @@
 .fbk{background:#fff8e6;border-left:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0}
 .assume{background:#fff4d6;border:1px solid #c98512;border-radius:8px;padding:6px 10px;font-size:15px;margin:8px 0}
 </style></head><body style="--c:#14877c;--t:#e0f3f1"><div id="top"></div><main id="main">
-<h1>Unit I Cases 2 to 5 <span class="note" style="font-weight:400">நிகழ்வு ஆய்வுகள்</span></h1>
+<h1>Unit I Cases 2 to 5 <span class="note tm" style="font-weight:400">Case study-கள்</span></h1>
 <p class="lede">Real decisions, real trade-offs. Each case starts with a Why, gives you numbers to play with, asks you to decide, and ends with a reflection. There is no single right answer in the first two. In the last two the numbers show the answer.</p>
 <p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="unit1.html#cases">Case 1: site scoring</a></p>
 <div class="assume"><b>Learning cases.</b> The situations are inspired by real plants but the figures are invented or simplified for teaching. Use real plant data when you visit a plant or read a published report.</div>
@@ -22,20 +22,20 @@ var $=function(i){return document.getElementById(i)},E=CME.esc,DONE=CME.rd('cme_
 var CASES=[
 {id:2,t:'Mine-mouth lignite or coastal coal?',
  gc:{why:'A 500 MW plant will serve a region for 30 years or more. A wrong site costs money, water and trust for decades.',how:'Compare the two sites factor by factor, give each factor a weight that matches what matters most, and test how the answer changes.',what:'Choose a site for a new 500 MW steam plant: Site L beside a lignite mine, or Site C on the coast using coal brought in by ship and rail.'},
- ta:'இரண்டு இடங்களை காரணிகள் வாரியாக ஒப்பிட்டு எது முக்கியம் என்பதை எடை போட்டு தேர்வு செய்யுங்கள். எடையை மாற்றினால் முடிவு மாறலாம்; அதுவே இந்த ஆய்வின் பாடம்.',
+ ta:'இரண்டு site-ஐயும் factor வாரியாக ஒப்பிட்டு, எது முக்கியம் என்று weight போட்டு தேர்வு செய்யுங்கள். Weight-ஐ மாற்றினால் முடிவும் மாறலாம்; அதுதான் இந்த case-ன் பாடம்.',
  story:'Site L: the lignite mine is next door, so there is almost no fuel transport. Lignite is wet and has a low heating value, so the boiler is large and the plant makes a lot of ash and flue gas for each unit of power. Water comes from a river and borewells and is limited in dry months. Site C: seawater is available for cooling and the port brings coal in, but the fuel travels a long way and the coast has fishing villages and sensitive ecology.',
  fix:'Scores below are from 1 (poor) to 5 (good). They are teaching values for this case.'},
 {id:3,t:'Standby power for a rural hospital',
  gc:{why:'When the grid fails, a hospital cannot wait. Lives depend on lights, theatre equipment and the cold store for vaccines.',how:'Size each option from the load and the outage time, then see which option holds up in a short outage and in a long one.',what:'A 30-bed rural hospital has a critical load of 60 kW. Grid outages usually last about 6 hours, but a cyclone can cut power for 24 hours. Choose a standby system.'},
- ta:'மருத்துவமனைக்கு மின்தடை நேரத்தில் உடனடி மின்சாரம் தேவை. குறுகிய தடைக்கும் நீண்ட தடைக்கும் எது சரியாக இருக்கும் என்று கணக்கிட்டு தேர்வு செய்யுங்கள்.',
+ ta:'Hospital-க்கு power cut நேரத்தில் உடனே மின்சாரம் தேவை. குறுகிய cut-க்கும் நீண்ட cut-க்கும் எது பொருந்தும் என்று கணக்கிட்டு standby system-ஐ தேர்வு செய்யுங்கள்.',
  story:'A diesel generator starts in minutes and can run for as long as fuel lasts. A solar plus battery system runs silently with no fuel, but the battery size and the solar array grow quickly with the outage time. A gas turbine needs a gas supply and is not sensible at this small size in a village.'},
 {id:4,t:'Why a combined cycle plant uses less fuel',
  gc:{why:'Gas is costly and carbon dioxide is a concern. A plant that gets more electricity from every unit of gas saves both.',how:'Let the gas turbine make power first. Then use its hot exhaust to make steam for a second turbine. Move the sliders to see where the energy goes.',what:'A gas turbine has efficiency η1. Its exhaust feeds a heat recovery steam generator (HRSG) that captures a fraction of the exhaust heat. A steam cycle of efficiency η2 uses that heat.'},
- ta:'எரிவாயு டர்பைனின் சூடான வெளியேற்றத்தை நீராவி டர்பைனுக்கு பயன்படுத்தினால் ஒரே எரிபொருளில் அதிக மின்சாரம் கிடைக்கும். இணைந்த திறன் = η1 + (1 − η1) × பிடிப்பு × η2.',
+ ta:'Gas turbine-ன் சூடான exhaust-ஐ steam turbine-க்குப் பயன்படுத்தினால் ஒரே fuel-ல் அதிக மின்சாரம் கிடைக்கும். Combined efficiency = η1 + (1 − η1) × ε × η2; இதில் ε என்பது HRSG பிடிக்கும் exhaust heat-ன் பங்கு.',
  story:'Combined efficiency = η1 + (1 − η1) × ε × η2, where ε is the share of the exhaust heat captured by the HRSG. When ε = 1 this becomes η1 + η2 − η1η2, the formula from the key answers.'},
 {id:5,t:'Cogeneration in a sugar mill',
  gc:{why:'A sugar mill needs steam all day for heating and evaporating juice, and it has its own fuel: the bagasse left after crushing cane.',how:'Instead of making only heat, pass the steam through a back-pressure turbine first, so it makes electricity on the way to the process.',what:'A mill burns bagasse worth 100 MW of fuel energy. Boiler efficiency is 85%. Decide how much electricity E and process heat Q to take, and compare with making them separately.'},
- ta:'ஒரே எரிபொருளில் இருந்து மின்சாரமும் வெப்பமும் எடுத்தால் எரிபொருள் தேவை குறைகிறது. பயன்படுத்திய ஆற்றல் காரணி = (மின் + வெப்பம்) ÷ எரிபொருள் ஆற்றல்.',
+ ta:'ஒரே fuel-ல் இருந்து மின்சாரமும் heat-உம் எடுத்தால் fuel தேவை குறைகிறது. Energy Utilisation Factor (EUF) = (E + Q) ÷ F; இதில் F என்பது fuel energy.',
  story:'Separate production: the grid supplies the electricity (power station efficiency assumed 30%) and a separate boiler supplies the heat (efficiency 85%). Cogeneration: one boiler and a back-pressure turbine supply both, so less fuel is needed in total.'}
 ];
 function gc(c){return '<div class="gc"><div class="why"><h3>Why</h3><p>'+E(c.gc.why)+'</p></div><div class="how"><h3>How</h3><p>'+E(c.gc.how)+'</p></div><div class="what"><h3>What</h3><p>'+E(c.gc.what)+'</p></div></div><p class="ta" style="background:#fff8e6;border-radius:8px;padding:8px 12px">'+E(c.ta)+' <span class="note">(Tamil under review)</span></p>'}

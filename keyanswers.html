@@ -8,7 +8,7 @@
 .try{width:100%;font:16px var(--body);margin:6px 0}.chk label{display:block;padding:3px 0}
 .hide{display:none}
 </style></head><body style="--c:#c98512;--t:#fbf0da"><div id="top"></div><main id="main">
-<h1>Key answers: what to write <span class="note" style="font-weight:400">விடை எழுதும் முறை</span></h1>
+<h1>Key answers: what to write <span class="note tm" style="font-weight:400">Answer எழுதும் முறை</span></h1>
 <p class="lede">Learn how to write, not only what to know. For each session you get two 2-mark answers (Part A) and one 13-mark answer outline (Part B). <b>Try first, then look.</b></p>
 <div class="card"><b>How to use this page</b><ol style="margin:6px 0 0"><li>Pick a session.</li><li>Read the question and write your own answer in the box.</li><li>Press "Show model answer" and compare.</li><li>For the 13-mark answer, tick the key points you covered. You see your score of key points.</li></ol><p class="note" style="margin:6px 0 0">Your writing and ticks stay on this device. Tamil lines are marked "under review".</p></div>
 <div class="tabs" id="tabs" role="group" aria-label="Session"></div>
@@ -25,14 +25,14 @@ $('tabs').innerHTML=K.map(function(k){return '<button data-n="'+k.n+'">Session '
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){go(+b.dataset.n)}});
 function go(n){cur=n;history.replaceState(null,'','#s'+n);document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===n)});
  var k=K.filter(function(x){return x.n===n})[0];$('st').textContent='Session '+n+': '+k.topic;
- $('two').innerHTML=k.two.map(function(t,i){var id=n+'a'+i;return '<div class="qa"><p class="q">'+E(t.q)+'</p><textarea class="try" rows="2" data-k="'+id+'" placeholder="Write your answer here" aria-label="Your answer">'+E(W[id]||'')+'</textarea><button class="btn alt show" style="padding:6px 14px">Show model answer</button><div class="hide"><div class="ans"><b>Write:</b> '+E(t.a)+'</div><div class="ans ta"><b>தமிழ்:</b> '+E(t.ta)+' <span class="note">(Tamil under review)</span></div></div></div>'}).join('');
+ $('two').innerHTML=k.two.map(function(t,i){var id=n+'a'+i;return '<div class="qa"><p class="q">'+E(t.q)+'</p><textarea class="try" rows="2" data-k="'+id+'" placeholder="Write your answer here" aria-label="Your answer">'+E(W[id]||'')+'</textarea><button class="btn alt show" style="padding:6px 14px">Show model answer</button><div class="hide"><div class="ans"><b>Write:</b> '+E(t.a)+'</div><div class="ans ta"><b>Thanglish:</b> '+E(t.ta)+' <span class="note">(Tamil under review)</span></div></div></div>'}).join('');
  var b=k.b,id=n+'b';
  var h='<div class="qa"><p class="q"><span class="mk">13</span> '+E(b.q)+'</p><textarea class="try" rows="5" data-k="'+id+'" placeholder="Write your outline here: headings and key points" aria-label="Your outline">'+E(W[id]||'')+'</textarea><button class="btn alt show" style="padding:6px 14px">Show model outline</button><div class="hide">';
  h+='<div class="ans"><b>Draw:</b> '+E(b.diagram)+'</div>';
  b.parts.forEach(function(p){h+='<div class="part"><h4>'+E(p.h)+' <span class="note">(about '+p.m+' marks)</span></h4><ul>'+p.pts.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul></div>'});
  h+='<div class="ans"><b>Closing line:</b> '+E(b.close)+'</div>';
  if(b.sim)h+='<p><a class="btn" href="sim1.html">🧪 Check these states in the simulation</a></p>';
- h+='<div class="ans ta"><b>தமிழ்:</b> '+E(b.ta)+' <span class="note">(Tamil under review)</span></div>';
+ h+='<div class="ans ta"><b>Thanglish:</b> '+E(b.ta)+' <span class="note">(Tamil under review)</span></div>';
  h+='<div class="chk card"><b>Self-check: which key points did you cover?</b>'+b.key.map(function(x,i){var kid=n+'k'+i;return '<label><input type="checkbox" data-c="'+kid+'"'+(W[kid]?' checked':'')+'> '+E(x)+'</label>'}).join('')+'<p><b id="sc"></b></p></div></div></div>';
  $('big').innerHTML=h;
  document.querySelectorAll('.show').forEach(function(bt){bt.onclick=function(){var d=bt.nextElementSibling;var o=d.classList.toggle('hide');bt.textContent=o?bt.textContent.replace('Hide','Show'):bt.textContent.replace('Show','Hide')}});

@@ -44,3 +44,8 @@ input[type=number],input[type=text],select{font:inherit;padding:8px 10px;border:
 .res{background:#e6f3ea;border-radius:10px;padding:10px 14px;font-weight:700}
 .gamebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 footer{text-align:center;color:var(--ink2);font-size:14px;padding:20px}
+
+/* Tamil on/off switch: hides every Tamil (Thanglish) element */
+html.no-ta .ta,html.no-ta .tm{display:none!important}
+.nav button.tatog{margin:6px 0 6px 8px;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font:700 14px var(--body);cursor:pointer}.nav button.tatog[aria-pressed=true]{background:#fff;color:var(--navy)}
+@media print{.nav button.tatog{display:none}}

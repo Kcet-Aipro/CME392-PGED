@@ -13,13 +13,15 @@ window.CME={
  done:function(){return CME.rd('cme_done',{})},
  mark:function(k,v){var d=CME.done();if(v)d[k]=1;else delete d[k];CME.wr('cme_done',d)}
 };
+if(CME.rd('cme_ta',1)===0)document.documentElement.classList.add('no-ta');
 var cur=(location.pathname.split('/').pop()||'index.html');
 var links=[['index.html','Home'],['orientation.html','Start here'],['unit1.html','Unit I'],['unit2.html','II','soon'],['unit3.html','III','soon'],['unit4.html','IV','soon'],['unit5.html','V','soon'],['quiz.html','Practice and game'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['tutor.html','AI coach'],['revise1.html','Revision'],['tests.html','Tests']];
 var nav='<nav class="nav" aria-label="Sections">'+links.map(function(l){
  var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;
- return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+'</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'</nav>';
+ return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+'</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'<button type="button" class="tatog" id="tatog" aria-pressed="true" title="Show or hide Tamil (Thanglish) lines"></button></nav>';
 document.addEventListener('DOMContentLoaded',function(){
  var h=document.getElementById('top');if(h)h.innerHTML='<a class="skip" href="#main">Skip to content</a><div class="kb"><a href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a></div>'+nav;
+ var tb=document.getElementById('tatog');if(tb){var tp=function(){var on=!document.documentElement.classList.contains('no-ta');tb.setAttribute('aria-pressed',on);tb.textContent='தமிழ்: '+(on?'ON':'OFF')};tp();tb.onclick=function(){var off=document.documentElement.classList.toggle('no-ta');CME.wr('cme_ta',off?0:1);tp()}}
  var f=document.getElementById('foot');if(f)f.innerHTML='CME392 Power Generation Equipment Design · Department of Mechanical Engineering, KCET Cuddalore · Cohort '+S.cohort+' · Updated '+S.updated+'<br>Your progress and scores stay on this device unless you choose to join the leaderboard.'
 });
 })();

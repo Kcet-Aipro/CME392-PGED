@@ -26,7 +26,7 @@
 .pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
 @media(max-width:760px){.flow svg,.flow .sv{display:none}.vflow{display:block}.rad svg{display:none}.rad .list{display:block}}
 </style></head><body style="--c:#c43d52;--t:#fbe9ec"><div id="top"></div><main id="main">
-<h1>Unit I Concept Map <span class="note" style="font-weight:400">கருத்து வரைபடம்</span></h1>
+<h1>Unit I Concept Map <span class="note tm" style="font-weight:400">Concept map-ன் பெரிய படம்</span></h1>
 <p class="lede">See how a power plant works before you study the details. Tap any box, read the key idea, and tick "I got it". Your ticks stay on this device.</p>
 <p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="quiz.html?set=1">🎮 Practice and game</a></p>
 <div class="card"><b>Your map progress:</b> <span id="mp"></span><div class="pbar" aria-hidden="true"><i id="mpb"></i></div></div>
@@ -99,43 +99,43 @@ var G=CME.rd('cme_map1',{});var fuel='coal';
 var B={
 fuel:{x:20,y:40,w:120,h:50,i:'🪨',cs:['coal'],t:{coal:'Coal store',lig:'Lignite store'},
  en:{coal:'Coal is stored in a yard and bunkers and fed to the plant at a steady rate.',lig:'Lignite is mined close to the plant (a pit-head or mine-mouth plant), so transport is short. It is wet and has a low heating value, so much more fuel is handled for each unit of electricity than with good coal.'},
- ta:{coal:'நிலக்கரி சேமிப்பிடத்தில் இருந்து சீராக ஆலைக்கு வழங்கப்படுகிறது.',lig:'பழுப்பு நிலக்கரி ஆலைக்கு அருகிலேயே வெட்டி எடுக்கப்படுவதால் போக்குவரத்து குறைவு. ஈரம் அதிகம், வெப்பமதிப்பு குறைவு; அதனால் அதிக எரிபொருள் கையாள வேண்டும்.'}},
+ ta:{coal:'Coal stockpile-ல் இருந்து plant-க்கு coal சீராக வழங்கப்படுகிறது.',lig:'Lignite plant-க்கு அருகிலேயே வெட்டி எடுக்கப்படுவதால் transport குறைவு. ஈரம் அதிகம், heating value குறைவு; அதனால் அதிக fuel கையாள வேண்டும்.'}},
 mill:{x:180,y:40,w:110,h:50,i:'⚙️',cs:['coal'],t:{coal:'Mill',lig:'Mill'},
  en:{coal:'The mill grinds coal to a fine powder so that it burns fast and completely.',lig:'The mill grinds lignite to powder, and hot gas passes through it to dry the wet fuel before it burns.'},
- ta:{coal:'ஆலை நிலக்கரியை நுண்தூளாக்குகிறது; அது விரைவாக முழுமையாக எரியும்.',lig:'ஆலை பழுப்பு நிலக்கரியை தூளாக்குகிறது; சூடான வாயு ஈரத்தை உலர்த்துகிறது.'}},
+ ta:{coal:'Mill coal-ஐ நுண்தூளாக்குகிறது; அது விரைவாக முழுமையாக எரியும்.',lig:'Mill lignite-ஐ தூளாக்குகிறது; சூடான gas ஈரத்தை உலர்த்துகிறது.'}},
 boiler:{x:330,y:110,w:190,h:190,i:'🔥',cs:['coal','air','water'],t:{coal:'Furnace + boiler',lig:'Furnace + boiler'},
  en:{coal:'Fuel burns in the furnace. The heat turns feed water into high-pressure steam in the boiler tubes.',lig:'Fuel burns in the furnace and the heat makes steam. A lignite furnace is made larger than a coal one because the fuel is wetter and has less heat in each kilogram.'},
- ta:{coal:'உலையில் எரிபொருள் எரிந்து, வெப்பம் நீரை உயர் அழுத்த நீராவியாக மாற்றுகிறது.',lig:'எரிபொருள் எரிந்து நீராவி உருவாகிறது. பழுப்பு நிலக்கரி ஈரமானதும் வெப்பம் குறைவானதும் என்பதால் உலை பெரியதாக அமைக்கப்படும்.'}},
+ ta:{coal:'Furnace-ல் fuel எரிந்து, heat water-ஐ high-pressure steam ஆக மாற்றுகிறது.',lig:'Fuel எரிந்து steam உருவாகிறது. Lignite ஈரமானதும் heat குறைவானதும் என்பதால் furnace பெரியதாக அமைக்கப்படும்.'}},
 econ:{x:330,y:330,w:190,h:50,i:'♨️',cs:['air','water'],t:{coal:'Economiser + air heater',lig:'Economiser + air heater'},
  en:{coal:'Waste heat in the flue gas warms the feed water (economiser) and the combustion air (air preheater), which saves fuel.',lig:'Waste heat in the flue gas warms the feed water and the combustion air. With wet fuel the hot air also helps drying and burning.'},
- ta:{coal:'புகை வாயுவின் கழிவு வெப்பம் உணவு நீரையும் எரிப்புக் காற்றையும் சூடாக்கி எரிபொருளை சேமிக்கிறது.',lig:'கழிவு வெப்பம் நீரையும் காற்றையும் சூடாக்குகிறது; ஈர எரிபொருளுக்கு சூடான காற்று உலர்த்தவும் எரியவும் உதவும்.'}},
+ ta:{coal:'Flue gas-ன் waste heat feed water-ஐயும் combustion air-ஐயும் சூடாக்கி fuel-ஐ சேமிக்கிறது.',lig:'Waste heat water-ஐயும் air-ஐயும் சூடாக்குகிறது; ஈர fuel-க்கு சூடான air உலர்த்தவும் எரியவும் உதவும்.'}},
 esp:{x:340,y:420,w:170,h:45,i:'🧲',cs:['air'],t:{coal:'ESP (dust filter)',lig:'ESP (dust filter)'},
  en:{coal:'The electrostatic precipitator removes fly ash from the flue gas before it reaches the chimney.',lig:'The electrostatic precipitator removes fly ash from the flue gas before it reaches the chimney.'},
- ta:{coal:'புகைபோக்கிக்கு முன் பறக்கும் சாம்பலை நீக்குகிறது.',lig:'புகைபோக்கிக்கு முன் பறக்கும் சாம்பலை நீக்குகிறது.'}},
+ ta:{coal:'Chimney-க்கு முன் electrostatic precipitator fly ash-ஐ நீக்குகிறது.',lig:'Chimney-க்கு முன் electrostatic precipitator fly ash-ஐ நீக்குகிறது.'}},
 chim:{x:150,y:420,w:120,h:45,i:'🏭',cs:['air'],t:{coal:'ID fan + chimney',lig:'ID fan + chimney'},
  en:{coal:'The induced draught fan draws the flue gas through the plant and the tall chimney releases it high above the ground.',lig:'The induced draught fan draws the flue gas through the plant and the tall chimney releases it high above the ground.'},
- ta:{coal:'இழுவை விசிறி புகையை இழுத்து, உயரமான புகைபோக்கி அதை மேலே வெளியேற்றுகிறது.',lig:'இழுவை விசிறி புகையை இழுத்து, உயரமான புகைபோக்கி அதை மேலே வெளியேற்றுகிறது.'}},
+ ta:{coal:'ID fan புகையை இழுத்து, உயரமான chimney அதை மேலே வெளியேற்றுகிறது.',lig:'ID fan புகையை இழுத்து, உயரமான chimney அதை மேலே வெளியேற்றுகிறது.'}},
 ash:{x:150,y:250,w:120,h:50,i:'🪣',cs:['coal'],t:{coal:'Ash handling',lig:'Ash handling'},
  en:{coal:'Bottom ash from the furnace and fly ash from the ESP are taken away, often mixed with water, then dumped or reused in cement and bricks.',lig:'Bottom ash and fly ash are removed in the same way. Ash quantity and quality depend on the lignite, so check plant data before quoting figures.'},
- ta:{coal:'உலை அடிச்சாம்பலும் பறக்கும் சாம்பலும் அகற்றப்பட்டு கொட்டப்படுகிறது அல்லது சிமெண்ட், செங்கல்லில் பயன்படுகிறது.',lig:'சாம்பல் அதே வழியில் அகற்றப்படும். அளவும் தரமும் எரிபொருளைப் பொறுத்தது.'}},
+ ta:{coal:'Furnace bottom ash-உம் fly ash-உம் அகற்றப்பட்டு கொட்டப்படுகிறது அல்லது cement, brick-ல் பயன்படுகிறது.',lig:'Ash அதே வழியில் அகற்றப்படும். அளவும் தரமும் fuel-ஐப் பொறுத்தது.'}},
 fan:{x:20,y:330,w:110,h:50,i:'🌬️',cs:['air'],t:{coal:'FD fan',lig:'FD fan'},
  en:{coal:'The forced draught fan pushes combustion air through the air heater into the furnace.',lig:'The forced draught fan pushes combustion air through the air heater into the furnace.'},
- ta:{coal:'கட்டாயக் காற்று விசிறி எரிப்புக்கான காற்றை உலைக்கு அனுப்புகிறது.',lig:'கட்டாயக் காற்று விசிறி எரிப்புக்கான காற்றை உலைக்கு அனுப்புகிறது.'}},
+ ta:{coal:'FD fan combustion air-ஐ furnace-க்கு அனுப்புகிறது.',lig:'FD fan combustion air-ஐ furnace-க்கு அனுப்புகிறது.'}},
 turb:{x:640,y:110,w:150,h:100,i:'🌀',cs:['water'],t:{coal:'Steam turbine',lig:'Steam turbine'},
  en:{coal:'High-pressure steam expands through the blades and spins the shaft. Work comes out as the steam pressure and temperature fall.',lig:'High-pressure steam expands through the blades and spins the shaft. Work comes out as the steam pressure and temperature fall.'},
- ta:{coal:'உயர் அழுத்த நீராவி இறகுகளில் விரிவடைந்து தண்டைச் சுழற்றுகிறது.',lig:'உயர் அழுத்த நீராவி இறகுகளில் விரிவடைந்து தண்டைச் சுழற்றுகிறது.'}},
+ ta:{coal:'High-pressure steam blade-களில் expand ஆகி shaft-ஐ சுழற்றுகிறது.',lig:'High-pressure steam blade-களில் expand ஆகி shaft-ஐ சுழற்றுகிறது.'}},
 gen:{x:830,y:125,w:120,h:70,i:'⚡',cs:['water'],t:{coal:'Generator',lig:'Generator'},
  en:{coal:'The turbine shaft turns the generator, which makes electricity. In India the frequency is 50 Hz.',lig:'The turbine shaft turns the generator, which makes electricity. In India the frequency is 50 Hz.'},
- ta:{coal:'தண்டு ஜெனரேட்டரைச் சுழற்றி மின்சாரம் தருகிறது; இந்தியாவில் அதிர்வெண் 50 Hz.',lig:'தண்டு ஜெனரேட்டரைச் சுழற்றி மின்சாரம் தருகிறது; இந்தியாவில் அதிர்வெண் 50 Hz.'}},
+ ta:{coal:'Shaft generator-ஐ சுழற்றி மின்சாரம் தருகிறது; இந்தியாவில் frequency 50 Hz.',lig:'Shaft generator-ஐ சுழற்றி மின்சாரம் தருகிறது; இந்தியாவில் frequency 50 Hz.'}},
 cond:{x:640,y:300,w:150,h:60,i:'💧',cs:['water','cool'],t:{coal:'Condenser',lig:'Condenser'},
  en:{coal:'Exhaust steam is cooled back into water at low pressure. The low pressure lets the turbine take out more work.',lig:'Exhaust steam is cooled back into water at low pressure. The low pressure lets the turbine take out more work.'},
- ta:{coal:'வெளியேறும் நீராவி குளிர்ந்து நீராகிறது; குறைந்த அழுத்தம் விசையாழியின் வேலையை அதிகரிக்கிறது.',lig:'வெளியேறும் நீராவி குளிர்ந்து நீராகிறது; குறைந்த அழுத்தம் விசையாழியின் வேலையை அதிகரிக்கிறது.'}},
+ ta:{coal:'Exhaust steam குளிர்ந்து water ஆகிறது; குறைந்த pressure turbine-ன் work-ஐ அதிகரிக்கிறது.',lig:'Exhaust steam குளிர்ந்து water ஆகிறது; குறைந்த pressure turbine-ன் work-ஐ அதிகரிக்கிறது.'}},
 feed:{x:640,y:430,w:170,h:50,i:'🔁',cs:['water'],t:{coal:'Feed pump + heaters',lig:'Feed pump + heaters'},
  en:{coal:'The pump raises the water to boiler pressure. Heaters warm it with steam bled from the turbine (regeneration).',lig:'The pump raises the water to boiler pressure. Heaters warm it with steam bled from the turbine (regeneration).'},
- ta:{coal:'பம்ப் நீரை கொதிகலன் அழுத்தத்திற்கு உயர்த்துகிறது; விசையாழியில் இருந்து எடுத்த நீராவியால் சூடாக்கப்படுகிறது.',lig:'பம்ப் நீரை கொதிகலன் அழுத்தத்திற்கு உயர்த்துகிறது; விசையாழியில் இருந்து எடுத்த நீராவியால் சூடாக்கப்படுகிறது.'}},
+ ta:{coal:'Pump water-ஐ boiler pressure-க்கு உயர்த்துகிறது; turbine-ல் இருந்து bleed செய்த steam-ஆல் சூடாக்கப்படுகிறது.',lig:'Pump water-ஐ boiler pressure-க்கு உயர்த்துகிறது; turbine-ல் இருந்து bleed செய்த steam-ஆல் சூடாக்கப்படுகிறது.'}},
 tower:{x:840,y:300,w:140,h:70,i:'🌫️',cs:['cool'],t:{coal:'Cooling tower',lig:'Cooling tower'},
  en:{coal:'The cooling tower gives the condenser heat to the air. Plants beside a river or the sea may pass the water through once instead.',lig:'The cooling tower gives the condenser heat to the air. Make-up water is needed because some water evaporates.'},
- ta:{coal:'குளிரூட்டும் கோபுரம் கண்டென்சரின் வெப்பத்தை காற்றுக்கு வெளியிடுகிறது.',lig:'குளிரூட்டும் கோபுரம் வெப்பத்தை காற்றுக்கு வெளியிடுகிறது; ஆவியாகும் நீருக்கு மாற்று நீர் தேவை.'}}
+ ta:{coal:'Cooling tower condenser-ன் heat-ஐ air-க்கு வெளியிடுகிறது.',lig:'Cooling tower heat-ஐ air-க்கு வெளியிடுகிறது; ஆவியாகும் water-க்கு make-up water தேவை.'}}
 };
 var C=[
 {id:'coal',n:'Coal and ash',col:'#7a4a21',steps:['fuel','mill','boiler','ash'],say:'Fuel goes from the store to the mill, is ground, burns in the furnace, and what cannot burn leaves as ash.'},
@@ -151,30 +151,30 @@ var OTH=[
 ['Cogeneration','♻️','Fuel → Boiler → Back-pressure turbine → Electricity + process steam','One fuel gives power and heat, so more of the fuel energy is used.']
 ];
 var CY=[
-['rank','Rankine','Basic steam cycle','Boiler, turbine, condenser, pump. Problem: steam leaves the turbine too wet, and efficiency is modest.','அடிப்படை நீராவி சுழற்சி. சிக்கல்: வெளியேறும் நீராவி ஈரமாகிறது; திறன் குறைவு.'],
-['reh','Reheat','Dries the steam','Steam goes back to the boiler after the high-pressure turbine and expands again, so it leaves drier and the blades last longer.','உயர் அழுத்த நிலைக்குப் பின் நீராவி மீண்டும் சூடாக்கப்படுகிறது; வெளியேறும் நீராவி உலர்ந்து இறகுகள் காக்கப்படுகின்றன.'],
-['reg','Regenerative','Heats the feed water','A little steam is bled from the turbine to warm the feed water, so less heat is added in the boiler and efficiency rises.','சிறிது நீராவியை எடுத்து உணவு நீரை சூடாக்குவதால் கொதிகலனில் தேவையான வெப்பம் குறைந்து திறன் உயர்கிறது.'],
-['bin','Binary vapour','Two fluids','Two working fluids cover different temperature ranges, so heat is used over a wider range.','இரண்டு செயல் திரவங்கள் வெவ்வேறு வெப்பநிலை வரம்புகளை பயன்படுத்துகின்றன.'],
-['comb','Combined','Gas turbine + steam','Exhaust heat of a gas turbine makes steam for a steam turbine, so the overall efficiency is higher than either alone.','எரிவாயு விசையாழியின் வெளியேற்ற வெப்பம் நீராவி விசையாழிக்கு பயன்படுவதால் மொத்தத் திறன் உயர்கிறது.'],
-['top','Topping','High-temperature first','A cycle working at the highest temperature rejects its heat to a lower-temperature cycle or process that uses it.','அதிக வெப்பநிலையில் இயங்கும் சுழற்சி தன் வெப்பத்தை குறைந்த வெப்பநிலை சுழற்சிக்கு அளிக்கிறது.']
+['rank','Rankine','Basic steam cycle','Boiler, turbine, condenser, pump. Problem: steam leaves the turbine too wet, and efficiency is modest.','அடிப்படை steam cycle. சிக்கல்: exhaust steam ஈரமாகிறது; efficiency குறைவு.'],
+['reh','Reheat','Dries the steam','Steam goes back to the boiler after the high-pressure turbine and expands again, so it leaves drier and the blades last longer.','High-pressure stage-க்குப் பிறகு steam மீண்டும் reheat செய்யப்படுகிறது; exhaust steam drier ஆகி blade-கள் காக்கப்படுகின்றன.'],
+['reg','Regenerative','Heats the feed water','A little steam is bled from the turbine to warm the feed water, so less heat is added in the boiler and efficiency rises.','சிறிது steam-ஐ bleed செய்து feed water-ஐ சூடாக்குவதால் boiler-ல் சேர்க்கும் heat குறைந்து efficiency உயர்கிறது.'],
+['bin','Binary vapour','Two fluids','Two working fluids cover different temperature ranges, so heat is used over a wider range.','இரண்டு working fluid-கள் வெவ்வேறு temperature range-ஐ பயன்படுத்துகின்றன.'],
+['comb','Combined','Gas turbine + steam','Exhaust heat of a gas turbine makes steam for a steam turbine, so the overall efficiency is higher than either alone.','Gas turbine-ன் exhaust heat steam turbine-க்குப் பயன்படுவதால் overall efficiency உயர்கிறது.'],
+['top','Topping','High-temperature first','A cycle working at the highest temperature rejects its heat to a lower-temperature cycle or process that uses it.','அதிக temperature-ல் இயங்கும் cycle தன் heat-ஐ குறைந்த temperature cycle-க்கு அளிக்கிறது.']
 ];
 var MQ=[
 ['Rankine exhaust steam is too wet. Which step fixes this?','Reheat',['Reheat','Regenerative','Binary vapour']],
 ['We want to use less boiler heat by warming feed water with bled steam. Which step?','Regenerative',['Reheat','Regenerative','Combined']],
 ['A gas turbine exhaust is still very hot. Which step uses it?','Combined',['Combined','Reheat','Topping']]
 ];
-var SITE=[['fuel','🛢️','Fuel supply','Fuel must be available for the whole life of the plant, ideally close by, with a reliable source.','எரிபொருள் ஆலையின் ஆயுள் முழுவதும் நம்பகமாக கிடைக்க வேண்டும்.'],
-['wat','💧','Water','A steam plant needs large amounts of cooling and make-up water from a river, sea or reservoir.','குளிரூட்டவும் மாற்று நீருக்கும் ஆறு, கடல் அல்லது நீர்த்தேக்கம் தேவை.'],
-['load','⚡','Nearness to load','A plant near the load centre loses less power in transmission lines.','சுமை மையத்துக்கு அருகில் இருந்தால் பரிமாற்ற இழப்பு குறைவு.'],
-['land','🏗️','Land and foundation','Enough firm land for the plant, ash disposal and future expansion.','உறுதியான நிலம், சாம்பல் கொட்ட இடம், எதிர்கால விரிவாக்கம் தேவை.'],
-['trans','🚛','Transport','Rail, road or port access to bring fuel and heavy equipment.','எரிபொருளையும் கனரக கருவிகளையும் கொண்டுவர ரயில், சாலை அல்லது துறைமுகம்.'],
-['env','🌿','Environment and rules','Distance from towns, air and water pollution limits, clearances and the people living nearby.','நகரங்களில் இருந்து தூரம், மாசு வரம்புகள், அனுமதிகள், அருகில் வாழும் மக்கள்.']];
-var CTL=[['air','🌬️','Air flow control','Keeps the right fuel to air ratio so the fuel burns completely without wasting heat.','எரிபொருள்–காற்று விகிதத்தை சரியாக வைத்து முழுமையாக எரிய உதவுகிறது.'],
-['fp','🫧','Furnace pressure control','Keeps a slight vacuum in the furnace so flame and hot gas do not leak out.','உலையில் சிறிய வெற்றிடம் வைத்து தீயும் வாயுவும் கசியாமல் தடுக்கிறது.'],
-['st','🌡️','Steam temperature control','Keeps steam temperature near its set value, for example by spray water, to protect the turbine.','நீராவி வெப்பநிலையை நிர்ணயித்த அளவில் வைத்து விசையாழியை காக்கிறது.'],
-['thr','🎚️','Throttle governing','A valve reduces the steam pressure before the turbine as load falls.','சுமை குறையும்போது வால்வு நீராவி அழுத்தத்தைக் குறைக்கிறது.'],
-['noz','🚪','Nozzle governing','Groups of nozzles are opened or closed so the steam flow follows the load.','முனைக் குழுக்களைத் திறந்து மூடி நீராவி ஓட்டத்தை சுமைக்கு ஏற்ப மாற்றுகிறது.'],
-['byp','↩️','Bypass governing','Extra steam is sent to a later stage of the turbine when the load is high.','சுமை அதிகமாகும்போது கூடுதல் நீராவி பின் நிலைக்கு அனுப்பப்படுகிறது.']];
+var SITE=[['fuel','🛢️','Fuel supply','Fuel must be available for the whole life of the plant, ideally close by, with a reliable source.','Fuel plant-ன் முழு ஆயுளுக்கும் நம்பகமாக கிடைக்க வேண்டும்.'],
+['wat','💧','Water','A steam plant needs large amounts of cooling and make-up water from a river, sea or reservoir.','Cooling-க்கும் make-up-க்கும் river, sea அல்லது reservoir water தேவை.'],
+['load','⚡','Nearness to load','A plant near the load centre loses less power in transmission lines.','Load centre-க்கு அருகில் இருந்தால் transmission loss குறைவு.'],
+['land','🏗️','Land and foundation','Enough firm land for the plant, ash disposal and future expansion.','உறுதியான land, ash disposal இடம், எதிர்கால expansion தேவை.'],
+['trans','🚛','Transport','Rail, road or port access to bring fuel and heavy equipment.','Fuel-ம் heavy equipment-ம் கொண்டுவர rail, road அல்லது port வசதி.'],
+['env','🌿','Environment and rules','Distance from towns, air and water pollution limits, clearances and the people living nearby.','நகரங்களில் இருந்து தூரம், pollution limit, clearance, அருகில் வாழும் மக்கள்.']];
+var CTL=[['air','🌬️','Air flow control','Keeps the right fuel to air ratio so the fuel burns completely without wasting heat.','Fuel–air ratio-ஐ சரியாக வைத்து முழுமையாக எரிய உதவுகிறது.'],
+['fp','🫧','Furnace pressure control','Keeps a slight vacuum in the furnace so flame and hot gas do not leak out.','Furnace-ல் சிறிய vacuum வைத்து flame-உம் gas-உம் கசியாமல் தடுக்கிறது.'],
+['st','🌡️','Steam temperature control','Keeps steam temperature near its set value, for example by spray water, to protect the turbine.','Steam temperature-ஐ set value-ல் வைத்து turbine-ஐ காக்கிறது.'],
+['thr','🎚️','Throttle governing','A valve reduces the steam pressure before the turbine as load falls.','Load குறையும்போது valve turbine-க்கு முன் steam pressure-ஐ குறைக்கிறது.'],
+['noz','🚪','Nozzle governing','Groups of nozzles are opened or closed so the steam flow follows the load.','Nozzle group-களைத் திறந்து மூடி steam flow-ஐ load-க்கு ஏற்ப மாற்றுகிறது.'],
+['byp','↩️','Bypass governing','Extra steam is sent to a later stage of the turbine when the load is high.','Load அதிகமாகும்போது extra steam turbine-ன் பின் stage-க்கு அனுப்பப்படுகிறது.']];
 /* ---- helpers ---- */
 var TOTAL=Object.keys(B).length+CY.length+SITE.length+CTL.length;
 function save(){CME.wr('cme_map1',G);prog()}
