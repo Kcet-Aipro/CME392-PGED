@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><title>Unit I Revision Sheet | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
+<style>
+@page{size:A4;margin:9mm}
+.sheet{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 16px}
+.sheet h2{margin:0 0 4px;font-size:22px}.sheet .sub{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.bx{border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:8px;padding:6px 10px;font-size:14.5px;line-height:1.4}.bx h3{margin:0 0 2px;font-size:15.5px;color:var(--c)}.bx p{margin:2px 0}
+.bx.f{--c:#c43d52}.bx.i{--c:#14877c}.bx.e{--c:#c98512}.bx.p{--c:#1f3864}
+.fm{font-family:Georgia,'Times New Roman',serif;font-size:14.5px}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}.chk input{margin-top:5px;transform:scale(1.3)}
+.pbar{background:var(--rule);border-radius:999px;height:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.tl{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:8px 0}.tl div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:15px}.tl b{color:var(--navy)}
+@media print{
+ body{font-size:10pt;background:#fff}.kb,.nav,#top,#foot,.noprint,.chk,footer{display:none!important}
+ main{max-width:none;padding:0}h1{font-size:16pt;margin:0 0 4px}
+ .sheet{border:1.5px solid #1f3864;padding:6px 8px;border-radius:0;page-break-inside:avoid}.sheet h2{font-size:14pt}
+ .cols{grid-template-columns:1fr 1fr;gap:7px}.bx{font-size:10pt;line-height:1.3;padding:5px 8px;break-inside:avoid;border-left-width:3px}.bx h3{font-size:10.6pt}.fm{font-size:10pt}
+ .tl{grid-template-columns:repeat(4,1fr);gap:3px}.tl div{font-size:7.8pt;padding:2px 5px}
+ .sheet .sub{font-size:9.5pt;margin:0 0 6px}
+}
+</style></head><body style="--c:#c98512;--t:#fbf0da"><div id="top"></div><main id="main">
+<h1 class="noprint">Unit I Revision Sheet <span class="note" style="font-weight:400">திருப்புதல் தாள்</span></h1>
+<p class="lede noprint" id="when"></p>
+<p class="noprint"><button class="btn" onclick="window.print()">🖨️ Print the sheet (A4, one page)</button><a class="btn alt" href="unit1.html">← Back to Unit I</a></p>
+
+<div class="sheet" id="sheet">
+<h2>CME392 Power Generation Equipment Design: Unit I at a glance</h2>
+<p class="sub">KCET Cuddalore · Anna University R2021 · Check every number with your own steam table and your teacher's notes.</p>
+<div class="cols">
+<div class="bx f"><h3>Formulas</h3>
+<p class="fm">Hydro: P = ρ g Q H η  (kW = 9.81 Q H η)</p>
+<p class="fm">Rankine: wp = vf (Pb − Pc);  η = (wt − wp) ÷ q<sub>in</sub></p>
+<p class="fm">Back work ratio = wp ÷ wt;  Steam rate = 3600 ÷ w<sub>net</sub> kg/kWh</p>
+<p class="fm">Reheat: w<sub>net</sub> = (h1−h2) + (h3−h4) − wp;  q<sub>in</sub> = (h1−h6) + (h3−h2)</p>
+<p class="fm">Open heater: y = (h<sub>f</sub> − h<sub>in</sub>) ÷ (h<sub>bleed</sub> − h<sub>in</sub>)</p>
+<p class="fm">Combined: η = η1 + η2 − η1η2  (with HRSG share ε: η1 + (1−η1) ε η2)</p>
+<p class="fm">Cogeneration: EUF = (E + Q) ÷ F;  Alternator N = 120 f ÷ p</p>
+<p class="fm">Site score = Σ (weight × score)</p></div>
+<div class="bx i"><h3>Session ideas</h3>
+<p><b>2</b> Types: thermal, diesel, gas, hydro, nuclear, renewable. Base load vs peak load.</p>
+<p><b>3</b> Steam plant: 4 circuits (coal-ash, air-flue gas, feed water-steam, cooling water). Flue gas: furnace → superheater → economiser → air heater → ESP → ID fan → chimney.</p>
+<p><b>4</b> Diesel: quick start, standby. Gas turbine: Brayton, no condenser, regenerator saves fuel.</p>
+<p><b>5</b> Hydro: dam, penstock, surge tank, turbine, draft tube. Pelton = high head. Nuclear: reactor replaces boiler.</p>
+<p><b>6</b> Cogeneration: power + heat, back-pressure turbine. MHD: hot ionised gas in a magnetic field.</p></div>
+<div class="bx i"><h3>More session ideas</h3>
+<p><b>7</b> Site: fuel, water, load centre, transport, land, ash, environment. Water cannot be compromised.</p>
+<p><b>8</b> Reheat dries the exhaust (keep x above about 0.88). Regeneration raises the mean heat-addition temperature.</p>
+<p><b>9</b> Numericals: list h at every state, use s2 = s1 for ideal turbines, add reheat heat to q<sub>in</sub>.</p>
+<p><b>10</b> Binary: two fluids. Combined: GT exhaust → HRSG → steam turbine. Topping = high-temperature cycle first.</p>
+<p><b>11</b> Control: sensor → controller → actuator. Air leads on load rise, fuel leads on load fall. ID fan holds a slight vacuum. Attemperator sprays water.</p>
+<p><b>12</b> Impulse: drop in nozzles. Reaction: drop in both blades. Governing: throttle, nozzle, bypass.</p></div>
+<div class="bx e"><h3>Examination tips</h3>
+<p>Typical Anna University paper: Part A 10 × 2 marks, Part B 5 × 13 marks (either/or), Part C 1 × 15 marks. Check your exam notice.</p>
+<p><b>2 marks:</b> two clear lines and a keyword. <b>13 marks:</b> introduction, neat labelled diagram, explanation in headings, merits and demerits, closing line.</p>
+<p><b>Numericals:</b> write the formula, substitute with units, box the answer.</p>
+<p>Draw with a pencil and a scale. Label every part. Use arrows for flow.</p></div>
+<div class="bx p"><h3>24-hour plan</h3>
+<p>Evening: concept map (20 min) · formulas aloud (20 min) · Anna University mix quiz (20 min).</p>
+<p>Night: write three 2-mark answers and one 13-mark outline from memory, then check key answers. Sleep 7 to 8 hours.</p>
+<p>Morning: read this sheet once, play one quiz round. Do not start new topics.</p></div>
+<div class="bx p"><h3>Cases to remember</h3>
+<p><b>Site:</b> weights decide the winner. <b>Hospital:</b> hybrid is robust. <b>Combined cycle:</b> 35% + 65% × 30% = 54.5%. <b>Sugar mill:</b> back-pressure turbine, EUF about 75%.</p></div>
+</div></div>
+
+<section class="noprint" style="margin-top:20px"><h2>My last 24 hours checklist</h2>
+<div class="card chk"><div class="pbar" aria-hidden="true"><i id="pb"></i></div><p id="pt" style="margin:6px 0"></p><div id="cl"></div></div></section>
+<p class="note noprint">Tamil gists are on the key answers page. Print this sheet, or save it as a PDF from your phone's print menu.</p>
+</main><div id="foot"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sl=SCHEDULE.filter(function(x){return x.t==='Slip test'})[0];
+$('when').textContent=sl?'Slip Test 1 on '+CME.fmt(sl.d)+' covers the fundamentals of Unit I. Use this page the evening before.':'Use this page the evening before your test.';
+var L=[['Open the concept map and trace one circuit with your finger','map1.html'],['Say the formulas aloud, then close the sheet and write them from memory',''],['Play the Anna University mix in practice mode','quiz.html?set=1'],['Write three 2-mark answers, then check the key answers','keyanswers.html'],['Write one 13-mark outline with a diagram, then check','keyanswers.html'],['Redo the reheat example in the simulation','sim1.html'],['Read one case and say your decision in two lines','cases.html'],['Pack pens, pencil, scale, eraser and hall ticket (if any)',''],['Sleep 7 to 8 hours','']];
+var D=CME.rd('cme_rev1',{});
+$('cl').innerHTML=L.map(function(x,i){return '<label><input type="checkbox" data-i="'+i+'"'+(D[i]?' checked':'')+'><span>'+CME.esc(x[0])+(x[1]?' <a href="'+x[1]+'">Open</a>':'')+'</span></label>'}).join('');
+function up(){var n=Object.keys(D).length;$('pb').style.width=Math.round(100*n/L.length)+'%';$('pt').textContent=n+' of '+L.length+' done'+(n===L.length?'. You are ready. 🎉':'')}
+document.querySelectorAll('#cl input').forEach(function(c){c.onchange=function(){if(c.checked)D[c.dataset.i]=1;else delete D[c.dataset.i];CME.wr('cme_rev1',D);up()}});up();
+})();
+</script></body></html>

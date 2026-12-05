@@ -14,7 +14,7 @@ window.CME={
  mark:function(k,v){var d=CME.done();if(v)d[k]=1;else delete d[k];CME.wr('cme_done',d)}
 };
 var cur=(location.pathname.split('/').pop()||'index.html');
-var links=[['index.html','Home'],['orientation.html','Start here'],['unit1.html','Unit I'],['unit2.html','II','soon'],['unit3.html','III','soon'],['unit4.html','IV','soon'],['unit5.html','V','soon'],['quiz.html','Practice and game'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['tutor.html','AI coach'],['tests.html','Tests']];
+var links=[['index.html','Home'],['orientation.html','Start here'],['unit1.html','Unit I'],['unit2.html','II','soon'],['unit3.html','III','soon'],['unit4.html','IV','soon'],['unit5.html','V','soon'],['quiz.html','Practice and game'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['tutor.html','AI coach'],['revise1.html','Revision'],['tests.html','Tests']];
 var nav='<nav class="nav" aria-label="Sections">'+links.map(function(l){
  var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;
  return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+'</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'</nav>';
