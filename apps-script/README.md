@@ -12,6 +12,13 @@ What it does: receives quiz results and exit tickets from the website, keeps the
 7. Choose **2. Check setup** from the CME392 menu. Every line should say OK.
 8. Optional: CME392 > Create exit ticket form (for students who prefer a form), and Schedule weekly summary.
 
+## Attendance (added 6 Dec 2026)
+1. Paste `Attendance.gs` as a new script file and replace `Setup.gs` with the new one. Save and reload the Sheet.
+2. CME392 > **Attendance: set up grid and sessions**. This fills the Class Log with the 79 planned sessions plus 8 IAT periods and 10 extra periods, and builds the **Attendance** tab (the old list is renamed and hidden).
+3. Edit the date or period (1 to 8) of any session in the **Class Log** (blue cells). The Attendance headings follow.
+4. To take attendance: open **Attendance**, click any cell in the session column, then CME392 > **Attendance: mark all present in this column**. Change absentees to A and on-duty students to OD.
+5. A session counts once any entry is made in its column and "Counts for attendance" is Yes (support sessions are No). OD counts as present. A blank in a counted session counts as absent and shows in the Unmarked column.
+
 ## What goes where
 | Website action | Sheet tab |
 |---|---|

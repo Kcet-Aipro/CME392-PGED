@@ -5,6 +5,9 @@ function onOpen() {
     .addItem('1. Add web connection settings', 'ensureSettings')
     .addItem('2. Check setup', 'checkSetup')
     .addSeparator()
+    .addItem('Attendance: set up grid and sessions', 'setupAttendance')
+    .addItem('Attendance: mark all present in this column', 'markAllPresent')
+    .addSeparator()
     .addItem('Create exit ticket form', 'createExitForm')
     .addItem('Refresh question analysis', 'refreshItemAnalysis')
     .addItem('Send weekly summary now', 'sendDigest')
@@ -41,7 +44,7 @@ function ensureSettings() {
 
 function checkSetup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), out = [];
-  ['Roster', 'Attendance Log', 'Quiz Log', 'Exit Tickets', 'Settings', 'CA Portal'].forEach(function (n) {
+  ['Roster', 'Attendance', 'Quiz Log', 'Exit Tickets', 'Settings', 'CA Portal'].forEach(function (n) {
     out.push((ss.getSheetByName(n) ? 'OK   ' : 'MISSING ') + 'tab: ' + n);
   });
   var r = ss.getSheetByName(TAB.ROSTER), count = 0, seen = {}, dup = 0;
