@@ -79,7 +79,7 @@ var PMAP={'#rankine':'rankine','#diesel':'diesel','#gas':'gas','#hydro':'hydro',
 function pstate(n,k){var d=PD[n]||{};if(d[k])return 1;if(k==='watch'){var P=PATH1[n];var ids=P.watch.map(function(w){return PMAP[w[1].replace('animations.html','')]}).filter(Boolean);if(ids.length&&ids.every(function(i){return AN[i]}))return 1}return 0}
 function pathHTML(s,i,full){var P=PATH1[s.n];if(!P)return '';var d=PD[s.n]||{},n=0;
  var rows=PSTEPS.map(function(st){var k=st[0],body='';
-  if(k==='hook')body='<b>'+CME.esc(P.hook)+'</b> <span class="note">Think about it for a minute, or ask the person next to you.</span>';
+  if(k==='hook')body='<b>'+CME.esc(P.hook)+'</b>'+(P.hookt?'<br><span class="ta">'+CME.esc(P.hookt)+'</span>':'')+' <span class="note">Think about it for a minute, or ask the person next to you.</span>';
   else if(k==='watch')body=P.watch.map(function(w){return '<a href="'+w[1]+'">'+CME.esc(w[0])+'</a>'}).join('<br>');
   else if(k==='map')body='<a href="'+P.map[1]+'">'+CME.esc(P.map[0])+'</a>';
   else if(k==='try')body='<a href="'+P.try[1]+'">'+CME.esc(P.try[0])+'</a>';
