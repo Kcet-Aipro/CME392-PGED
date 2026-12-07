@@ -3,7 +3,7 @@ window.SITE = {
   course: "CME392", title: "Power Generation Equipment Design",
   siteUrl: "https://karthi21c.github.io/CME392-PGED/",
   cohort: "2026–27", startDate: "2026-12-21",
-  updated: "6 Dec 2026",
+  updated: "7 Dec 2026",
   units: [
     {n:1, r:"I",   name:"Introduction",                       ta:"அறிமுகம்",                  c:"#c43d52", t:"#fbe9ec", ready:true},
     {n:2, r:"II",  name:"Combustion System",                  ta:"எரிப்பு அமைப்பு",           c:"#2f7d46", t:"#e6f3ea", ready:false},
