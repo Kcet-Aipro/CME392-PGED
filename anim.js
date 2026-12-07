@@ -311,5 +311,9 @@ render:function(p,v,c){var g='',s=sin(p*2*PI),A0=14+8*v.Hw,lvl=165-s*A0*.55,ang=
  g+=(s>0?arrow(410,38,450,12,'#2e9b4a',4)+tx(452,32,'air out','font-size="12" fill="#2e7a3a"'):arrow(450,12,412,38,'#c43d52',4)+tx(452,32,'air in','font-size="12" fill="#c43d52"'));
  g+=ln(570,23,600,23,'#555',4)+bulb(612,23,min(1,c.P/60+.1))+'</g>';return g}});
 
+
+/* Predict-first choices: the first option is the correct one; the page shuffles them. */
+var PO={rankine:['Drier','Wetter','No change'],diesel:['Only air','Air and fuel mixed','Only fuel'],gas:['It rises','It falls','It stays the same'],combined:['Cogeneration, if the heat is really used','The combined cycle, always','They use fuel equally well'],hydro:['It doubles','It becomes four times','It does not change'],geo:['Its steam is cooler than coal-plant steam','Its turbine is very small','It burns a cheap fuel'],chain:['It falls','It rises','It stays the same'],pwr:['To keep the primary water liquid at about 300 °C','To make more steam inside the reactor','To drive the turbine directly'],mhd:['It doubles','It becomes four times','It halves'],solar:['Each mirror keeps turning','The mirrors stay fixed','Only the tower moves'],wind:['Eight times','Two times','Four times'],wave:['No, it keeps the same direction','Yes, it reverses every wave','It stops half of the time']};
+A.forEach(function(a){a.opts=PO[a.id]});
 window.CMEANIM=A;
 })();

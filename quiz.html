@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><title>Practice and game | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script>
-<script src="quiz-data-diag.js"></script><script src="quiz-data-u1.js"></script><script src="quiz-data-u1b.js"></script></head><body><div id="top"></div><main id="main">
+<script src="path1.js"></script><script src="quiz-data-diag.js"></script><script src="quiz-data-u1.js"></script><script src="quiz-data-u1b.js"></script></head><body><div id="top"></div><main id="main">
 <h1>Practice and game</h1>
 <section id="setup" class="card">
 <p class="lede" style="margin-top:0">Pick a set and a mode. Wrong answers teach you: read the explanation.</p>
@@ -12,7 +12,7 @@
 <p class="note" id="best"></p></section>
 <section id="play" class="card" hidden aria-live="polite">
 <div class="gamebar"><span class="pill" id="pq"></span><span class="pill" id="ps"></span><span class="pill" id="pt"></span></div>
-<h2 id="qt" style="font-size:22px"></h2><div id="opts"></div><div id="fb" class="res" hidden></div><p><button class="btn" id="nx" hidden>Next</button></p></section>
+<h2 id="qt" style="font-size:22px"></h2><div id="opts"></div><p><button class="btn alt" id="hint" type="button">💡 Need a hint?</button> <span class="note" id="hcost"></span></p><div id="hbox" class="card" style="background:#fff7e0" hidden></div><div id="fb" class="res" hidden></div><p><button class="btn" id="nx" hidden>Next</button></p></section>
 <section id="end" class="card" hidden><h2>Finished</h2><p id="sum"></p>
 <div id="lbbox"><p id="nickrow"><label>Nickname <input type="text" id="nick" maxlength="16" placeholder="not your real name" size="18"></label></p>
 <div id="sendrow" hidden><p class="note">To join the class leaderboard, send your result to your faculty. Your register number is seen only by your faculty. Classmates see only your nickname.</p>
@@ -26,7 +26,7 @@
 (function(){
 var qs=new URLSearchParams(location.search),sel=document.getElementById('set');
 var p=qs.get('set');if(p==='u1'||p==='1')sel.value='1';else if(p==='diag')sel.value='diag';
-var pool,cur=0,score=0,streak=0,ans=0,timer=null,left=20,game=false,Q=[],items=[],t0=0;
+var hl=0,pool,cur=0,score=0,streak=0,ans=0,timer=null,left=20,game=false,Q=[],items=[],t0=0;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function $(i){return document.getElementById(i)}
 var bests=CME.rd('cme_best',{});function showBest(){var b=bests[sel.value];$('best').textContent=b?'Your best on this set: '+b+' points.':''}sel.onchange=showBest;showBest();
@@ -35,6 +35,7 @@ var SES=SCHEDULE.filter(function(x){return x.u==='I'&&x.t==='Lecture'});
 function setFlt(){$('flt').hidden=sel.value==='diag'}
 sel.addEventListener('change',setFlt);setFlt();
 $('ses').innerHTML='<option value="0">All sessions</option>'+SES.filter(function(x){return QDATA.some(function(q){return q.s===x.n})}).map(function(x){return '<option value="'+x.n+'">Session '+x.n+': '+CME.esc(x.topic.slice(0,48))+'</option>'}).join('');
+if(qs.get('ses')&&$('ses').querySelector('option[value="'+(+qs.get('ses'))+'"]')){sel.value='1';setFlt();$('ses').value=String(+qs.get('ses'))}
 (function(){var b=QDATA.filter(function(q){return q.p}),c={A:0,B:0,C:0,N:0};b.forEach(function(q){c[q.p]++});$('cov').textContent='('+b.length+' questions: Part A '+c.A+', Part B '+c.B+', Part C '+c.C+', numerical '+c.N+')'})();
 function pickN(arr,n){return shuffle(arr).slice(0,n)}
 function start(){var u=sel.value==='diag'?0:+sel.value;pool=QDATA.filter(function(q){return q.u===u});
@@ -47,13 +48,22 @@ function start(){var u=sel.value==='diag'?0:+sel.value;pool=QDATA.filter(functio
  else Q=shuffle(pool).slice(0,10);
  game=document.querySelector('input[name=mode]:checked').value==='game';cur=0;score=0;streak=0;ans=0;items=[];t0=Date.now();$('setup').hidden=true;$('end').hidden=true;$('play').hidden=false;show()}
 function show(){var q=Q[cur];$('pq').textContent='Question '+(cur+1)+' of '+Q.length;$('ps').textContent='Points: '+score+(game&&streak>1?'  🔥 streak '+streak:'');
- $('qt').textContent=q.q;$('fb').hidden=true;$('nx').hidden=true;var idx=shuffle([0,1,2,3]);Q[cur].ord=idx;
- $('opts').innerHTML='';idx.forEach(function(i){var b=document.createElement('button');b.className='opt';b.textContent=q.o[i];b.onclick=function(){pick(b,i)};$('opts').appendChild(b)});
+ hl=0;$('hbox').hidden=true;$('hint').disabled=false;$('hint').textContent='💡 Need a hint?';$('hcost').textContent=game?'Each hint costs 3 points.':'';$('qt').textContent=q.q;$('fb').hidden=true;$('nx').hidden=true;var idx=shuffle([0,1,2,3]);Q[cur].ord=idx;
+ $('opts').innerHTML='';idx.forEach(function(i){var b=document.createElement('button');b.className='opt';b.dataset.i=i;b.textContent=q.o[i];b.onclick=function(){pick(b,i)};$('opts').appendChild(b)});
  clearInterval(timer);$('pt').hidden=!game;if(game){left=20;$('pt').textContent='⏱ '+left+' s';timer=setInterval(function(){left--;$('pt').textContent='⏱ '+left+' s';if(left<=0){clearInterval(timer);pick(null,-1)}},1000)}}
-function pick(b,i){clearInterval(timer);var q=Q[cur],ok=i===q.a,bs=$('opts').children;
+
+/* hint ladder: 1 = where to look, 2 and 3 = remove a wrong answer */
+function hintLog(id,ok){var L=CME.rd('cme_qlog',{}),r=L[id]||{a:0,c:0,h:0};r.a++;if(ok)r.c++;r.l=ok?1:0;r.h+=hl?1:0;r.t=CME.today();L[id]=r;CME.wr('cme_qlog',L)}
+$('hint').onclick=function(){var q=Q[cur];if(hl>=3)return;hl++;var box=$('hbox');box.hidden=false;
+ if(hl===1){var P=window.PATH1&&PATH1[q.s],S=SES.filter(function(x){return x.n===q.s})[0];
+  box.innerHTML='<b>Hint 1.</b> '+(S?'This question is from Session '+S.n+': '+CME.esc(S.topic.slice(0,70))+'. ':'Read the question again and find the topic words. ')+(P?'Look at <a href="'+P.map[1]+'" target="_blank" rel="noopener">'+CME.esc(P.map[0])+'</a> for a minute, then come back.':'')}
+ else{var bs=[].slice.call($('opts').children).filter(function(b){return !b.disabled&&q.o[+b.dataset.i]!==q.o[q.a]});var b=bs[Math.floor(Math.random()*bs.length)];if(b){b.disabled=true;b.style.textDecoration='line-through';b.style.opacity='.5'}
+  box.innerHTML+='<br><b>Hint '+hl+'.</b> One wrong answer has been crossed out. '+(hl===3?'Two answers are left.':'')}
+ $('hint').textContent=hl>=3?'No more hints':'💡 Another hint ('+(hl+1)+' of 3)';if(hl>=3)$('hint').disabled=true;};
+function pick(b,i){$('hint').disabled=true;clearInterval(timer);var q=Q[cur],ok=i===q.a,bs=$('opts').children;
  for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===q.o[q.a])bs[k].classList.add('right')}
  if(b&&!ok)b.classList.add('wrong');
- items.push([q.id,ok?1:0]);if(ok){ans++;if(game){streak++;score+=10+Math.max(0,left)+(streak>2?5:0)}else score+=10}else streak=0;
+ items.push([q.id,ok?1:0]);hintLog(q.id,ok);if(ok){ans++;if(game){streak++;score+=Math.max(5,10+Math.max(0,left)+(streak>2?5:0)-3*hl)}else score+=10}else streak=0;
  $('ps').textContent='Points: '+score+(game&&streak>1?'  🔥 streak '+streak:'');
  $('fb').hidden=false;var h=(i===-1?'Time is up. ':ok?'Correct. ':'Not quite. ')+CME.esc(q.e);
  if(q.oe){h+='<ul style="margin:8px 0 0;padding-left:18px;font-weight:400">'+q.ord.map(function(k){return '<li>'+(k===q.a?'✔ ':'✖ ')+'<b>'+CME.esc(q.o[k])+'</b>: '+CME.esc(q.oe[k])+'</li>'}).join('')+'</ul>'}
