@@ -21,33 +21,33 @@
 <script>
 (function(){
 var G=[
-{t:'📘 Slides and practice',w:'Session 1 onwards',i:[
+{id:'g-slides',t:'📘 Slides and practice',w:'Session 1 onwards',i:[
 ['PGE UNIT 1 - 2026 (slides)','1aP-WEbC_LPSpMaygt52PHncR9-BsxadK','doc','5 MB'],
 ['Anna University question problems, Unit I','10teiZfzXOl1J2ggYePM3eq1cGrgC0EAK','doc','0.3 MB']]},
-{t:'🪨 Steam power plant',w:'Sessions 2 and 3',i:[
+{id:'g-steam',t:'🪨 Steam power plant',w:'Sessions 2 and 3',i:[
 ['1A. Coal power generation animation','1oKjZTKq_jQsdhxDGUw-tVyWDXXgAEUdb','','20 MB'],
 ['1B. Working of a steam power plant','167IhP0FDt87PKh7jF4lGDIGIiqCTruUA','','18 MB'],
 ['1C. Animated coal plant tour','1WiQ5GekvtLGuCgGk9q-gZqPR_nehvT-b','','52 MB']]},
-{t:'⛽ Diesel and gas turbine plants',w:'Sessions on IC engine and gas turbine plants',i:[
+{id:'g-diesel',t:'⛽ Diesel and gas turbine plants',w:'Sessions on IC engine and gas turbine plants',i:[
 ['2A. Diesel power plant','1ariVBVRu7myBkf993TxmBJ3UzuMbAsoi','','13 MB'],
 ['2B. Working of a diesel engine','1KiXed-RmHiYRVzFBxzOF4jAIIJy2iBKu','','1 MB'],
 ['2D. Gas turbine services (Sulzer)','10Q83_KrTlevqz-F7WUm1SCZ9AmmOh5J1','','18 MB']]},
-{t:'♻️ Combined cycle and cogeneration',w:'Waste heat, used well',i:[
+{id:'g-combined',t:'♻️ Combined cycle and cogeneration',w:'Waste heat, used well',i:[
 ['2E. Combined cycle and cogeneration','1ueqCKPE7fM7odw9MzFD2YBM7SGIsk-2q','','44 MB'],
 ['2F. Cogeneration','1TVVrNv7JSH2KSTUoqc1gy3KlLoqZjGiG','','3 MB']]},
-{t:'💧 Hydro power plant',w:'Water to wire',i:[
+{id:'g-hydro',t:'💧 Hydro power plant',w:'Water to wire',i:[
 ['4A. Hydroelectric plant working animation','1naI4EYLzNozw4ize9d-ACe6P7e18-g3v','','5 MB'],
 ['4B. Hydroelectric power plant','1L32g4Ym0xyRLvnoO3T5Z6hJe7V4NvdKQ','','25 MB'],
 ['4C. Pelton, Francis and Kaplan compared','1oEobdBMgxjRKm6RC0J3HdAg2UKH2Asln','','20 MB'],
 ['4D. Governing of a Pelton turbine','1T31SqYhnFErbthFCj_MKoxzxUxsQAUaz','','8 MB']]},
-{t:'☀️ Solar, wind and ocean',w:'Non-conventional plants',i:[
+{id:'g-solar',t:'☀️ Solar, wind and ocean',w:'Non-conventional plants',i:[
 ['4E. Concentrating solar power: power towers','1WWwSUrr19VoA6U2BdOvQEGnIoG3dgvEQ','','133 MB'],
 ['Concentrated solar power tower','1LvQNIhCFQOLOI0U5C84W-fxxnP94kz_X','','7 MB'],
 ['Solar thermal generating station, California','1suukOumzozxhQW13xcOoH6wSORZ_uv1H','','31 MB'],
 ['World\'s largest solar power plant','1TDI_6cIm7nqT9n6YWbVTv_eT7UWpipW0','','5 MB'],
 ['4F. Ocean energy: wave power station','1YoHZ5ElXOPIV9q46L0hWgxLz8DiTmmsg','','12 MB'],
 ['4G. Wind turbines: how they work','19Ty0Yqz1t9C2ZfpxFMVw533AhriAgt2K','','43 MB']]}];
-var h='';G.forEach(function(g){h+='<section class="grp"><h2>'+g.t+'</h2><p class="note">'+g.w+'</p>';
+var h='';G.forEach(function(g){h+='<section class="grp" id="'+g.id+'"><h2>'+g.t+'</h2><p class="note">'+g.w+'</p>';
 g.i.forEach(function(x){h+='<div class="it '+x[2]+'"><div class="hd"><span><b>'+CME.esc(x[0])+'</b><small>'+x[3]+(x[2]?'':' · video')+'</small></span><span><button class="btn go" data-id="'+x[1]+'" type="button">▶ Open here</button><a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+x[1]+'/view">Open in Drive</a></span></div><div class="fr"></div></div>'});h+='</section>'});
 document.getElementById('g').innerHTML=h;
 document.getElementById('g').addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;var it=b.closest('.it'),fr=it.querySelector('.fr');

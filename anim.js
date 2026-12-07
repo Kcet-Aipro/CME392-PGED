@@ -176,6 +176,26 @@ render:function(p,v,c){var g='',hh=40+110*c.H/500,base=250,lvl=base-hh,sp=.35+c.
  g+=ln(550,base-28,550,60,'#888',3)+bulb(550,44,min(1,c.P/100))+tx(550,100,f(c.P,0)+' MW','text-anchor="middle" font-size="14" fill="#333"');
  return g}});
 
+/* ---------- 5b. Geothermal ---------- */
+A.push({id:'geo',icon:'🌋',title:'Geothermal plant: the earth is the boiler',session:'Sessions on other power plants (geothermal in brief)',vh:330,
+why:'Geothermal power runs day and night, whatever the weather, with no fuel. It needs the right geology, and the steam is cooler than in a coal plant.',
+ta:'Geothermal-ல் பூமியே boiler. Fuel தேவையில்லை; இரவும் பகலும் power கிடைக்கும். ஆனால் steam temperature குறைவு என்பதால் efficiency குறைவு.',
+predict:'A geothermal plant has no fuel to buy and no boiler to build. So why is its efficiency still low?',
+answer:'Its steam is much cooler (150 to 300 °C) than boiler steam (500 °C or more). The Carnot limit 1 − Tc/Th is small, so even a perfect engine makes little work. Move the slider: a hotter resource gives a higher limit.',
+period:14,loop:1,
+ctl:[{id:'T',t:'range',l:'Underground temperature',min:120,max:300,step:20,val:220,u:' °C'}],
+caps:function(){return[[0,'Cold water is sent down the injection well.'],[.3,'Deep hot rock heats the water. It comes up the production well as hot water or steam.'],[.62,'The steam spins the turbine and the generator.'],[.84,'The used steam is condensed and pumped back down, which keeps the pressure of the reservoir.']]},
+calc:function(v){var Th=+v.T+273,cl=1-308/Th;return{T:+v.T,carnot:cl,type:+v.T>=180?'flash steam plant':'binary plant (a low-boiling fluid takes the heat)'}},
+read:function(v,c){return 'Underground '+c.T+' °C · Carnot limit <b>'+f(c.carnot*100,0)+'%</b> (a real plant gets well below this) · suits a <b>'+c.type+'</b>'},
+render:function(p,v,c){var g='',gy=150,path=[[170,132],[170,285],[520,285],[520,70],[420,70],[420,132],[170,132]],heat=(c.T-120)/180;
+ g+=rc(0,0,640,gy,'#eaf4fc')+rc(0,gy,640,180,'#a98c6a')+'<ellipse cx="345" cy="300" rx="260" ry="46" fill="rgba(231,76,60,'+f(.3+.4*heat,2)+')"/>'+tx(345,312,'hot rock about '+c.T+' °C','text-anchor="middle" font-size="14" fill="#fff"');
+ g+=pl([[170,gy],[170,285]],'#5aa9e6',10,'opacity=".5"')+pl([[520,gy],[520,285]],'#e0643c',10,'opacity=".5"')+pl([[170,285],[520,285]],'#e0643c',6,'opacity=".25"');
+ g+=tx(150,200,'injection','text-anchor="end" font-size="12" fill="#fff"')+tx(150,216,'well','text-anchor="end" font-size="12" fill="#fff"')+tx(540,200,'production','font-size="12" fill="#fff"')+tx(540,216,'well','font-size="12" fill="#fff"');
+ g+=pl([[520,gy],[520,70],[450,70]],'#e0643c',8,'opacity=".35"')+rc(380,118,90,28,'#e0f3f1','#14877c','rx="6" stroke-width="3"')+tx(425,137,'Condenser','text-anchor="middle" font-size="12"')+pl([[380,132],[170,132],[170,gy]],'#5aa9e6',6,'opacity=".35"');
+ g+=pg([[450,50],[450,90],[390,104],[390,36]],'#cfe3f7','#2e7bd6','stroke-width="3"')+tx(420,28,'Turbine','text-anchor="middle" font-size="12"')+blades(420,70,13,p*40,4,'#2e7bd6')+ln(390,70,350,70,'#555',5)+rc(270,46,80,48,'#fff3c4','#a06b00','rx="8" stroke-width="3"')+tx(310,40,'Generator','text-anchor="middle" font-size="12"')+gear(310,70,13,p*40,'#a06b00')+ln(270,70,240,70,'#555',4)+bulb(222,70,.9);
+ for(var i=0;i<14;i++){var q=along(path,p+i/14),col=q[1]>150?(q[0]<=175?'#5aa9e6':(q[1]>=280&&q[0]<345)?'#e08a3c':'#e0643c'):(q[0]>=420&&q[1]<=75?'#fff':'#7ec3f2');g+=ci(q[0],q[1],4,col,q[1]<=75?'#999':'none')}
+ g+=tx(20,16,c.T>=180?'Flash: steam is separated and sent to the turbine':'Binary: heat goes to a low-boiling fluid in a second loop','font-size="12" fill="#333"');return g}});
+
 /* ---------- 6. Nuclear chain reaction ---------- */
 A.push({id:'chain',vh:330,icon:'⚛️',title:'Nuclear chain reaction and control rods',session:'Nuclear power plant',
 why:'A reactor must make one new fission for each fission, no more and no less. The control rods are the dial that keeps this number at exactly one.',
