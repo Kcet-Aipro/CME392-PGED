@@ -90,7 +90,8 @@ function buildGrid_(ss, n, list) {
   sh.getRange(4, ATT.SCOL, 1, n).setFormulas([head]);
   // Date (calendar picker) in row 2 and period (dropdown 1 to 8) in row 1, above every session column
   sh.getRange('G1').setValue('Period (1-8) \u25b8'); sh.getRange('G2').setValue('Date (calendar) \u25b8');
-  var dv = list.map(function (x) { return x.date ? new Date(x.date + 'T00:00:00') : ''; });
+  // whole-day serial numbers: no time of day and no time-zone shift
+  var dv = list.map(function (x) { var p = x.date.split('-'); return x.date ? Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(1899, 11, 30)) / 86400000) : ''; });
   var dr = sh.getRange(2, ATT.SCOL, 1, n);
   dr.setValues([dv]).setNumberFormat('dd-mmm ddd').setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText('Double-click to pick the date from the calendar').build());
   var pr = sh.getRange(1, ATT.SCOL, 1, n);
