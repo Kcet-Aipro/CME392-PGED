@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><title>Team arena | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="badges.js"></script>
+<style>
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}.bd{border:2px solid var(--rule);border-radius:12px;background:#fff;padding:10px 12px}.bd.got{border-color:#2f7d46;background:#f1f8f2}.bd .ic{font-size:34px;display:block}.bd.lock .ic{filter:grayscale(1);opacity:.45}.bd .pb{background:#e6ebf5;border-radius:999px;height:10px;overflow:hidden;margin:6px 0}.bd .pb i{display:block;height:100%;background:#c98a00}.bd.got .pb i{background:#2f7d46}
+.tm1{display:grid;grid-template-columns:2.2em 1fr auto;gap:4px 10px;align-items:center;padding:8px 10px;border:2px solid var(--rule);border-radius:10px;background:#fff;margin:6px 0}.tm1.me{border-color:var(--navy);background:#eef3fb}.tm1 .rk{font-size:22px;font-weight:700;text-align:center}.tm1 .bar{grid-column:2/4;height:10px;background:#e6ebf5;border-radius:999px;overflow:hidden}.tm1 .bar i{display:block;height:100%;background:#7a3ab8}.tm1 .tag{font-size:14px}
+.mi{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border:2px solid var(--rule);border-radius:10px;background:#fff;margin:6px 0}.mi b.up{color:#2f7d46}
+.pk2 input{font:17px var(--body);padding:8px 10px;border:2px solid #c9d1e3;border-radius:8px}
+</style></head><body style="--c:#7a3ab8;--t:#f0e6fa"><div id="top"></div><main id="main">
+<h1>Team arena <span class="note tm" style="font-weight:400">குழு அரங்கம்</span></h1>
+<p class="lede">Learning is faster when we help each other. Earn badges for good habits, and help your team climb.</p>
+<p class="ta">ஒருவருக்கொருவர் உதவினால் கற்றல் வேகமாகும். நல்ல பழக்கங்களுக்கு badge பெறுங்கள். உங்கள் team உயர உதவுங்கள்.</p>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="quiz.html?set=1">🎮 Play the game</a><a class="btn alt" href="mistakes.html">🔁 My mistakes</a></p>
+<div class="gc3"><div class="card"><b>🎯 Why</b><p>Engineers work in teams. A team that lifts its quiet members is stronger than one star.</p></div><div class="card"><b>⚙️ How</b><p>Team points are the average of everyone, so every member counts. Badges and the growth board reward effort, not just marks.</p></div><div class="card"><b>🏆 What</b><p>Play the game, clear your mistakes, call your teammates in, and watch your team rise.</p></div></div>
+<h2>My badges <span class="note" id="bc"></span></h2><div class="bg" id="bg"></div>
+<h2>Team board</h2>
+<div class="card pk2"><p><label>My team <input type="text" id="tn" list="tl" maxlength="24" placeholder="Your faculty will read out the name" autocomplete="off"></label></p><datalist id="tl"></datalist>
+<p class="note">Type your team name once. It is saved on this device. Only team names and nicknames are shown here. Your register number is never shown.</p></div>
+<p id="tmsg" class="note" aria-live="polite">Loading the board…</p>
+<div id="tb"></div>
+<div class="card"><b>How team points work.</b><ul><li>Your points are the best Game score from each quiz set you have played, added up.</li><li>Team points are the average of all members. A member who has not played counts as zero, so call your teammates in.</li><li>If every member has played at least one Game, the team gets <b>+10%</b>.</li></ul><p class="ta">Team points என்பது எல்லா உறுப்பினர்களின் சராசரி. விளையாடாதவர் 0 ஆகக் கணக்கிடப்படுவார், எனவே உங்கள் teammates-ஐயும் அழையுங்கள். எல்லோரும் விளையாடினால் +10% கிடைக்கும்.</p></div>
+<h2>⭐ Most improved</h2><p class="note">This board compares you with yourself. It shows the rise from your first attempt to your latest two. A student who started low can win it. You need at least 3 attempts, sent to your faculty.</p>
+<div id="mi"></div>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function badges(){var B=BADGES.compute(),n=B.filter(function(b){return b.got}).length;$('bc').textContent='('+n+' of '+B.length+')';
+ $('bg').innerHTML=B.map(function(b){return '<div class="bd '+(b.got?'got':'lock')+'"><span class="ic" aria-hidden="true">'+b.icon+'</span><b>'+CME.esc(b.name)+'</b> <span class="ta">'+CME.esc(b.ta)+'</span><p class="note">'+CME.esc(b.how)+'</p><div class="pb" aria-hidden="true"><i style="width:'+Math.round(100*b.have/b.need)+'%"></i></div><b>'+(b.got?'✅ Earned':b.have+' of '+b.need)+'</b></div>'}).join('')}
+var MED=['🥇','🥈','🥉'];
+function board(){var my=CME.rd('cme_team','');$('tn').value=my;
+ var u=SITE.analytics&&SITE.analytics.endpoint;if(!u){$('tmsg').textContent='The team board switches on when the course register is connected.';return}
+ fetch(u+(u.indexOf('?')<0?'?':'&')+'action=board').then(function(r){return r.json()}).then(function(d){
+  if(!d.ok||!d.teams){$('tmsg').textContent='The team board is not switched on yet. Ask your faculty.';return}
+  if(!d.teams.length){$('tmsg').textContent='No teams yet. Your faculty will read out the team names soon.';return}
+  var mx=Math.max.apply(null,d.teams.map(function(t){return t.p}))||1;$('tmsg').textContent='Updated '+CME.esc(d.updated||'');
+  $('tl').innerHTML=d.teams.map(function(t){return '<option value="'+CME.esc(t.t)+'">'}).join('');
+  $('tb').innerHTML=d.teams.map(function(t,i){var me=my&&my.toLowerCase()===t.t.toLowerCase();return '<div class="tm1'+(me?' me':'')+'"><span class="rk">'+(MED[i]||(i+1))+'</span><span><b>'+CME.esc(t.t)+'</b>'+(me?' <span class="tag">← your team</span>':'')+'<br><span class="tag note">'+t.a+' of '+t.m+' have played'+(t.all?' · ✅ everyone in, +10%':'')+'</span></span><b>'+t.p+' pts</b><span class="bar" aria-hidden="true"><i style="width:'+Math.round(100*t.p/mx)+'%"></i></span></div>'}).join('');
+  $('mi').innerHTML=(d.improved&&d.improved.length)?d.improved.map(function(r,i){return '<div class="mi"><span>'+(MED[i]||'⭐')+' <b>'+CME.esc(r.n)+'</b> <span class="note">'+r.g+' attempts</span></span><b class="up">+'+r.d+' points</b></div>'}).join(''):'<p class="note">Nobody has 3 attempts with a rise yet. Be the first.</p>'}).catch(function(){$('tmsg').textContent='No connection right now. Your badges above still work.'})}
+$('tn').onchange=function(){CME.wr('cme_team',this.value.trim());board()};
+badges();board();
+})();
+</script></body></html>

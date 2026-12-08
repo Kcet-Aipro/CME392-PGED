@@ -8,6 +8,8 @@ function onOpen() {
     .addItem('Attendance: set up grid and sessions', 'setupAttendance')
     .addItem('Attendance: mark all present in this column', 'markAllPresent')
     .addSeparator()
+    .addItem('Teams: add Team column and suggest mixed teams', 'setupTeams')
+    .addSeparator()
     .addItem('Create exit ticket form', 'createExitForm')
     .addItem('Refresh question analysis', 'refreshItemAnalysis')
     .addItem('Send weekly summary now', 'sendDigest')

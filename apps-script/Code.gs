@@ -13,6 +13,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     if (p.action === 'lb') return json_(leaderboard_(p.set || ''));
+    if (p.action === 'board') return json_(board_());
     return json_({ok: true, service: 'CME392 register', time: new Date().toISOString()});
   } catch (err) {
     return json_({ok: false, error: String(err && err.message || err)});
@@ -61,7 +62,7 @@ function saveQuiz_(ss, reg, raw, p) {
     });
     if (rows.length) it.getRange(it.getLastRow() + 1, 1, rows.length, 4).setValues(rows);
   }
-  CacheService.getScriptCache().removeAll(['lb_', 'lb_' + quizId]);
+  CacheService.getScriptCache().removeAll(['lb_', 'lb_' + quizId, 'board']);
   return {ok: true, row: row};
 }
 

@@ -19,6 +19,13 @@ What it does: receives quiz results and exit tickets from the website, keeps the
 4. To take attendance: open **Attendance**, click any cell in the session column, then CME392 > **Attendance: mark all present in this column**. Change absentees to A and on-duty students to OD.
 5. A session counts once any entry is made in its column and "Counts for attendance" is Yes (support sessions are No). OD counts as present. A blank in a counted session counts as absent and shows in the Unmarked column.
 
+## Teams (added 8 Dec 2026)
+1. Paste `Teams.gs` as a new script file, and replace `Code.gs` and `Setup.gs` with the new ones. Save and reload the Sheet.
+2. CME392 > **Teams: add Team column and suggest mixed teams**. It adds a **Team** header in Roster column E (column D stays Remarks) and fills only empty cells with mixed-ability teams of about 4 to 5. Edit any team name by hand afterwards.
+3. Deploy > Manage deployments > Edit > Version: New version > Deploy (the URL stays the same).
+4. Read the team names out in class. Students type their team name once on the Team arena page (team.html).
+5. Scoring: a student's points are the sum of best Game scores over the quiz sets played. Team points are the average over all members, with a non-player counting as zero, plus 10% when every member has played. Most improved compares a student's first attempt with the average of the latest two (at least 3 attempts).
+
 ## What goes where
 | Website action | Sheet tab |
 |---|---|
