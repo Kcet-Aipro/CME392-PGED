@@ -14,6 +14,7 @@
 .read{background:#e0f3f1;border-radius:10px;padding:10px 14px;font-size:17px;margin:10px 0}
 .pre{background:#fff7e0;border-left:5px solid #c98a00;border-radius:8px;padding:10px 14px;margin:10px 0}.pre summary{cursor:pointer;font-weight:700}
 .pre label{display:block;padding:6px 8px;border:2px solid var(--rule);border-radius:8px;margin:4px 0;background:#fff;cursor:pointer}.pre label.pk{border-color:var(--navy);background:#eef3fb}.pre input{margin-right:8px}.pres-ok{color:#2f7d46;font-weight:700}.pres-no{color:#b3261e;font-weight:700}
+@media(max-width:640px){.stage svg{min-width:860px}.narr{font-size:19px;min-height:5em}.read{font-size:18px}.swipe{font-size:16px;font-weight:700}}
 .pk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pk button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font:700 14px var(--body);cursor:pointer;min-height:40px}.pk button[aria-pressed=true]{background:var(--navy);color:#fff}
 .gc3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 </style></head><body style="--c:#7a3ab8;--t:#f0e6fa"><div id="top"></div><main id="main">
@@ -28,7 +29,7 @@
 <div class="gc3"><div class="card"><b>Why</b><p id="aw"></p><p class="ta" id="ata"></p></div>
 <div class="pre" id="pred"><b>🤔 Predict first</b> <span class="ta">முதலில் உங்கள் prediction-ஐ தேர்ந்தெடுங்கள்.</span><p id="ap"></p><div id="po"></div><p><button class="btn" id="lock" type="button" disabled>🔒 Lock in my prediction</button> <button class="btn alt" id="skip" type="button">Skip</button></p><div id="pres" aria-live="polite"></div></div></div>
 <div class="stage"><svg id="sv" viewBox="0 0 640 380" role="img" aria-label="Animation"></svg></div>
-<p class="swipe">↔ If the picture is cut off, swipe it sideways. Turn your phone sideways for a bigger view.</p>
+<p class="swipe">↔ The picture is drawn large so the words are easy to read. Swipe it sideways to see all of it. The caption below explains each step.</p>
 <div class="abar"><button id="play" type="button">▶ Play</button><button id="step" class="alt" type="button">⏭ Step</button><button id="rst" class="alt" type="button">⏮ Restart</button>
 <label>Speed <select id="spd"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
 <input id="scr" type="range" min="0" max="1000" value="0" aria-label="Position in the animation"></div>
@@ -79,4 +80,4 @@ $('scr').oninput=function(){p=this.value/1000;draw()};
 $('ctl').addEventListener('input',function(e){var id=e.target.id.slice(2),c=cur.ctl.filter(function(x){return x.id==id})[0];if(!c)return;V[id]=e.target.value;if(c.t=='range'){var s=$('v_'+id);if(s)s.textContent=e.target.value+(c.u||'')}recalc();draw()});
 var h=location.hash.slice(1),i0=0;A.forEach(function(a,i){if(a.id==h)i0=i});pick(i0);
 })();
-</script></body></html>
+</script><script src="present.js"></script></body></html>

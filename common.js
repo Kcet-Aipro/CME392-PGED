@@ -22,11 +22,17 @@ window.CME={
 };
 if(CME.rd('cme_ta',1)===0)document.documentElement.classList.add('no-ta');
 var cur=(location.pathname.split('/').pop()||'index.html');
-var links=[['index.html','Home'],['orientation.html','Start here'],['unit1.html','Unit I'],['unit2.html','II','soon'],['unit3.html','III','soon'],['unit4.html','IV','soon'],['unit5.html','V','soon'],['quiz.html','Practice and game'],['animations.html','Animations'],['apply1.html','Apply it'],['content1.html','Unit I content'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['tutor.html','AI coach'],['revise1.html','Revision'],['tests.html','Tests']];
-var nav='<nav class="nav" aria-label="Sections">'+links.map(function(l){
- var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;
- return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+'</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'<button type="button" class="tatog" id="tatog" aria-pressed="true" title="Show or hide Tamil (Thanglish) lines"></button></nav>';
+var G=[['Home','index.html'],
+['Units',[['orientation.html','Start here'],['unit1.html','Unit I Introduction'],['unit2.html','Unit II','soon'],['unit3.html','Unit III','soon'],['unit4.html','Unit IV','soon'],['unit5.html','Unit V','soon']]],
+['Learn',[['animations.html','Animations'],['content1.html','Unit I slides and videos'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['revise1.html','Revision sheet'],['tutor.html','AI coach']]],
+['Practise',[['quiz.html','Practice and game'],['apply1.html','Apply it'],['mistakes.html','My mistakes'],['tests.html','Tests']]],
+['Team arena','team.html']];
+function item(l){var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+' (soon)</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}
+var nav='<nav class="nav" aria-label="Sections">'+G.map(function(g,i){if(typeof g[1]==='string')return '<a class="top" href="'+g[1]+'"'+(cur===g[1]?' aria-current="page"':'')+'>'+g[0]+'</a>';
+ var has=g[1].some(function(l){return l[0]===cur});return '<span class="dd"><button type="button" class="ddb'+(has?' cur':'')+'" aria-expanded="false" aria-controls="dd'+i+'">'+g[0]+' ▾</button><span class="ddp" id="dd'+i+'" hidden>'+g[1].map(item).join('')+'</span></span>'}).join('')+'<button type="button" class="tatog" id="tatog" aria-pressed="true" title="Show or hide Tamil (Thanglish) lines"></button></nav>';
 document.addEventListener('DOMContentLoaded',function(){
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ddb');document.querySelectorAll('.ddb').forEach(function(x){var p=document.getElementById(x.getAttribute('aria-controls')),open=x===b&&x.getAttribute('aria-expanded')!=='true';x.setAttribute('aria-expanded',open);p.hidden=!open;if(open){var nb=document.querySelector('.nav').getBoundingClientRect();if(window.innerWidth<=640){p.style.top=nb.bottom+'px'}else p.style.top=''}})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ddb[aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded',false);document.getElementById(x.getAttribute('aria-controls')).hidden=true;x.focus()})});
  try{var dd=CME.rd('cme_days',[]),td=CME.ymd(new Date());if(dd.indexOf(td)<0){dd.push(td);CME.wr('cme_days',dd.slice(-60))}}catch(e){}
  var h=document.getElementById('top');if(h)h.innerHTML='<a class="skip" href="#main">Skip to content</a><div class="kb"><a href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a></div>'+nav;
  var tb=document.getElementById('tatog');if(tb){var tp=function(){var on=!document.documentElement.classList.contains('no-ta');tb.setAttribute('aria-pressed',on);tb.textContent='தமிழ்: '+(on?'ON':'OFF')};tp();tb.onclick=function(){var off=document.documentElement.classList.toggle('no-ta');CME.wr('cme_ta',off?0:1);tp()}}
