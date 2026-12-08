@@ -65,7 +65,7 @@ ta:'Diesel engine-ல் air-ஐ அழுத்தி சூடாக்கி,
 predict:'In a diesel engine, what enters the cylinder during the intake stroke: air, or air and fuel mixed?',
 answer:'Only air. Fuel is injected near the end of compression, when the air is already very hot. That is why a diesel engine needs no spark plug.',
 period:16,loop:1,
-ctl:[{id:'cr',t:'range',l:'Compression ratio',min:14,max:22,step:1,val:18,u:' : 1'}],
+ctl:[{id:'cr',t:'range',l:'Compression ratio',min:14,max:25,step:1,val:18,u:' : 1'}],
 caps:function(){return[[0,'1. Intake: the piston moves down, the inlet valve is open and only air is drawn in.'],[.25,'2. Compression: both valves closed, the piston rises and squeezes the air to a very high pressure and temperature.'],[.5,'3. Power: fuel sprays in, burns by itself in the hot air, pressure pushes the piston down. This is the only stroke that gives work.'],[.75,'4. Exhaust: the exhaust valve opens and the rising piston pushes the burnt gas out.']]},
 calc:function(v){return{cr:+v.cr}},
 read:function(v,c){var r=c.cr,rc2=2,g=1.4,e=1-(1/Math.pow(r,g-1))*((Math.pow(rc2,g)-1)/(g*(rc2-1)));return 'Ideal Diesel cycle efficiency (cut-off ratio 2) <b>'+f(e*100,0)+'%</b> at r = '+r+'. Higher compression ratio, higher efficiency. One power stroke every two turns of the crank.'},
@@ -105,16 +105,16 @@ caps:function(){return[[0,'1 to 2, compressor: air is drawn in and squeezed. Pre
 calc:function(v){var k=.2857,T1=300,rp=+v.rp,T3=+v.t3,T2=T1*Math.pow(rp,k),T4=T3/Math.pow(rp,k),wc=T2-T1,wt=T3-T4;return{T1:T1,T2:T2,T3:T3,T4:T4,rp:rp,eta:1-1/Math.pow(rp,k),bwr:wc/wt,wn:(wt-wc)*1.005}},
 read:function(v,c){return 'Ideal efficiency <b>'+f(c.eta*100,0)+'%</b> · net work <b>'+f(c.wn,0)+' kJ/kg</b> · compressor uses <b>'+f(c.bwr*100,0)+'%</b> of turbine work · exhaust '+f(c.T4-273,0)+' °C'+(c.wn<=0?' · <b style="color:#c43d52">no net work!</b>':'')},
 render:function(p,v,c){var g='',cp=1.005,R=.287;function S(T,P){return cp*Math.log(T/300)-R*Math.log(P)}
- /* plant */
- var y=95,path=[[16,y],[120,y],[210,y],[330,y],[390,y],[470,y],[560,y],[624,y]];
- g+=pg([[100,y-30],[100,y+30],[200,y+16],[200,y-16]],'#cfe3f7','#2e7bd6','stroke-width="3"')+tx(150,y+52,'Compressor','text-anchor="middle" font-size="13"');
- g+=rc(250,y-26,130,52,'#ffd9cc','#c43d52','rx="14" stroke-width="3"')+tx(315,y+52,'Combustor','text-anchor="middle" font-size="13"');
- g+=pg([[420,y-16],[420,y+16],[520,y+30],[520,y-30]],'#ffe8b8','#c98512','stroke-width="3"')+tx(470,y+52,'Turbine','text-anchor="middle" font-size="13"');
- g+=ln(150,y-30,150,y-48,'#555',3)+ln(150,y-48,470,y-48,'#555',5,'stroke-dasharray="3 5"')+ln(470,y-30,470,y-48,'#555',3)+ln(470,y-48,540,y-48,'#555',5)+tx(310,y-56,'one shaft','text-anchor="middle" font-size="12" fill="#555"');
- var sp=p*18;g+=rc(540,y-72,70,48,'#fff3c4','#a06b00','rx="8" stroke-width="3"')+tx(575,y-78,'Generator','text-anchor="middle" font-size="12"')+gear(575,y-48,13,sp,'#a06b00');
- var seg=[[[16,y],[100,y],'#5aa9e6'],[[200,y],[250,y],'#e0b44c'],[[380,y],[420,y],'#ff7a45'],[[520,y],[624,y],'#aaa']];
- var N=22;for(var i=0;i<N;i++){var u=(p*2+i/N)%1,x=16+u*608,col=x<100?'#5aa9e6':x<200?'#5aa9e6':x<250?'#e0b44c':x<380?'#ff7a45':x<420?'#ff7a45':x<520?'#e87b2a':'#999',yy=y+((i%5)-2)*(x<100?6:x<200?6-(x-100)/20:x<250?2:x<380?10:x<420?10-(x-380)/10:x<520?(x-420)/6:16)*.6;g+=ci(x,yy,3.5,col)}
- g+=tx(16,y-14,'air in','font-size="12" fill="#2e7bd6"')+tx(600,y+60,'exhaust','text-anchor="end" font-size="12" fill="#777"');
+ /* plant: textbook layout, one shaft on the axis, stations 1-2-3-4 */
+ var y=84,AX=y;
+ g+=ln(70,AX,430,AX,'#555',6)+rc(8,AX-24,62,48,'#fff3c4','#a06b00','rx="8" stroke-width="3"')+tx(39,AX+42,'Generator','text-anchor="middle" font-size="12"')+gear(39,AX,13,p*18,'#a06b00');
+ g+=pg([[100,AX-14],[100,AX+14],[200,AX+34],[200,AX-34]],'#cfe3f7','#2e7bd6','stroke-width="3"')+tx(150,AX+52,'Compressor','text-anchor="middle" font-size="12"');
+ g+=rc(205,AX-26,120,52,'#ffd9cc','#c43d52','rx="14" stroke-width="3"')+tx(265,AX+44,'Combustion chamber','text-anchor="middle" font-size="12"');
+ g+=pg([[330,AX-22],[330,AX+22],[430,AX+36],[430,AX-36]],'#ffe8b8','#c98512','stroke-width="3"')+tx(380,AX+52,'Turbine','text-anchor="middle" font-size="12"');
+ g+=ln(200,AX,205,AX,'#555',3)+ln(325,AX,330,AX,'#555',3);
+ g+=arrow(135,8,135,AX-20,'#2e7bd6',4)+tx(145,16,'air in','font-size="12" fill="#2e7bd6"')+arrow(265,8,265,AX-28,'#e0643c',4)+tx(275,16,'fuel','font-size="12" fill="#a25a00"')+arrow(430,AX,520,AX,'#7a8089',5)+tx(480,AX-14,'exhaust','text-anchor="middle" font-size="12" fill="#555"');
+ var N=22;for(var i=0;i<N;i++){var u=(p*2+i/N)%1,x=100+u*420,col=x<205?'#5aa9e6':x<330?'#ff7a45':x<430?'#e87b2a':'#999',sp2=x<200?6-(x-100)/20:x<330?10:x<430?(x-330)/6+4:14,yy=AX+((i%5)-2)*sp2*.6;g+=ci(x,yy,3.5,col)}
+ [['1',100],['2',200],['3',330],['4',430]].forEach(function(q){g+=ci(q[1],AX,10,'#fff','#14213d','stroke-width="2"')+tx(q[1],AX+5,q[0],'text-anchor="middle" font-size="13" fill="#14213d"')});
  /* T-s */
  var X=70,Yt=170,W=520,H=170,smax=S(c.T3,1)+.3+R*Math.log(c.rp)*0+.9,s1=0,s2=S(c.T2,c.rp)+R*Math.log(c.rp),s3=s2+cp*Math.log(c.T3/c.T2);
  /* entropy measured from state 1 at P1: s = cp ln(T/T1) - R ln(P/P1) */
@@ -221,7 +221,7 @@ predict:'Why is the primary loop kept at about 155 bar, far above the boiling pr
 answer:'So the primary water stays liquid at about 300 °C and can carry heat out of the core without boiling. The pressuriser holds that pressure. Steam is made only in the steam generator, in the secondary loop.',
 period:12,loop:1,
 ctl:[],caps:function(){return[[0,'Primary loop (red): the pump sends hot pressurised water through the core, where fission heats it.'],[.34,'The hot water passes through the steam generator tubes and gives its heat to the secondary water, then returns to the core.'],[.67,'Secondary loop (blue): steam drives the turbine and generator, is condensed, and is pumped back as feed water.']]},
-calc:function(){return{}},read:function(){return 'Primary: about 155 bar, 290 to 325 °C, stays liquid. Secondary: about 65 bar steam. The two loops never mix.'},
+calc:function(){return{}},read:function(){return 'Typical values (they differ from design to design): primary about 155 bar, 290 to 325 °C, stays liquid. Secondary about 65 bar steam. The two loops never mix.'},
 render:function(p){var g='',pr=[[120,140],[240,140],[240,210],[120,210],[120,140]],sl=[[250,100],[250,56],[400,56]],ex=[[470,100],[470,165]],fw=[[470,225],[470,262],[250,262],[250,228]];
  g+=rc(30,100,90,130,'#fde1e1','#c43d52','rx="10" stroke-width="3"')+tx(75,92,'Reactor core','text-anchor="middle" font-size="13"')+[0,1,2].map(function(i){return rc(46+i*24,122,9,88,'#8a6d3b')}).join('')+[0,1].map(function(i){return rc(59+i*24,108,6,52,'#444')}).join('')+tx(75,248,'fuel + control rods','text-anchor="middle" font-size="11" fill="#555"');
  g+=rc(215,100,70,128,'#ffe1d0','#c43d52','rx="30" stroke-width="3"')+tx(250,248,'Steam generator','text-anchor="middle" font-size="12"');
@@ -241,19 +241,24 @@ predict:'If the magnetic field is doubled and everything else stays the same, wh
 answer:'It doubles: V = B u d. And the power density grows as B², because it depends on σ u² B². That is why MHD magnets are superconducting and very strong.',
 period:8,loop:1,
 ctl:[{id:'B',t:'range',l:'Magnetic field B',min:.5,max:5,step:.5,val:3,u:' T'},{id:'u',t:'range',l:'Gas speed u',min:300,max:1000,step:50,val:800,u:' m/s'},{id:'d',t:'range',l:'Electrode gap d',min:.2,max:1,step:.1,val:.5,u:' m'},{id:'K',t:'range',l:'Load factor K',min:.3,max:.9,step:.1,val:.5}],
-caps:function(){return[[0,'Hot ionised gas (plasma) enters the channel at high speed.'],[.4,'A magnetic field B acts at right angles. Positive and negative charges feel opposite forces (F = q u × B) and move to opposite electrodes.'],[.75,'The electrodes collect the charge. A current flows through the external load.']]},
+caps:function(){return[[0,'Fuel burns with a little potassium seed, so the gas becomes a plasma. The nozzle speeds it up and it enters the channel.'],[.4,'A magnetic field B acts at right angles. Positive and negative charges feel opposite forces (F = q u × B) and move to opposite electrodes.'],[.75,'The electrodes collect the charge. A current flows through the external load.']]},
 calc:function(v){var B=+v.B,u=+v.u,d=+v.d,K=+v.K,V=B*u*d,sig=20,pw=sig*u*u*B*B*K*(1-K)/1e6;return{V:V,pw:pw,K:K}},
 read:function(v,c){return 'Open-circuit voltage V = B u d = <b>'+f(c.V,0)+' V</b> · power density ≈ σu²B²K(1−K) = <b>'+f(c.pw,0)+' MW/m³</b> (with an assumed σ = 20 S/m, illustrative)'},
-render:function(p,v,c){var g='',x0=70,x1=500,yt=100,yb=230,W=x1-x0;
- g+=rc(x0,yt,W,yb-yt,'#fff4e0','#555','stroke-width="3"')+rc(x0,yt-12,W,12,'#c43d52')+rc(x0,yb,W,12,'#2e7bd6')+tx(x0+4,yt-18,'+ electrode (positive ions collect here)','font-size="12" fill="#c43d52"')+tx(x0+4,yb+30,'− electrode (electrons collect here)','font-size="12" fill="#2e7bd6"');
- g+=arrow(8,165,62,165,'#e0643c',5)+tx(8,152,'hot gas u','font-size="12" fill="#a25a00"');
- for(var m=0;m<5;m++)for(var n=0;n<3;n++)g+=tx(x0+60+m*85,yt+42+n*40,'⊗','text-anchor="middle" font-size="18" fill="#7a3ab8" opacity=".45"');
- g+=tx(x1-6,yt-18,'B into the page ⊗','text-anchor="end" font-size="12" fill="#7a3ab8"');
+render:function(p,v,c){var g='',x0=110,x1=440,yc=165,W=x1-x0;
+ function hh(x){return 45+30*(x-x0)/W}function yT(x){return yc-hh(x)}function yB(x){return yc+hh(x)}
+ /* combustor, nozzle, diverging channel (textbook layout) */
+ g+=rc(6,yc-40,54,80,'#ffd9cc','#c43d52','rx="8" stroke-width="3"')+tx(33,yc-46,'Combustor','text-anchor="middle" font-size="11"')+tx(33,yc+4,'fuel +','text-anchor="middle" font-size="10" fill="#555"')+tx(33,yc+18,'K seed','text-anchor="middle" font-size="10" fill="#555"')
+  +pg([[60,yc-40],[60,yc+40],[x0,yc+45],[x0,yc-45]],'#ffe8d0','#c43d52','stroke-width="3"')+tx(85,yc+66,'Nozzle','text-anchor="middle" font-size="11" fill="#555"');
+ g+=pg([[x0,yc-45],[x1,yc-75],[x1,yc+75],[x0,yc+45]],'#fff4e0','#555','stroke-width="3"');
+ g+=pg([[x0,yc-45],[x1,yc-75],[x1,yc-87],[x0,yc-57]],'#c43d52','#8e2a3b','stroke-width="2"')+pg([[x0,yc+45],[x1,yc+75],[x1,yc+87],[x0,yc+57]],'#2e7bd6','#1d5aa0','stroke-width="2"');
+ g+=tx(x0+40,yc-70,'+ electrode','font-size="12" fill="#c43d52"')+tx(x0+40,yc+92,'− electrode','font-size="12" fill="#2e7bd6"');
+ g+=arrow(x1,yc,x1+62,yc,'#e0643c',5)+tx(x1+4,yc-14,'to steam plant','font-size="11" fill="#555"')+tx(x1+4,yc+26,'(heat recovery)','font-size="11" fill="#555"');
+ for(var m=0;m<4;m++)for(var n=0;n<3;n++){var mx=x0+55+m*85;g+=tx(mx,yc-40+n*40+6,'⊗','text-anchor="middle" font-size="18" fill="#7a3ab8" opacity=".45"')}
+ g+=tx(x1,yc+112,'B into the page ⊗ (poles in front and behind)','text-anchor="end" font-size="11" fill="#7a3ab8"');
  var N=6,defl=min(1,.4+c.V/2500*.7);
- for(var i=0;i<N;i++)for(var s=0;s<2;s++){var t=(p+i/N+s*.07)%1,u=t,e=max(0,min(1,(u-.2)/.5)),e2=e*e*(3-2*e)*defl,y0=yt+22+((i*2+s)%6)*17,yy=s==0?y0-(y0-(yt+10))*e2:y0+((yb-10)-y0)*e2;g+=ci(x0+6+u*(W-12),yy,s==0?5:3.4,s==0?'#c43d52':'#2e7bd6');if(s==0)g+=tx(x0+6+u*(W-12),yy+3,'+','text-anchor="middle" font-size="9" fill="#fff"')}
- g+=pl([[x0+16,yt-12],[x0+16,50],[580,50],[580,yb+12],[x0+16,yb+12],[x0+16,yb]],'#555',3);
- g+=rc(536,120,88,64,'#fff3c4','#a06b00','rx="8" stroke-width="3"')+tx(580,150,'Load','text-anchor="middle" font-size="14"')+tx(580,170,f(c.V,0)+' V','text-anchor="middle" font-size="13"')+bulb(580,100,min(1,c.pw/300+.15))+tx(300,40,'current flows through the load','text-anchor="middle" font-size="12" fill="#555"');
- g+=arrow(300,50,360,50,'#555',2);return g}});
+ for(var i=0;i<N;i++)for(var s=0;s<2;s++){var t=(p+i/N+s*.07)%1,e=max(0,min(1,(t-.2)/.5)),e2=e*e*(3-2*e)*defl,f0=.12+((i*2+s)%6)*.15,xx=x0+6+t*(W-12),fr=s==0?f0*(1-e2)+.04*e2:f0*(1-e2)+.96*e2,yy=yT(xx)+(yB(xx)-yT(xx))*fr;g+=ci(xx,yy,s==0?5:3.4,s==0?'#c43d52':'#2e7bd6');if(s==0)g+=tx(xx,yy+3,'+','text-anchor="middle" font-size="9" fill="#fff"')}
+ g+=pl([[x0+30,yT(x0+30)-12],[x0+30,52],[572,52],[572,118]],'#555',3)+pl([[572,184],[572,290],[x0+30,290],[x0+30,yB(x0+30)+12]],'#555',3);
+ g+=rc(540,118,64,66,'#fff3c4','#a06b00','rx="8" stroke-width="3"')+tx(572,146,'Load','text-anchor="middle" font-size="13"')+tx(572,166,f(c.V,0)+' V','text-anchor="middle" font-size="12"')+bulb(620,150,min(1,c.pw/300+.15))+tx(330,44,'current flows through the external load','text-anchor="middle" font-size="12" fill="#555"')+arrow(300,52,360,52,'#555',2);return g}});
 
 /* ---------- 9. Solar tower ---------- */
 A.push({id:'solar',vh:300,icon:'☀️',title:'Solar power tower: heliostats follow the sun',session:'Solar thermal power',
@@ -264,7 +269,7 @@ answer:'Each mirror keeps turning (two-axis tracking). Its normal always bisects
 period:14,loop:1,
 ctl:[{id:'sun',t:'range',l:'Sun position (morning to evening)',min:15,max:165,step:5,val:70,u:'°'},{id:'auto',t:'sel',l:'Sun',o:[[1,'Moves by itself'],[0,'I set it']]}],
 caps:function(){return[[0,'Sunlight reaches the heliostat field.'],[.4,'Each mirror tilts so its reflected ray hits the receiver at the top of the tower.'],[.75,'The receiver heats molten salt or water. That makes steam for the turbine.']]},
-calc:function(v){return{}},read:function(v,c){return 'Mirrors tilt by half the change in sun angle. Typical concentration ratio at the receiver is several hundred suns; receiver temperature about 500 to 600 °C.'},
+calc:function(v){return{}},read:function(v,c){return 'Mirrors tilt by half the change in sun angle. Each mirror is 25 to 150 m² and tracks the sun on two axes. Receiver surface 400 to 1000 °C; concentration ratio (mirror area ÷ receiver area) can reach about 1500.'},
 render:function(p,v,c){var sunA=(v.auto==1?15+150*p:+v.sun)*PI/180,g='',gy=250,tx0=330,ty=70;
  g+=rc(0,0,640,300,'#e8f3fb')+rc(0,gy,640,50,'#c9b98f')+rc(tx0-9,ty,18,gy-ty,'#9aa0a8','#666')+rc(tx0-20,ty-26,40,30,'#ff9a3c','#c43d52','rx="6" stroke-width="3"')+tx(tx0,ty-34,'Receiver','text-anchor="middle" font-size="13"');
  var sx=330-300*cos(sunA),sy=gy-210*sin(sunA)-20;g+=ci(sx,sy,18,'#ffd23c','#d99a00','stroke-width="3"');
