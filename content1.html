@@ -16,7 +16,7 @@
 <p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="animations.html">🎬 Animations</a></p>
 <div class="warn"><b>Please note.</b> This material is for your own study and for class use. Please do not share the links outside our class. Some clips come from public sources and belong to their owners. If a file asks you to sign in, use the Google account you gave your faculty, or ask in class.</div>
 <div id="g"></div>
-<p class="note">A video not playing? Tap "Open in Drive" on that item. Slow network? Choose the smaller clips first.</p>
+<p class="note">Tap "▶ Open here" to view an item on this page. A video not loading? Wait a moment and try again, or tell your faculty. Slow network? Choose the smaller clips first.</p>
 </main>
 <script>
 (function(){
@@ -48,7 +48,7 @@ var G=[
 ['4F. Ocean energy: wave power station','1YoHZ5ElXOPIV9q46L0hWgxLz8DiTmmsg','','12 MB'],
 ['4G. Wind turbines: how they work','19Ty0Yqz1t9C2ZfpxFMVw533AhriAgt2K','','43 MB']]}];
 var h='';G.forEach(function(g){h+='<section class="grp" id="'+g.id+'"><h2>'+g.t+'</h2><p class="note">'+g.w+'</p>';
-g.i.forEach(function(x){h+='<div class="it '+x[2]+'"><div class="hd"><span><b>'+CME.esc(x[0])+'</b><small>'+x[3]+(x[2]?'':' · video')+'</small></span><span><button class="btn go" data-id="'+x[1]+'" type="button">▶ Open here</button><a class="btn alt" target="_blank" rel="noopener" href="https://drive.google.com/file/d/'+x[1]+'/view">Open in Drive</a></span></div><div class="fr"></div></div>'});h+='</section>'});
+g.i.forEach(function(x){h+='<div class="it '+x[2]+'"><div class="hd"><span><b>'+CME.esc(x[0])+'</b><small>'+x[3]+(x[2]?'':' · video')+'</small></span><span><button class="btn go" data-id="'+x[1]+'" type="button">▶ Open here</button></span></div><div class="fr"></div></div>'});h+='</section>'});
 document.getElementById('g').innerHTML=h;
 document.getElementById('g').addEventListener('click',function(e){var b=e.target.closest('.go');if(!b)return;var it=b.closest('.it'),fr=it.querySelector('.fr');
  if(it.classList.contains('open')){it.classList.remove('open');fr.innerHTML='';b.textContent='▶ Open here';return}
