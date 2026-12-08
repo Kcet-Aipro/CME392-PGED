@@ -53,7 +53,7 @@ function show(){var q=Q[cur];$('pq').textContent='Question '+(cur+1)+' of '+Q.le
  clearInterval(timer);$('pt').hidden=!game;if(game){left=20;$('pt').textContent='⏱ '+left+' s';timer=setInterval(function(){left--;$('pt').textContent='⏱ '+left+' s';if(left<=0){clearInterval(timer);pick(null,-1)}},1000)}}
 
 /* hint ladder: 1 = where to look, 2 and 3 = remove a wrong answer */
-function hintLog(id,ok){var L=CME.rd('cme_qlog',{}),r=L[id]||{a:0,c:0,h:0};r.a++;if(ok)r.c++;r.l=ok?1:0;r.h+=hl?1:0;r.t=CME.today();L[id]=r;CME.wr('cme_qlog',L)}
+function hintLog(id,ok){var L=CME.rd('cme_qlog',{}),r=L[id]||{a:0,c:0,h:0};r.a++;if(ok)r.c++;r.l=ok?1:0;r.h+=hl?1:0;r.t=CME.today();r.k=(ok&&!hl)?(r.k||0)+1:0;L[id]=r;CME.wr('cme_qlog',L)}
 $('hint').onclick=function(){var q=Q[cur];if(hl>=3)return;hl++;var box=$('hbox');box.hidden=false;
  if(hl===1){var P=window.PATH1&&PATH1[q.s],S=SES.filter(function(x){return x.n===q.s})[0];
   box.innerHTML='<b>Hint 1.</b> '+(S?'This question is from Session '+S.n+': '+CME.esc(S.topic.slice(0,70))+'. ':'Read the question again and find the topic words. ')+(P?'Look at <a href="'+P.map[1]+'" target="_blank" rel="noopener">'+CME.esc(P.map[0])+'</a> for a minute, then come back.':'')}

@@ -12,4 +12,4 @@ window.PATH1={
 11:{hook:'What if nobody watched the furnace pressure?',hookt:'Furnace pressure-ஐ யாரும் கவனிக்காவிட்டால் என்ன ஆகும்?',watch:[['Slides: instrumentation and control','content1.html#g-slides']],map:['Control map','map1.html#ctl'],try:['Spot the missing link','map1.html#mis']},
 12:{hook:'How does the turbine know that the load has changed?',hookt:'Load மாறியதை turbine-க்கு எப்படித் தெரியும்?',watch:[['Slides: governing','content1.html#g-slides']],map:['Control map','map1.html#ctl'],try:['Revision sheet','revise1.html']}
 };
-window.PSTEPS=[['hook','🎯','Think','Take one minute with this question.'],['watch','👀','Watch'],['map','🗺️','Map'],['try','🧪','Try'],['check','✅','Check'],['reflect','✍️','Say it']];
+window.PSTEPS=[['bridge','🌉','Know'],['hook','🎯','Think','Take one minute with this question.'],['watch','👀','Watch'],['map','🗺️','Map'],['try','🧪','Try'],['check','✅','Check'],['reflect','✍️','Say it']];

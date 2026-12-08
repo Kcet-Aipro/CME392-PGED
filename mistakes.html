@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><title>My mistakes | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="quiz-data-diag.js"></script><script src="quiz-data-u1.js"></script><script src="quiz-data-u1b.js"></script><script src="recall.js"></script>
+<style>
+.ms{border:1px solid var(--rule);background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0}.ms .tag{display:inline-block;background:#fbe9ec;color:#8a2a3c;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin-right:6px}
+.wk td,.wk th{padding:6px 10px;text-align:left;border-bottom:1px solid var(--rule)}.wk{border-collapse:collapse;width:100%}.bar{display:inline-block;height:10px;border-radius:5px;background:#c43d52;vertical-align:middle}
+.tw{overflow-x:auto}
+</style></head><body style="--c:#c43d52;--t:#fbe9ec"><div id="top"></div><main id="main">
+<h1>My mistakes <span class="note tm" style="font-weight:400">என் தவறுகள்</span></h1>
+<p class="lede">Every mistake is a clue about what to learn next. Try each one again. After two correct tries without a hint, it leaves this list.</p>
+<p class="ta">ஒவ்வொரு தவறும் அடுத்து என்ன கற்க வேண்டும் என்பதற்கான குறிப்பு. ஒவ்வொன்றையும் மீண்டும் முயற்சி செய்யுங்கள். hint இல்லாமல் இரண்டு முறை சரியாகச் சொன்னால் அது இந்தப் பட்டியலிலிருந்து நீங்கிவிடும்.</p>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="quiz.html?set=1">🎮 Practice and game</a><a class="btn alt" href="apply1.html">🧩 Apply it</a></p>
+<p class="note">This list stays on your phone or computer. Nothing here is sent to your faculty.</p>
+<div id="sum" class="card"></div>
+<h2>Where to practise next</h2><div class="tw" id="wk"></div>
+<h2>Questions to try again</h2><div id="lst"></div>
+<h2>Apply it problems to revisit</h2><div id="ap"></div>
+</main><footer id="foot"></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},SES={};SCHEDULE.forEach(function(s){SES[s.n]=s});
+var AP={'R-diag':'Read a T-s diagram','R-wet':'Is the exhaust steam wet?','Q-pwr':'Nuclear loops','W-rank':'What if? Steam plant','W-gas':'What if? Gas turbine','N-rank':'Rankine from enthalpies','N-steam':'Rankine with steam-table values','N-diesel':'Ideal Diesel cycle','N-gas':'Gas turbine (Brayton)','N-hydro':'Hydro power','N-wind':'Wind power','N-mhd':'MHD voltage','N-comb':'Combined cycle','N-cogen':'Cogeneration','N-geo':'Geothermal limit','N-chain':'Chain reaction','N-solar':'Heliostat turn','N-wave':'Wave power','F-wet':'Fix the fault: wet steam','F-gas':'Fix the fault: low net work','D-design':'Design a plant'};
+function ses(q){return q.s?'Session '+q.s:'Starter quiz'}
+function paint(){var QL=CME.rd('cme_qlog',{}),Q=QDATA.filter(function(q){return QL[q.id]}),open=Q.filter(function(q){return RECALL.isOpen(QL[q.id])}),cleared=Q.length-open.length;
+ var tot=Q.reduce(function(a,q){return a+QL[q.id].a},0),cor=Q.reduce(function(a,q){return a+QL[q.id].c},0);
+ $('sum').innerHTML=Q.length?('<b>'+open.length+' to try again</b> · '+cleared+' cleared ✅ · '+Q.length+' questions tried · '+(tot?Math.round(100*cor/tot):0)+'% right so far'+(open.length===0?'<br>🎉 <b>Nothing to fix right now.</b> Keep practising in the quiz and come back later.':'')):'You have not tried any quiz questions yet. Go to <a href="quiz.html?set=1">Practice and game</a>, and your missed questions will appear here.';
+ var by={};Q.forEach(function(q){var k=q.s||0;by[k]=by[k]||{o:0,a:0,c:0};by[k].a+=QL[q.id].a;by[k].c+=QL[q.id].c;if(RECALL.isOpen(QL[q.id]))by[k].o++});
+ var ks=Object.keys(by).filter(function(k){return by[k].o>0}).sort(function(a,b){return by[b].o-by[a].o});
+ $('wk').innerHTML=ks.length?'<table class="wk"><thead><tr><th>Session</th><th>To try again</th><th>Right so far</th><th></th></tr></thead><tbody>'+ks.map(function(k){var b=by[k],t=k==0?'Starter quiz':'Session '+k+': '+(SES[k]?CME.esc(SES[k].topic.split(/[;:(]/)[0].trim()):'');return '<tr><td>'+t+'</td><td><span class="bar" style="width:'+Math.min(120,b.o*20)+'px"></span> '+b.o+'</td><td>'+Math.round(100*b.c/b.a)+'%</td><td>'+(k==0?'':'<a href="quiz.html?set=1&ses='+k+'">Practise</a> · <a href="unit1.html#s'+k+'">Study card</a>')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="note">No weak sessions to show.</p>';
+ $('lst').innerHTML=open.length?open.map(function(q){var r=QL[q.id];return '<div class="ms"><span class="tag">'+ses(q)+'</span><span class="note">Clean correct tries: '+Math.min(2,r.k||0)+' of 2'+(r.h?' · hints used before':'')+'</span><p><b>'+CME.esc(q.q)+'</b></p><div data-q="'+q.id+'"><button class="btn" type="button" data-t="'+q.id+'">🔁 Try again now</button></div></div>'}).join(''):'<p class="note">Empty. Well done.</p>';
+ var A=CME.rd('cme_apply',{}),al=Object.keys(A).filter(function(g){var r=A[g];return AP[g]&&r.a>0&&(r.c===0||r.h>0&&r.c<2)});
+ $('ap').innerHTML=al.length?al.map(function(g){var r=A[g];return '<div class="ms"><b>'+AP[g]+'</b> <span class="note">'+r.a+' tries, '+r.c+' correct'+(r.h?', hints used':'')+'</span> <a class="btn alt" href="apply1.html#'+g+'">Try with new numbers</a></div>'}).join(''):'<p class="note">Nothing to revisit. Solve some problems in <a href="apply1.html">Apply it</a>.</p>'}
+$('lst').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;var id=+b.dataset.t,box=b.parentNode;RECALL.ask(box,RECALL.byId(id),function(){var n=document.createElement('p');n.innerHTML='<button class="btn alt" type="button" data-r="1">Update my list</button>';box.appendChild(n);n.firstChild.onclick=paint})});
+paint();
+})();
+</script></body></html>
