@@ -22,7 +22,7 @@ window.CME={
 };
 if(CME.rd('cme_ta',1)===0)document.documentElement.classList.add('no-ta');
 var cur=(location.pathname.split('/').pop()||'index.html');
-var links=[['index.html','Home'],['orientation.html','Start here'],['unit1.html','Unit I'],['unit2.html','II','soon'],['unit3.html','III','soon'],['unit4.html','IV','soon'],['unit5.html','V','soon'],['quiz.html','Practice and game'],['animations.html','Animations'],['content1.html','Unit I content'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['tutor.html','AI coach'],['revise1.html','Revision'],['tests.html','Tests']];
+var links=[['index.html','Home'],['orientation.html','Start here'],['unit1.html','Unit I'],['unit2.html','II','soon'],['unit3.html','III','soon'],['unit4.html','IV','soon'],['unit5.html','V','soon'],['quiz.html','Practice and game'],['animations.html','Animations'],['apply1.html','Apply it'],['content1.html','Unit I content'],['glossary.html','Glossary'],['keyanswers.html','Key answers'],['tutor.html','AI coach'],['revise1.html','Revision'],['tests.html','Tests']];
 var nav='<nav class="nav" aria-label="Sections">'+links.map(function(l){
  var u=/^unit(\d)/.exec(l[0]);var off=l[2]==='soon'&&!(S.units[u[1]-1]||{}).ready;
  return off?'<a class="soon" href="coming.html?u='+u[1]+'">'+l[1]+'</a>':'<a href="'+l[0]+'"'+(cur===l[0]?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+'<button type="button" class="tatog" id="tatog" aria-pressed="true" title="Show or hide Tamil (Thanglish) lines"></button></nav>';

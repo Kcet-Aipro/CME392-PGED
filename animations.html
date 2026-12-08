@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><title>Animations | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="steam-data.js"></script><script src="thermo.js"></script><script src="anim.js"></script>
+<!doctype html><html lang="en"><head><title>Animations | CME392</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,600;7..72,700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="cme.css"><script src="site-config.js"></script><script src="schedule.js"></script><script src="common.js"></script><script src="steam-data.js"></script><script src="thermo.js"></script><script src="anim.js"></script><script src="apply-core.js"></script>
 <style>
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font:700 15px var(--body);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--navy);color:#fff}.chips button .ck{margin-left:4px}
@@ -14,12 +14,13 @@
 .read{background:#e0f3f1;border-radius:10px;padding:10px 14px;font-size:17px;margin:10px 0}
 .pre{background:#fff7e0;border-left:5px solid #c98a00;border-radius:8px;padding:10px 14px;margin:10px 0}.pre summary{cursor:pointer;font-weight:700}
 .pre label{display:block;padding:6px 8px;border:2px solid var(--rule);border-radius:8px;margin:4px 0;background:#fff;cursor:pointer}.pre label.pk{border-color:var(--navy);background:#eef3fb}.pre input{margin-right:8px}.pres-ok{color:#2f7d46;font-weight:700}.pres-no{color:#b3261e;font-weight:700}
+.pk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pk button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font:700 14px var(--body);cursor:pointer;min-height:40px}.pk button[aria-pressed=true]{background:var(--navy);color:#fff}
 .gc3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 </style></head><body style="--c:#7a3ab8;--t:#f0e6fa"><div id="top"></div><main id="main">
 <h1>Animations <span class="note tm" style="font-weight:400">அசைவுப் படங்கள்</span></h1>
 <p class="lede">Watch how each plant works, then change one number and see what moves. Press Play, or Step to go one idea at a time.</p>
 <p class="ta">ஒவ்வொரு plant-ம் எப்படி வேலை செய்கிறது என்று பாருங்கள். ஒரு எண்ணை மாற்றி என்ன நடக்கிறது என்று கவனியுங்கள்.</p>
-<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="content1.html">📚 Slides and videos</a><a class="btn alt" href="sim1.html">🧪 Steam simulation</a></p>
+<p><a class="btn alt" href="unit1.html">← Back to Unit I</a><a class="btn alt" href="content1.html">📚 Slides and videos</a><a class="btn alt" href="sim1.html">🧪 Steam simulation</a><a class="btn alt" href="apply1.html">🧩 Apply it</a></p>
 <div class="card"><b>Your watch progress:</b> <span id="wp"></span></div>
 <div class="chips" id="chips" role="group" aria-label="Choose an animation"></div>
 <section id="ani">
@@ -34,6 +35,7 @@
 <div class="narr" id="nar" aria-live="polite"></div>
 <div class="ctl" id="ctl"></div>
 <div class="read" id="rd"></div>
+<div class="card" id="chal" style="border-left:6px solid #c98a00"><h2 style="font-size:20px">🧩 Challenge <span class="tm" style="font-weight:400">சவால்</span></h2><p class="note">Use what you just watched. The numbers are new each time. <a href="apply1.html" id="chl">More problems</a></p><div class="pk" id="chp"></div><div id="chz"></div></div>
 </section>
 <p class="note">These drawings are teaching aids. Numbers come from standard textbook relations and the steam tables, not from a real plant.</p>
 </main>
@@ -42,6 +44,9 @@
 var $=function(i){return document.getElementById(i)},A=window.CMEANIM,cur=null,p=0,playing=false,speed=1,V={},C={},last=0,capi=-1;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var seen=CME.rd('cme_anim',{});
+var CH={rankine:['W-rank','R-wet'],diesel:['N-diesel'],gas:['W-gas','N-gas'],combined:['N-comb','N-cogen'],hydro:['N-hydro'],geo:['N-geo'],chain:['N-chain'],pwr:['Q-pwr'],mhd:['N-mhd'],solar:['N-solar'],wind:['N-wind'],wave:['N-wave']};
+function chal(g){var L=CH[cur.id]||[];$('chp').innerHTML=L.map(function(k){return '<button type="button" data-g="'+k+'" aria-pressed="'+(k==g)+'">'+CME.esc(window.APPLYGEN[k].t)+'</button>'}).join('');$('chp').hidden=L.length<2;$('chl').href='apply1.html#'+g;$('chal').hidden=!L.length;if(L.length)window.APPLY.mount($('chz'),g,{mode:'half'})}
+$('chp').addEventListener('click',function(e){var b=e.target.closest('button');if(b)chal(b.dataset.g)});
 function chips(){$('chips').innerHTML=A.map(function(a,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(cur&&cur.id==a.id)+'">'+a.icon+' '+CME.esc(a.title.split(':')[0])+(seen[a.id]?'<span class="ck">✅</span>':'')+'</button>'}).join('');
  var n=Object.keys(seen).length;$('wp').textContent=n+' of '+A.length+' watched'}
 function ctls(){var h='';cur.ctl.forEach(function(c){if(c.t=='range')h+='<div><label for="c_'+c.id+'">'+c.l+': <span id="v_'+c.id+'">'+V[c.id]+(c.u||'')+'</span></label><input type="range" id="c_'+c.id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+V[c.id]+'"></div>';
@@ -62,7 +67,7 @@ function reveal(){if(!pr.locked||pr.done)return;pr.done=true;var ok=pr.chosen===
  $('pres').innerHTML=(ok?'<p class="pres-ok">✅ Your prediction matched what we see.</p>':'<p class="pres-no">Not this time, and that is how we learn. Here is what the animation shows:</p>')+'<p>'+CME.esc(cur.answer)+'</p><p class="note">Change a slider and predict again: what will happen next?</p>'}
 function pick(i){cur=A[i];V={};cur.ctl.forEach(function(c){V[c.id]=c.val!=null?c.val:c.o[0][0]});p=0;capi=-1;
  $('at').textContent=cur.icon+' '+cur.title;$('as').textContent=cur.session;$('aw').textContent=cur.why;$('ata').textContent=cur.ta;$('ata').className='ta';predInit();
- ctls();recalc();chips();draw();setPlay(false);if(location.hash!='#'+cur.id)history.replaceState(null,'','#'+cur.id)}
+ ctls();recalc();chips();draw();setPlay(false);chal((CH[cur.id]||[''])[0]);if(location.hash!='#'+cur.id)history.replaceState(null,'','#'+cur.id)}
 function setPlay(b){playing=b;$('play').textContent=b?'⏸ Pause':'▶ Play';if(b){last=0;requestAnimationFrame(loop)}}
 function loop(t){if(!playing)return;if(!last)last=t;var dt=Math.min(.1,(t-last)/1000);last=t;var np=p+dt*speed/cur.period;if(np>=1){if(!seen[cur.id]){seen[cur.id]=1;CME.wr('cme_anim',seen);chips()}np=np%1;reveal()}p=np;draw();requestAnimationFrame(loop)}
 $('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.i)});
