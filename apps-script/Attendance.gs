@@ -1,7 +1,8 @@
 /**
  * Attendance grid and session list.
  * Run once: CME392 > Attendance: set up grid and sessions.
- *  - Class Log gets all planned sessions (date and period are editable), plus 8 IAT periods and 10 extra periods.
+ *  - Class Log gets all planned sessions, plus 8 IAT periods and 10 extra periods.
+ *  - Date (calendar picker, row 2) and period (dropdown 1 to 8, row 1) are edited above each Attendance column; the Class Log date and period follow them.
  *  - Attendance tab: one row per Roster student (register number and name come from the Roster), one column per session.
  *  - A session counts in the percentage once any attendance is entered in its column and its "Counts for attendance" is Yes.
  *  - OD counts as present. A blank cell in a counted session is treated as absent and is reported in "Unmarked".
@@ -41,10 +42,10 @@ function setupAttendance() {
   }
   var list = buildSessions_();
   writeClassLog_(cl, list);
-  buildGrid_(ss, list.length);
+  buildGrid_(ss, list.length, list);
   rewire_(ss, list.length);
-  ui.alert('Done.\n\n' + list.length + ' sessions are in the Class Log (edit any date or period there; the Attendance headings follow).\n' +
-    'The Attendance tab lists every Roster student. Open it, click a session column and use CME392 > Attendance: mark all present in this column.');
+  ui.alert('Done.\n\n' + list.length + ' sessions are in the Class Log (the Class Log date and period follow the Attendance sheet).\n' +
+    'The Attendance tab lists every Roster student. Pick the date and period above each session column, click the column and use CME392 > Attendance: mark all present in this column.');
 }
 
 function writeClassLog_(cl, list) {
@@ -52,20 +53,23 @@ function writeClassLog_(cl, list) {
   cl.getRange('A5:I105').clearContent();
   cl.getRange('G4:I4').setValues([['Period (1-8)', 'Type', 'Counts for attendance']]);
   cl.getRange('F4').copyTo(cl.getRange('G4:I4'), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
-  var rows = list.map(function (s) { return [s.no, s.date, s.unit, s.topic, 'Planned', '', '', s.type, s.counts]; });
+  var rows = list.map(function (s) { return [s.no, '', s.unit, s.topic, 'Planned', '', '', s.type, s.counts]; });
+  var lc = colLetter_(ATT.SCOL + n - 1);
   cl.getRange(5, 1, n, 9).setValues(rows);
   cl.getRange(5, 2, n, 1).setNumberFormat('dd-mmm-yyyy ddd');
   cl.getRange(5, 5, 101, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Planned', 'Delivered', 'Missed', 'Rescheduled', 'Holiday'], true).build());
-  cl.getRange(5, 7, 101, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(1, 8).setAllowInvalid(false).setHelpText('Timetable period of the day, 1 to 8').build());
+  cl.getRange(5, 7, 101, 1).clearDataValidations();
+  cl.getRange(5, 2, n, 1).setFormula("=IF(INDEX(Attendance!$H$2:$" + lc + "$2,ROW()-4)=\"\",\"\",INDEX(Attendance!$H$2:$" + lc + "$2,ROW()-4))");
+  cl.getRange(5, 7, n, 1).setFormula("=IF(INDEX(Attendance!$H$1:$" + lc + "$1,ROW()-4)=\"\",\"\",INDEX(Attendance!$H$1:$" + lc + "$1,ROW()-4))");
   cl.getRange(5, 9, 101, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Yes', 'No'], true).build());
-  cl.getRange(5, 2, 101, 1).setFontColor('#0000ff');
+  cl.getRange(5, 2, 101, 1).setFontColor('#666666');
   cl.getRange(5, 5, 101, 1).setFontColor('#0000ff');
-  cl.getRange(5, 7, 101, 1).setFontColor('#0000ff');
+  cl.getRange(5, 7, 101, 1).setFontColor('#666666');
   cl.getRange(5, 9, 101, 1).setFontColor('#0000ff');
-  cl.getRange('A2').setValue('One row per planned or held session. Blue cells are editable: change the date or period (1 to 8) when the timetable or a class moves, set Status, and set Counts for attendance. Support sessions are No. IAT and extra rows have no date until you enter one.');
+  cl.getRange('A2').setValue('One row per planned or held session. Date and period are set in the Attendance tab (pick them above each session column) and shown here. Blue cells are editable: set Status and Counts for attendance. Support sessions are No. IAT and extra rows have no date until you pick one in the Attendance tab.');
 }
 
-function buildGrid_(ss, n) {
+function buildGrid_(ss, n, list) {
   var old = ss.getSheetByName('Attendance Log');
   if (old) { old.setName(ATT.OLD); old.hideSheet(); }
   var sh = ss.getSheetByName(ATT.TAB);
@@ -73,18 +77,25 @@ function buildGrid_(ss, n) {
   var lastCol = ATT.SCOL + n - 1, lc = colLetter_(lastCol), f = ATT.FIRST, l = ATT.LAST;
   if (sh.getMaxColumns() < lastCol) sh.insertColumnsAfter(sh.getMaxColumns(), lastCol - sh.getMaxColumns());
   sh.getRange('A1').setValue('Attendance').setFontSize(16).setFontWeight('bold');
-  sh.getRange('A2').setValue('Register number and name come from the Roster. Click a session column and use CME392 > Attendance: mark all present in this column, then change absentees to A and on-duty students to OD. Dates and periods are edited in the Class Log. A session counts once any entry is made in its column.');
+  sh.getRange('A2').setValue('Pick the date and period above each column. Then mark P, A or OD. ');
   sh.getRange('B3').setValue('Session counted (1 = yes)').setFontColor('#666666');
   var hdr = ['Register number', 'Name', 'Sessions counted', 'Present (P + OD)', 'Attendance %', 'Unmarked', 'Flag'];
   sh.getRange(4, 1, 1, 7).setValues([hdr]);
   var head = [], held = [];
   for (var i = 1; i <= n; i++) {
     var r = 4 + i, c = colLetter_(ATT.SCOL + i - 1);
-    var code = '"#"&\'Class Log\'!A' + r + '&" "&\'Class Log\'!H' + r;
-    head.push('=' + code + '&CHAR(10)&IF(\'Class Log\'!B' + r + '="","date?",TEXT(\'Class Log\'!B' + r + ',"dd-mmm"))&CHAR(10)&IF(\'Class Log\'!G' + r + '="","P ?","P"&\'Class Log\'!G' + r + ')');
+    head.push('=IF(\'Class Log\'!H' + r + '="","",\'Class Log\'!H' + r + ')');
     held.push('=IF(AND(\'Class Log\'!I' + r + '="Yes",COUNTA(' + c + f + ':' + c + l + ')>0),1,0)');
   }
   sh.getRange(4, ATT.SCOL, 1, n).setFormulas([head]);
+  // Date (calendar picker) in row 2 and period (dropdown 1 to 8) in row 1, above every session column
+  sh.getRange('G1').setValue('Period (1-8) \u25b8'); sh.getRange('G2').setValue('Date (calendar) \u25b8');
+  var dv = list.map(function (x) { return x.date ? new Date(x.date + 'T00:00:00') : ''; });
+  var dr = sh.getRange(2, ATT.SCOL, 1, n);
+  dr.setValues([dv]).setNumberFormat('dd-mmm ddd').setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText('Double-click to pick the date from the calendar').build());
+  var pr = sh.getRange(1, ATT.SCOL, 1, n);
+  pr.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['1', '2', '3', '4', '5', '6', '7', '8'], true).setAllowInvalid(false).setHelpText('Timetable period of the day, 1 to 8').build());
+  sh.getRange(1, ATT.SCOL, 2, n).setFontColor('#0000ff').setFontWeight('bold').setHorizontalAlignment('center').setWrap(true);
   sh.getRange(3, ATT.SCOL, 1, n).setFormulas([held]).setFontColor('#666666').setHorizontalAlignment('center');
   var S = colLetter_(ATT.SCOL), rows = [];
   for (var k = f; k <= l; k++) {
@@ -114,6 +125,7 @@ function buildGrid_(ss, n) {
   var rules = [
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('A').setBackground('#f4c7c3').setRanges([grid]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('OD').setBackground('#fff2cc').setRanges([grid]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=AND(' + S + '$2<>"",' + S + '$1<>"",COUNTIFS($' + S + '$2:$' + lc + '$2,' + S + '$2,$' + S + '$1:$' + lc + '$1,' + S + '$1)>1)').setBackground('#f4cccc').setRanges([sh.getRange(1, ATT.SCOL, 2, n)]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Below minimum').setFontColor('#b00020').setBold(true).setRanges([sh.getRange(f, 7, l - f + 1, 1)]).build()
   ];
   sh.setConditionalFormatRules(rules);
@@ -141,7 +153,7 @@ function markAllPresent() {
   if (sh.getName() !== ATT.TAB) { ui.alert('Open the Attendance tab, click any cell in the session column, then run this again.'); return; }
   var col = sh.getActiveRange().getColumn();
   if (col < ATT.SCOL) { ui.alert('Click a cell inside a session column (column H onwards).'); return; }
-  var hdr = String(sh.getRange(4, col).getValue()).replace(/\n/g, ' ');
+  var hdr = (sh.getRange(4, col).getDisplayValue() + ' ' + sh.getRange(2, col).getDisplayValue()).trim();
   if (!hdr) { ui.alert('That column has no session. Click a column with a session heading.'); return; }
   var cnt = ATT.LAST - ATT.FIRST + 1;
   var reg = sh.getRange(ATT.FIRST, 1, cnt, 1).getValues(), cur = sh.getRange(ATT.FIRST, col, cnt, 1).getValues(), n = 0;
