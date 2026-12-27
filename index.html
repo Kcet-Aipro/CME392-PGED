@@ -9,6 +9,7 @@
 
 <div class="strip" id="strip" role="navigation" aria-label="Units"></div>
 
+<section class="blk" id="wk"></section>
 <section class="blk" aria-labelledby="gc"><h2 id="gc">Why this course? (Golden Circle)</h2>
 <div class="gc">
 <div class="why"><h3>Why</h3><p>Every pump, school, hospital and mobile tower runs on power. Someone must design that plant so it is safe, efficient and affordable.</p><p class="ta">Pump, school, hospital, mobile tower எல்லாமே மின்சாரத்தில்தான் ஓடுகின்றன. அந்த power plant-ஐ safe-ஆகவும் efficient-ஆகவும் design செய்பவர் ஒரு engineer.</p></div>
@@ -35,4 +36,4 @@ document.getElementById('mg').onclick=function(){CME.setMode('guided');sm()};doc
 var d=CME.done(),n=Object.keys(d).length,tot=11;document.getElementById('pb').style.width=Math.round(n/tot*100)+'%';
 document.getElementById('pt').textContent=n+' of '+tot+' Unit I session cards ticked on this device.';
 })();
-</script></body></html>
+</script><script>CME.weekCard('wk')</script></body></html>

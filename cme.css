@@ -63,3 +63,6 @@ html.no-ta .ta,html.no-ta .tm{display:none!important}
 .lis{font:inherit;font-size:.82em;padding:2px 10px;margin-left:6px;border:1px solid #b7c4d6;border-radius:14px;background:#f2f6fb;color:#1f3864;cursor:pointer;white-space:nowrap}.lis:hover{background:#e3ecf7}
 
 .story{border-left:5px solid var(--gold);background:#fff7e6;border-radius:8px;padding:10px 14px;margin:0 0 16px}.story h3{margin:0 0 4px;color:var(--navy);font-size:1.05em}.story p{margin:6px 0}.story .tag{font-size:.8em;color:var(--ink2)}.cliff{border-left:5px solid var(--gold);background:#fff7e6;border-radius:8px;padding:8px 12px;margin:8px 0}
+
+.mkchip{display:inline-block;margin:6px 0 10px;padding:6px 12px;border-radius:999px;background:#fff7e6;border:2px solid var(--gold);color:var(--ink);text-decoration:none;font-size:16px}.mkchip:hover,.mkchip:focus{background:#ffefc7}
+.wk{margin:6px 0;padding-left:20px}.wk li{margin:4px 0}

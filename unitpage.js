@@ -1,7 +1,7 @@
 /* Shared unit page engine for Units II to IV: session cards, Today's path (seven steps), Yesterday's 3 and the exit ticket.
    Same behaviour as Unit I. Call UNITPAGE({n:4,r:'IV',color:'#14877c',tint:'#e0f3f1'}) after path, bridge and scaffold files are loaded. */
 window.PSTEPS=window.PSTEPS||[['bridge','🌉','Know'],['hook','🎯','Think','Take one minute with this question.'],['watch','👀','Watch'],['map','🗺️','Map'],['try','🧪','Try'],['check','✅','Check'],['reflect','✍️','Say it']];
-window.UNITPAGE=function(cfg){
+window.UNITPAGE=function(cfg){try{CME.markChip(cfg.n)}catch(e){}
 var $=function(i){return document.getElementById(i)};
 var L=SCHEDULE.filter(function(s){return s.u===cfg.r&&s.t==='Lecture'}),T=CME.today(),mode=CME.mode(),D=CME.done();
 var PD=CME.rd('cme_path',{}),AN=CME.rd('cme_anim',{}),BD=CME.rd('cme_bridge',{});
