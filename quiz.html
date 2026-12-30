@@ -15,7 +15,7 @@
 <h2 id="qt" style="font-size:22px"></h2><div id="opts"></div><p><button class="btn alt" id="hint" type="button">💡 Need a hint?</button> <span class="note" id="hcost"></span></p><div id="hbox" class="card" style="background:#fff7e0" hidden></div><div id="fb" class="res" hidden></div><p><button class="btn" id="nx" hidden>Next</button></p></section>
 <section id="end" class="card" hidden><h2>Finished</h2><p id="sum"></p><div id="sa"></div>
 <div id="lbbox"><p id="nickrow"><label>Nickname <input type="text" id="nick" maxlength="16" placeholder="not your real name" size="18"></label></p>
-<div id="sendrow" hidden><p class="note">To join the class leaderboard, send your result to your faculty. Your register number is seen only by your faculty. Classmates see only your nickname.</p>
+<div id="sendrow" hidden><p class="note"><b>Your marks count only after you press Send.</b> This also puts you on the class leaderboard. Your register number is seen only by your faculty. Classmates see only your nickname.</p>
 <p><label>Register number <input type="text" id="reg" inputmode="numeric" maxlength="14" size="16" autocomplete="off"></label> <label>Class code <input type="text" id="code" maxlength="12" size="10" autocomplete="off"></label></p>
 <p><button class="btn" id="send">📤 Send my result</button> <span id="sendmsg" class="ok" aria-live="polite"></span></p>
 <div id="clbbox" hidden><h3 id="clbt">Class leaderboard</h3><div class="tw"><table><thead><tr><th>#</th><th>Nickname</th><th>Best points</th><th>Games</th></tr></thead><tbody id="clb"></tbody></table></div></div></div></div>
@@ -98,10 +98,12 @@ function finish(){$('play').hidden=true;$('end').hidden=false;var s=sel.value;
   $('send').disabled=true;msg('Sending…');
   CME.api('quiz',{nick:p.nick,quizId:String(s),mode:game?'Game':'Practice',score:score,max:Q.length*(game?35:10),seconds:Math.round((Date.now()-t0)/1000),items:items}).then(function(r){
    if(!r.ok){$('send').disabled=false;msg(CME.apiMsg(r.error));return}
-   msg('✅ Sent. Well played, '+p.nick+'!');
+   if(/^[1-5]$/.test(String(s))&&Q.length*(game?35:10)>=100)CME.sent('Q',+s,1);
+   $('sendmsg').className='ok';msg('✅ Sent. Well played, '+p.nick+'!');
    if(game)CME.lb(String(s)).then(function(c){if(!c.ok)return;$('clbt').textContent='Class leaderboard ('+(s==='diag'?'Starter':'Unit '+s)+')';
     $('clb').innerHTML=c.rows.map(function(r,i){return '<tr'+(r.n===p.nick?' style="font-weight:700"':'')+'><td>'+(i+1)+'</td><td>'+CME.esc(r.n)+(r.k?'<br><span class="note">'+CME.esc(r.k)+'</span>':'')+'</td><td>'+r.p+'</td><td>'+r.a+'</td></tr>'}).join('')||'<tr><td colspan=4>No scores yet.</td></tr>';$('clbbox').hidden=false})})};
  draw();
+ if(SITE.analytics.endpoint&&/^[1-5]$/.test(String(s))&&Q.length*(game?35:10)>=100){msg('⚠ Not sent yet. Press Send so this attempt counts for your marks.');$('sendmsg').className='sndw';var P2=CME.prof();if(CME.rd('cme_auto',0)&&P2.reg&&P2.code&&P2.nick){msg('Sending automatically…');$('send').onclick()}}
  $('lbn').textContent=SITE.analytics.endpoint?'Class leaderboard is on.':'The class-wide leaderboard switches on when the course register is connected. For now scores stay on this device.'}
 })();
 </script><script src="present.js"></script></body></html>

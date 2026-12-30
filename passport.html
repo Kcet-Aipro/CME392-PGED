@@ -6,7 +6,7 @@
 <p class="ta">சரியான answer-க்கு இல்லை, முயற்சிக்கு marks. ஒவ்வொரு unit-க்கும் 16 marks வரை.</p>
 <div class="pc pf"><h3>Send my participation to my faculty</h3><p class="note">Your register number is seen only by your faculty. Nothing is sent unless you switch this on.</p>
 <label>Register number <input type="text" id="rg" inputmode="numeric" autocomplete="off"></label><label>Class code <input type="password" id="cc" autocomplete="off"></label>
-<label><input type="checkbox" id="au"> Send my participation automatically</label><label><input type="checkbox" id="lh"> Hide my nickname on the class leaderboard</label>
+<label><input type="checkbox" id="au"> Send my participation automatically (key answers, reflections, map-fill and unit quiz results; exit tickets and Apply-it still need the Send button)</label><label><input type="checkbox" id="lh"> Hide my nickname on the class leaderboard</label>
 <p><button class="btn" id="rf" type="button">Send and refresh my marks</button> <span id="ms" class="note" aria-live="polite"></span></p></div>
 <div id="us"></div>
 <div class="pc"><h3>No phone or no data? Use the paper route</h3><p>Print the paper passport, tick each task as you do it in your notebook, and hand it to your faculty. Your faculty enters the marks. For each unit the higher of the paper route and the digital route is used, so you lose nothing. The slip test cap still applies.</p><p><button class="btn alt" id="pr" type="button">🖨️ Print the paper passport</button></p></div>
@@ -17,10 +17,10 @@
 var $=function(i){return document.getElementById(i)},E=CME.esc,R=['','I','II','III','IV','V'],FS=[2,14,25,37,49];
 var C=[['E','Exit tickets',4,function(u){return 'unit'+u+'.html'},'Send one after each session'],['Q','Practice quizzes',3,function(u){return 'quiz.html?set='+u},'One full 10-question quiz = 1'],['A','Apply-it problems',3,function(u){return 'apply'+u+'.html'},'Every 2 problems attempted = 1'],['K','Key answers written',3,function(u){return 'keyanswers.html#s'+FS[u-1]},'Write at least 20 words = 1'],['M','Concept map: Fill the word',2,function(u){return 'map'+u+'.html#fill'},'Finish a level = 1 (all five units)'],['R','Case reflection',1,function(u){return 'cases'+(u>1?u:'')+'.html'},'Write at least 20 words']];
 var P=CME.prof(),data=null;$('rg').value=P.reg||'';$('cc').value=P.code||'';$('au').checked=!!CME.rd('cme_auto',0);
-function local(u){var d=CME.rd('cme_actd',{}),o={K:0,R:0,M:0};Object.keys(d).forEach(function(k){var a=k.split('|');if(+a[1]===u){var m={key:'K',refl:'R',fill:'M'}[a[0]];if(m)o[m]++}});return o}
+function local(u){return CME.local(u)}
 function rk(t,m){var f=t/m;return f>=0.875?'Plant Manager':f>=0.5?'Shift Engineer':'Trainee'}
 function draw(){var h='',sum=0;for(var u=1;u<=5;u++){var d=data&&data.units[u-1],l=local(u);
- var tot=d?d.total:Math.min(3,l.K)+Math.min(1,l.R)+Math.min(2,l.M);
+ var tot=d?d.total:l.E+l.Q+l.A+l.K+l.R+l.M;
  sum+=tot;h+='<div class="pc"><h3>Unit '+R[u]+' <span class="tot">'+tot+' / 16</span></h3><p class="note">Rank: <b>'+rk(tot,16)+'</b></p><div class="bar"><i style="width:'+Math.round(tot/16*100)+'%"></i></div>'+C.map(function(c){var v=d?d[c[0]]:(l[c[0]]!==undefined?Math.min(c[2],l[c[0]]):null);
   return '<div class="row"><span class="nm">'+c[1]+'<br><span class="soon">'+c[4]+'</span></span><span class="sc">'+(v===null?'–':v)+' / '+c[2]+'</span><a href="'+c[3](u)+'">Go →</a></div>'}).join('')+'</div>'}
  $('us').innerHTML='<div class="pc"><h3>My rank: '+rk(sum,80)+'</h3><p class="note">Trainee to Shift Engineer from half the marks, then Plant Manager from 14 of every 16. Rank follows your participation, not your exam marks. ('+sum+' / 80)</p></div>'+(data?'':'<p class="note">The marks below show only what this phone knows. Send and refresh to see the marks your faculty sees.</p>')+h;

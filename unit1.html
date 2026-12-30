@@ -138,8 +138,9 @@ cliffMount(L,T);['r1','et','etc'].forEach(function(id){var k='cme_'+id;$(id).val
   if(!/^[0-9]{8,14}$/.test(p.reg)){m('Type your register number (digits only).');return}
   if(!p.code){m('Type the class code your faculty gave you.');return}
   if(!$('etr').value||!$('etses').value){m('Choose the session number and how well you understood.');return}
+  var tx0=($('et').value+'|'+$('etc').value).trim().toLowerCase();if(tx0.length>3&&tx0===CME.rd('cme_etlast','')&&!window._etw){window._etw=1;m('This is the same as your last ticket. Add one new thing you learnt today, then press Send. (Press Send again to send it as it is.)');return}
   $('etsend').disabled=true;m('Sending…');
-  CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value,comment:$('etc').value}).then(function(r){$('etsend').disabled=false;m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})();
+  CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value,comment:$('etc').value}).then(function(r){$('etsend').disabled=false;if(r.ok){CME.sent('E',0,+$('etses').value);CME.wr('cme_etlast',tx0);window._etw=0}m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})();
 if(location.hash){var e=document.querySelector(location.hash);if(e&&e.tagName==='DETAILS')e.open=true}
 })();
 SAARATHI.put(document.getElementById('sa'),'think','Why does one plant burn coal, another use falling water and another split atoms? Keep this question with you as you read the layouts.','ஒரு ஆலை நிலக்கரி, இன்னொன்று தண்ணீர், மற்றொன்று அணு என்று ஏன் வேறுபடுகிறது? அமைப்புகளைப் படிக்கும்போது இந்தக் கேள்வியை மனதில் வைத்திருங்கள்.','Saarathi asks');

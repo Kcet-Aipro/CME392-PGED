@@ -56,7 +56,8 @@ if($('et')){if(window.cliffMount)cliffMount(L,T);var k='cme_et_u'+cfg.n;$('et').
    if(!/^[0-9]{8,14}$/.test(p.reg)){m('Type your register number (digits only).');return}
    if(!p.code){m('Type the class code your faculty gave you.');return}
    if(!$('etr').value||!$('etses').value){m('Choose the session number and how well you understood.');return}
+   var tx0=($('et').value+'|'+$('etc').value).trim().toLowerCase();if(tx0.length>3&&tx0===CME.rd('cme_etlast','')&&!window._etw){window._etw=1;m('This is the same as your last ticket. Add one new thing you learnt today, then press Send. (Press Send again to send it as it is.)');return}
    $('etsend').disabled=true;m('Sending…');
-   CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value,comment:$('etc').value}).then(function(r){$('etsend').disabled=false;m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})()}
+   CME.api('exit',{session:+$('etses').value,rating:+$('etr').value,muddy:$('et').value,comment:$('etc').value}).then(function(r){$('etsend').disabled=false;if(r.ok){CME.sent('E',0,+$('etses').value);CME.wr('cme_etlast',tx0);window._etw=0}m(r.ok?'✅ Sent. Thank you.':CME.apiMsg(r.error))})}})()}
 if(location.hash){var e=document.querySelector(location.hash);if(e&&e.tagName==='DETAILS')e.open=true}
 };

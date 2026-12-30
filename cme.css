@@ -66,3 +66,5 @@ html.no-ta .ta,html.no-ta .tm{display:none!important}
 
 .mkchip{display:inline-block;margin:6px 0 10px;padding:6px 12px;border-radius:999px;background:#fff7e6;border:2px solid var(--gold);color:var(--ink);text-decoration:none;font-size:16px}.mkchip:hover,.mkchip:focus{background:#ffefc7}
 .wk{margin:6px 0;padding-left:20px}.wk li{margin:4px 0}
+
+.lk{background:#fff8e6;border:1px solid #e0b24a;border-radius:10px;padding:.6rem .8rem}.brk{background:#f2f6ff;border:1px solid #b9c8e8;border-radius:10px;padding:.2rem .9rem;margin-top:.6rem}.brk h3{margin:.5rem 0}.brk ol{margin:.3rem 0 .5rem 1.1rem;padding:0}.sndw{color:#8a5a00;font-weight:600}
