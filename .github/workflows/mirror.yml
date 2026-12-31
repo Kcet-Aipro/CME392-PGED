@@ -1,4 +1,4 @@
-# Copies every push on main to the Kcet-Aipro mirror. One-way, no force push.
+# Copies every push on main to the Kcet-Aipro mirror. One-way. Force push, so Kcet-Aipro always equals karthi21c while karthi21c is the master. Upload to karthi21c only.
 name: Mirror to Kcet-Aipro
 on:
   push:
@@ -18,4 +18,4 @@ jobs:
           MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: |
           if [ -z "$MIRROR_TOKEN" ]; then echo "MIRROR_TOKEN not set, skipping"; exit 0; fi
-          git push "https://x-access-token:${MIRROR_TOKEN}@github.com/Kcet-Aipro/CME392-PGED.git" HEAD:refs/heads/main
+          git push "https://x-access-token:${MIRROR_TOKEN}@github.com/Kcet-Aipro/CME392-PGED.git" --force HEAD:refs/heads/main
